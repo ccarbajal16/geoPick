@@ -642,8 +642,7 @@ compute_gower_distance <- function(target_values, candidate_values,
   
   distances
 }
-# P
-erformance-Optimized Similarity Functions
+# Performance-Optimized Similarity Functions
 # ============================================================================
 
 #' Fast environmental similarity calculation for large datasets
