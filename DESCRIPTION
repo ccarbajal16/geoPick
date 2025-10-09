@@ -1,0 +1,44 @@
+Package: geoPick
+Type: Package
+Title: Advanced Alternative Sites Optimization for Environmental Sampling
+Version: 1.0.0
+Date: 2024-01-15
+Authors@R: c(
+    person("Your", "Name", email = "your.email@example.com", role = c("aut", "cre")),
+    person("Contributor", "Name", email = "contributor@example.com", role = "ctb")
+    )
+Description: Provides advanced algorithms for optimizing alternative sampling site 
+    selection when original locations become inaccessible. Implements sophisticated 
+    environmental similarity metrics (Mahalanobis, Euclidean, Gower distances), 
+    spatial optimization algorithms (simulated annealing, genetic algorithms), 
+    and multi-criteria decision making to ensure high-quality replacement sites 
+    that maintain the statistical and environmental properties of the original 
+    sampling design. Includes comprehensive performance optimization, validation 
+    tools, and diagnostic capabilities for large-scale environmental studies.
+License: MIT + file LICENSE
+URL: https://github.com/yourusername/geoPick
+BugReports: https://github.com/yourusername/geoPick/issues
+Depends: 
+    R (>= 4.0.0)
+Imports:
+    terra (>= 1.6.0),
+    stats,
+    utils,
+    methods,
+    parallel
+Suggests:
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown,
+    sf,
+    ggplot2,
+    dplyr
+VignetteBuilder: knitr
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.2.3
+Roxygen: list(markdown = TRUE)
+Language: en-US
+Classification/MSC: 62P12, 62H30, 90C29
+Keywords: spatial-optimization, environmental-sampling, site-selection, 
+    multi-criteria-decision-making, similarity-metrics

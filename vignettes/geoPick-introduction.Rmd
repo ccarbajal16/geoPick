@@ -1,0 +1,402 @@
+---
+title: "Introduction to Alternative Sites Optimization"
+author: "Carlos Carbajal"
+date: "`r Sys.Date()`"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Introduction to Alternative Sites Optimization}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 7,
+  fig.height = 5,
+  warning = FALSE,
+  message = FALSE
+)
+```
+
+## Overview
+
+The `geoPick` package provides advanced algorithms for optimizing alternative sampling site selection when original locations become inaccessible. This is a common challenge in environmental monitoring, ecological research, and field studies where sites may become unavailable due to access restrictions, environmental changes, or logistical constraints.
+
+## Key Features
+
+- **Advanced Environmental Similarity**: Multiple distance metrics with support for mixed data types
+- **Spatial Optimization**: Sophisticated algorithms for optimal spatial distribution
+- **Multi-Criteria Decision Making**: Flexible weighting of multiple objectives
+- **Performance Optimization**: Efficient algorithms for large datasets
+- **Comprehensive Validation**: Built-in quality assessment and diagnostic tools
+
+## Installation
+
+```{r eval=FALSE}
+# Install from CRAN (when available)
+install.packages("geoPick")
+
+# Or install development version from GitHub
+devtools::install_github("ccarbajal16/geoPick")
+```
+
+```{r setup}
+library(geoPick)
+library(terra)
+```
+
+## Basic Workflow
+
+### Step 1: Prepare Your Data
+
+The package requires two main inputs:
+
+1. **Inaccessible sites**: A data frame with x, y coordinates
+2. **Environmental raster data**: A SpatRaster object with environmental layers
+
+```{r}
+# Create example inaccessible sites
+inaccessible_sites <- data.frame(
+  site_id = paste0("SITE_", 1:6),
+  x = c(120, 180, 240, 300, 360, 420),
+  y = c(150, 200, 250, 300, 350, 400)
+)
+
+print(inaccessible_sites)
+```
+
+For this vignette, we'll create synthetic environmental data. In practice, you would load real raster data:
+
+```{r eval=FALSE}
+# Load real environmental data
+raster_data <- rast("path/to/environmental_layers.tif")
+```
+
+```{r}
+# Create synthetic environmental data for demonstration
+raster_data <- create_synthetic_raster(
+  extent = c(0, 500, 0, 500),
+  n_layers = 5
+)
+
+cat("Environmental raster created with", raster_data$n_layers, "layers\n")
+```
+
+### Step 2: Basic Optimization
+
+Run the optimization with default settings:
+
+```{r}
+# Run basic optimization
+results <- optimize_alternative_sites(
+  inaccessible_sites = inaccessible_sites,
+  raster_data = raster_data,
+  buffer_distance = 75
+)
+
+# View results summary
+cat("Processing time:", round(results$processing_info$processing_time, 2), "seconds\n")
+cat("Success rate:", round(results$quality_metrics$success_rate * 100, 1), "%\n")
+cat("Alternative sites found:", nrow(results$alternative_sites), "\n")
+```
+
+### Step 3: Examine Results
+
+```{r}
+# View alternative sites
+print(results$alternative_sites)
+```
+
+```{r}
+# Quality metrics
+quality <- results$quality_metrics
+cat("Mean similarity score:", round(quality$similarity_stats$mean, 3), "\n")
+cat("Similarity range:", round(quality$similarity_stats$min, 3), "-", 
+    round(quality$similarity_stats$max, 3), "\n")
+```
+
+### Step 4: Visualize Results
+
+```{r fig.cap="Basic visualization of inaccessible sites (red circles) and their alternative sites (blue triangles)"}
+# Create basic visualization
+plot(inaccessible_sites$x, inaccessible_sites$y, 
+     col = "red", pch = 16, cex = 1.5,
+     xlim = c(0, 500), ylim = c(0, 500),
+     xlab = "X Coordinate", ylab = "Y Coordinate",
+     main = "Alternative Sites Optimization Results")
+
+# Add alternative sites
+if (nrow(results$alternative_sites) > 0) {
+  points(results$alternative_sites$x, results$alternative_sites$y,
+         col = "blue", pch = 17, cex = 1.5)
+  
+  # Connect original to alternative sites
+  for (i in seq_len(nrow(results$alternative_sites))) {
+    alt_site <- results$alternative_sites[i, ]
+    orig_site <- inaccessible_sites[alt_site$original_site_id, ]
+    lines(c(orig_site$x, alt_site$x), c(orig_site$y, alt_site$y), 
+          col = "gray", lty = 2)
+  }
+}
+
+legend("topright", 
+       legend = c("Inaccessible Sites", "Alternative Sites"),
+       col = c("red", "blue"),
+       pch = c(16, 17))
+```
+
+## Configuration Options
+
+### Creating Custom Configurations
+
+The package provides extensive configuration options through the `create_optimization_config()` function:
+
+```{r}
+# Create custom configuration
+config <- create_optimization_config()
+
+# Customize similarity settings
+config$similarity$method <- "mahalanobis"
+config$similarity$threshold <- 0.8
+
+# Customize spatial settings
+config$spatial$optimization_method <- "simulated_annealing"
+config$spatial$max_iterations <- 500
+
+# Customize selection weights
+config$selection$criteria_weights <- c(0.7, 0.3, 0.0)  # similarity, spatial, accessibility
+
+print(config)
+```
+
+### Running with Custom Configuration
+
+```{r}
+# Run optimization with custom configuration
+results_custom <- optimize_alternative_sites(
+  inaccessible_sites = inaccessible_sites,
+  raster_data = raster_data,
+  config = config,
+  buffer_distance = 100
+)
+
+cat("Custom optimization completed!\n")
+cat("Success rate:", round(results_custom$quality_metrics$success_rate * 100, 1), "%\n")
+cat("Mean similarity:", round(results_custom$quality_metrics$similarity_stats$mean, 3), "\n")
+```
+
+## Similarity Methods
+
+The package supports three main similarity methods:
+
+### 1. Euclidean Distance
+- Fastest method
+- Good for normalized continuous variables
+- Assumes variable independence
+
+```{r}
+config_euclidean <- create_optimization_config()
+config_euclidean$similarity$method <- "euclidean"
+config_euclidean$similarity$normalize <- TRUE
+```
+
+### 2. Mahalanobis Distance
+- Accounts for variable correlations
+- Handles different variable scales
+- Best for continuous variables with known relationships
+
+```{r}
+config_mahalanobis <- create_optimization_config()
+config_mahalanobis$similarity$method <- "mahalanobis"
+config_mahalanobis$similarity$threshold <- 0.8
+```
+
+### 3. Gower Distance
+- Handles mixed continuous and categorical data
+- Appropriate scaling for each variable type
+- Most flexible but slower
+
+```{r}
+config_gower <- create_optimization_config()
+config_gower$similarity$method <- "gower"
+config_gower$similarity$categorical_vars <- c("layer_4", "layer_5")  # Example categorical variables
+```
+
+## Variable Weighting
+
+You can emphasize more important environmental variables:
+
+```{r}
+# Set variable importance weights
+config$similarity$variable_weights <- c(
+  layer_1 = 2.5,  # Temperature - very important
+  layer_2 = 2.0,  # Precipitation - very important
+  layer_3 = 1.5,  # Elevation - moderately important
+  layer_4 = 1.2,  # Slope - less important
+  layer_5 = 1.0   # Aspect - standard importance
+)
+
+# Run with weighted variables
+results_weighted <- optimize_alternative_sites(
+  inaccessible_sites = inaccessible_sites[1:3, ],  # Subset for speed
+  raster_data = raster_data,
+  config = config,
+  buffer_distance = 80
+)
+```
+
+## Spatial Optimization
+
+### Algorithm Options
+
+The package provides several spatial optimization algorithms:
+
+```{r}
+# Simulated Annealing (good for medium-large problems)
+config_sa <- create_optimization_config()
+config_sa$spatial$optimization_method <- "simulated_annealing"
+config_sa$spatial$max_iterations <- 800
+
+# Genetic Algorithm (good for small-medium problems)
+config_ga <- create_optimization_config()
+config_ga$spatial$optimization_method <- "genetic"
+config_ga$spatial$max_iterations <- 200
+
+# Automatic selection based on problem size
+config_auto <- create_optimization_config()
+config_auto$spatial$optimization_method <- "auto"
+```
+
+### Distance Constraints
+
+You can enforce minimum distances between sites:
+
+```{r}
+# Create existing accessible sites
+existing_sites <- data.frame(
+  x = c(100, 200, 400),
+  y = c(100, 300, 200)
+)
+
+# Configure with distance constraints
+config_constrained <- create_optimization_config()
+config_constrained$spatial$min_distance <- 50  # Minimum 50 units between sites
+
+# Run with existing sites and constraints
+results_constrained <- optimize_alternative_sites(
+  inaccessible_sites = inaccessible_sites[1:4, ],
+  raster_data = raster_data,
+  config = config_constrained,
+  buffer_distance = 90,
+  existing_sites = existing_sites
+)
+```
+
+## Quality Assessment
+
+### Similarity Statistics
+
+```{r}
+# Calculate detailed similarity statistics
+similarity_stats <- calculate_similarity_statistics(
+  similarity_scores = results$alternative_sites$similarity_score
+)
+
+print(similarity_stats$basic_stats)
+print(similarity_stats$quality_assessment)
+```
+
+### Spatial Distribution Quality
+
+```{r}
+# Evaluate spatial distribution
+spatial_eval <- evaluate_spatial_distribution(
+  alternative_sites = results$alternative_sites
+)
+
+print(spatial_eval$spatial_pattern_metrics)
+```
+
+## Performance Considerations
+
+### For Large Datasets
+
+```{r eval=FALSE}
+# Enable performance optimizations
+config_performance <- implement_performance_optimizations()
+
+# Enable parallel processing
+config_performance$performance$parallel_processing <- TRUE
+
+# Use faster algorithms for large datasets
+config_performance$similarity$method <- "euclidean"
+config_performance$spatial$optimization_method <- "random"
+```
+
+### Memory Management
+
+```{r eval=FALSE}
+# Optimize memory usage for large rasters
+memory_strategy <- optimize_memory_usage(
+  raster_data = raster_data,
+  max_memory_gb = 4
+)
+```
+
+## Common Use Cases
+
+### 1. Environmental Monitoring
+
+When monitoring stations become inaccessible, find alternatives that maintain environmental representativeness:
+
+```{r eval=FALSE}
+# Configure for environmental similarity priority
+env_config <- create_optimization_config()
+env_config$similarity$method <- "mahalanobis"
+env_config$similarity$threshold <- 0.85
+env_config$selection$criteria_weights <- c(0.8, 0.2, 0.0)  # Emphasize similarity
+```
+
+### 2. Ecological Sampling
+
+For ecological studies requiring good spatial coverage:
+
+```{r eval=FALSE}
+# Configure for spatial distribution priority
+spatial_config <- create_optimization_config()
+spatial_config$spatial$optimization_method <- "genetic"
+spatial_config$spatial$min_distance <- 100
+spatial_config$selection$criteria_weights <- c(0.5, 0.5, 0.0)  # Balance similarity and spatial
+```
+
+### 3. Field Survey Optimization
+
+When accessibility is a major concern:
+
+```{r eval=FALSE}
+# Configure with accessibility constraints
+access_config <- create_optimization_config()
+access_config$selection$criteria_weights <- c(0.4, 0.3, 0.3)  # Include accessibility
+# Add accessibility scoring based on your specific constraints
+```
+
+## Next Steps
+
+This introduction covered the basic functionality of the `geoPick` package. For more advanced topics, see:
+
+- `vignette("advanced-optimization")`: Advanced configuration and multi-criteria optimization
+- `vignette("performance-optimization")`: Performance tuning for large datasets
+- `vignette("validation-and-diagnostics")`: Quality assessment and validation techniques
+
+## Getting Help
+
+- Use `?function_name` for function documentation
+- Check `vignette(package = "geoPick")` for all available vignettes
+- Report issues at: https://github.com/yourusername/geoPick/issues
+
+```{r}
+# Session information
+sessionInfo()
+```

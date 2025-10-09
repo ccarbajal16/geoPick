@@ -1,0 +1,151 @@
+url: https://ccarbajal16.github.io/geoPick/
+template:
+  bootstrap: 5
+  bootswatch: flatly
+  bslib:
+    primary: "#0054AD"
+    border-radius: 0.5rem
+    btn-border-radius: 0.25rem
+
+home:
+  title: geoPick - Alternative Sites Optimization for R
+  description: >
+    Advanced algorithms for optimizing alternative sampling site selection 
+    when original locations become inaccessible. Implements sophisticated 
+    environmental similarity metrics, spatial optimization algorithms, and 
+    multi-criteria decision making.
+  
+  links:
+  - text: Learn more
+    href: https://github.com/ccarbajal16/geoPick
+  - text: Report a bug
+    href: https://github.com/ccarbajal16/geoPick/issues
+
+navbar:
+  title: "geoPick"
+  left:
+    - icon: fa-home fa-lg
+      href: index.html
+    - text: "Get Started"
+      href: articles/geoPick-introduction.html
+    - text: "Reference"
+      href: reference/index.html
+    - text: "Articles"
+      menu:
+      - text: "Introduction"
+        href: articles/geoPick-introduction.html
+      - text: "Advanced Optimization"
+        href: articles/advanced-optimization.html
+      - text: "Performance Optimization"
+        href: articles/performance-optimization.html
+      - text: "Validation & Diagnostics"
+        href: articles/validation-and-diagnostics.html
+    - text: "News"
+      href: news/index.html
+  right:
+    - icon: fa-github fa-lg
+      href: https://github.com/ccarbajal16/geoPick
+    - icon: fa-download
+      href: https://github.com/ccarbajal16/geoPick/releases
+
+reference:
+- title: "Main Functions"
+  desc: "Core optimization functions"
+  contents:
+  - optimize_alternative_sites
+  - create_optimization_config
+  - validate_config
+
+- title: "Similarity Functions"
+  desc: "Environmental similarity calculations"
+  contents:
+  - calculate_environmental_similarity
+  - calculate_environmental_similarity_fast
+  - normalize_environmental_data
+  - prenormalize_environmental_data
+  - apply_normalization
+  - encode_categorical_variables
+  - handle_missing_values
+  - compute_mahalanobis_distance
+  - compute_euclidean_distance
+  - compute_gower_distance
+
+- title: "Spatial Optimization"
+  desc: "Spatial distribution optimization"
+  contents:
+  - optimize_spatial_selection
+  - optimize_spatial_selection_fast
+  - calculate_spatial_metrics
+  - calculate_spatial_metrics_fast
+  - simulated_annealing_optimizer
+  - simulated_annealing_optimizer_fast
+  - genetic_algorithm_optimizer
+  - sample_candidates_efficiently
+
+- title: "Multi-Criteria Decision Making"
+  desc: "Decision support and ranking functions"
+  contents:
+  - multi_criteria_selection
+  - calculate_composite_scores
+  - apply_pareto_optimization
+  - rank_candidates
+  - create_scoring_breakdown
+  - explain_site_selection
+  - select_top_candidates
+  - calculate_accessibility_scores
+  - normalize_criteria_matrix
+  - apply_criteria_weights
+  - validate_criteria_weights
+
+- title: "Evaluation & Quality Assessment"
+  desc: "Quality metrics and evaluation tools"
+  contents:
+  - calculate_similarity_statistics
+  - evaluate_spatial_distribution
+  - generate_diagnostic_report
+
+- title: "Performance & Optimization"
+  desc: "Performance profiling and optimization"
+  contents:
+  - profile_optimization_performance
+  - implement_performance_optimizations
+  - optimize_memory_usage
+
+- title: "Validation & Testing"
+  desc: "Algorithm validation and benchmarking"
+  contents:
+  - validate_algorithm_improvements
+  - create_benchmark_dataset
+
+- title: "Reporting & Visualization"
+  desc: "Report generation and data export"
+  contents:
+  - generate_performance_comparison_report
+  - create_performance_visualization_data
+  - create_performance_metrics_table
+  - print_performance_summary
+  - export_validation_results_csv
+
+articles:
+- title: "Getting Started"
+  navbar: ~
+  contents:
+  - geoPick-introduction
+
+- title: "Advanced Topics"
+  navbar: ~
+  contents:
+  - advanced-optimization
+  - performance-optimization
+  - validation-and-diagnostics
+
+authors:
+  Your Name: Carlos Carbajal
+    href: "https://blog.educagis.com"
+  
+footer:
+  structure:
+    left: [developed_by, built_with]
+    right: [package]
+  components:
+    package: "geoPick"
