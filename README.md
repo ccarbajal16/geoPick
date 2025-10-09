@@ -2,6 +2,12 @@
 
 An advanced R package for optimizing alternative sampling site selection when original sites become inaccessible. This package implements sophisticated environmental similarity metrics, spatial optimization algorithms, and multi-criteria decision making to ensure high-quality replacement sites that maintain the statistical and environmental properties of the original sampling design.
 
+## Repository
+
+📂 **GitHub Repository**: [https://github.com/ccarbajal16/geoPick.git](https://github.com/ccarbajal16/geoPick.git)
+
+🚀 **Quick Install**: `devtools::install_github("ccarbajal16/geoPick")`
+
 ## Features
 
 ### 🎯 Advanced Environmental Similarity
@@ -36,13 +42,56 @@ An advanced R package for optimizing alternative sampling site selection when or
 
 ## Installation
 
+### Install from GitHub (Recommended)
+
+The development version of geoPick can be installed directly from GitHub:
+
 ```r
-# Install from source
+# Install devtools if you haven't already
+if (!requireNamespace("devtools", quietly = TRUE)) {
+  install.packages("devtools")
+}
+
+# Install geoPick from GitHub
+devtools::install_github("ccarbajal16/geoPick")
+
+# Load the package
+library(geoPick)
+```
+
+### Alternative Installation Methods
+
+#### Install from Local Source
+
+If you have downloaded the source code locally:
+
+```r
+# Install from local directory
 devtools::install_local("path/to/geoPick")
 
 # Load the package
 library(geoPick)
 ```
+
+#### Install Specific Version or Branch
+
+```r
+# Install specific release version
+devtools::install_github("ccarbajal16/geoPick@v1.0.0")
+
+# Install from development branch
+devtools::install_github("ccarbajal16/geoPick@development")
+```
+
+### Dependencies
+
+geoPick requires the following R packages:
+
+- `terra` (>= 1.7.0) - for raster data handling
+- `sf` (>= 1.0.0) - for spatial data operations
+- `dplyr` (>= 1.1.0) - for data manipulation
+
+These dependencies will be automatically installed when you install geoPick.
 
 ## Quick Start
 
