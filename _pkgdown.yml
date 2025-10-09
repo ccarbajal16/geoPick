@@ -10,11 +10,11 @@ template:
 home:
   title: geoPick - Alternative Sites Optimization for R
   description: >
-    Advanced algorithms for optimizing alternative sampling site selection 
-    when original locations become inaccessible. Implements sophisticated 
-    environmental similarity metrics, spatial optimization algorithms, and 
+    Advanced algorithms for optimizing alternative sampling site selection
+    when original locations become inaccessible. Implements sophisticated
+    environmental similarity metrics, spatial optimization algorithms, and
     multi-criteria decision making.
-  
+
   links:
   - text: Learn more
     href: https://github.com/ccarbajal16/geoPick
@@ -54,6 +54,10 @@ reference:
   contents:
   - optimize_alternative_sites
   - create_optimization_config
+  - calculate_environmental_similarity
+  - optimize_spatial_selection
+  - validate_algorithm_improvements
+  - geoPick-package
 
 articles:
 - title: "Getting Started"
@@ -71,7 +75,7 @@ articles:
 authors:
   "Carlos Carbajal":
     href: "https://blog.educagis.com"
-  
+
 footer:
   structure:
     left: [developed_by, built_with]
