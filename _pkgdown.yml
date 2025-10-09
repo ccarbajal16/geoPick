@@ -140,7 +140,7 @@ articles:
   - validation-and-diagnostics
 
 authors:
-  Your Name: Carlos Carbajal
+  "Carlos Carbajal":
     href: "https://blog.educagis.com"
   
 footer:
