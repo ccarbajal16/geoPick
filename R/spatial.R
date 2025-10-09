@@ -1026,8 +1026,9 @@ calculate_spatial_fitness <- function(sites, existing_sites = NULL,
              existing_score * weights["existing_distance"])
   
   fitness
-}# Perfor
-mance-Optimized Spatial Functions
+}
+
+# Performance-Optimized Spatial Functions
 # ============================================================================
 
 #' Fast spatial optimization for large candidate sets
