@@ -16,8 +16,8 @@ Description: Provides advanced algorithms for optimizing alternative sampling si
     sampling design. Includes comprehensive performance optimization, validation 
     tools, and diagnostic capabilities for large-scale environmental studies.
 License: MIT + file LICENSE
-URL: https://github.com/yourusername/geoPick
-BugReports: https://github.com/yourusername/geoPick/issues
+URL: https://ccarbajal16.github.io/geoPick, https://github.com/ccarbajal16/geoPick
+BugReports: https://github.com/ccarbajal16/geoPick/issues
 Depends: 
     R (>= 4.0.0)
 Imports:
