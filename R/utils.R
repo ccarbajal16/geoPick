@@ -3,7 +3,8 @@
 #' Get current memory usage in MB
 #'
 #' @return Memory usage in megabytes
-#' @keywords internal
+#' @export
+#' @rdname get_memory_usage
 get_memory_usage <- function() {
   tryCatch({
     if (.Platform$OS.type == "windows") {
