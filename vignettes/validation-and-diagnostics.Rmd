@@ -64,7 +64,7 @@ raster_data <- create_synthetic_raster(
 
 cat("Test dataset created:\n")
 cat("- Sites:", nrow(test_sites), "\n")
-cat("- Environmental layers:", raster_data$n_layers, "\n")
+cat("- Environmental layers:", terra::nlyr(raster_data), "\n")
 print(head(test_sites))
 ```
 
@@ -248,7 +248,7 @@ benchmark <- create_benchmark_dataset(
 
 cat("Benchmark dataset created:\n")
 cat("- Sites:", nrow(benchmark$inaccessible_sites), "\n")
-cat("- Environmental layers:", benchmark$raster_data$n_layers, "\n")
+cat("- Environmental layers:", terra::nlyr(benchmark$raster_data), "\n")
 cat("- Extent:", paste(benchmark$metadata$extent, collapse = ", "), "\n")
 ```
 
