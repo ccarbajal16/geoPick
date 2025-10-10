@@ -24,7 +24,6 @@ home:
     href: CONTRIBUTING.html
   sidebar:
     structure:
-    - links
     - license
     - citation
     - authors
