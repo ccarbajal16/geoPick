@@ -25,6 +25,7 @@ navbar:
   title: "geoPick"
   left:
     - icon: fa-home fa-lg
+      aria-label: "Home"
       href: index.html
     - text: "Get Started"
       href: articles/geoPick-introduction.html

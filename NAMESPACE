@@ -61,6 +61,7 @@ export(optimize_memory_usage)
 # Validation functions
 export(validate_algorithm_improvements)
 export(create_benchmark_dataset)
+export(create_synthetic_raster)
 
 # Report functions
 export(generate_performance_comparison_report)
@@ -72,7 +73,6 @@ export(export_validation_results_csv)
 # Class methods
 S3method(print, selection_results)
 S3method(summary, selection_results)
-S3method(plot, selection_results)
 S3method(print, optimization_config)
 S3method(print, similarity_statistics)
 S3method(print, spatial_optimization_result)

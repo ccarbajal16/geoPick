@@ -2410,3 +2410,40 @@ print.export_status <- function(x, ...) {
     }
   }
 }
+
+#' Create a buffer polygon around site coordinates
+#'
+#' @param site_coords Numeric vector of length 2 representing x and y
+#' @param buffer_distance Buffer radius in map units
+#' @param crs Coordinate reference system for the buffer geometry
+#'
+#' @return SpatVector polygon of the buffer area
+create_buffer_zone <- function(site_coords, buffer_distance, crs = "EPSG:4326") {
+  stopifnot(length(site_coords) == 2)
+  if (!is.numeric(buffer_distance) || buffer_distance <= 0) {
+    stop("buffer_distance must be a positive numeric value", call. = FALSE)
+  }
+
+  point <- terra::vect(matrix(site_coords, ncol = 2), type = "points", crs = crs)
+  terra::buffer(point, width = buffer_distance)
+}
+
+#' Extract raster values that fall within a buffer polygon
+#'
+#' @param raster_data SpatRaster with environmental layers
+#' @param buffer_zone SpatVector polygon defining the buffer
+#'
+#' @return Data frame with coordinates and raster values inside the buffer
+extract_buffer_data <- function(raster_data, buffer_zone) {
+  stopifnot(inherits(raster_data, "SpatRaster"))
+
+  masked_raster <- terra::mask(raster_data, buffer_zone)
+  buffer_df <- terra::as.data.frame(masked_raster, xy = TRUE, na.rm = TRUE)
+
+  if (nrow(buffer_df) == 0) {
+    return(data.frame())
+  }
+
+  buffer_df <- buffer_df[stats::complete.cases(buffer_df), , drop = FALSE]
+  buffer_df
+}

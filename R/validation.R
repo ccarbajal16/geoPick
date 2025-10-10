@@ -593,35 +593,28 @@ create_benchmark_dataset <- function(n_sites = 20,
 #' @param n_layers Number of layers
 #'
 #' @return Synthetic raster data structure
+#' @export
 create_synthetic_raster <- function(extent, n_layers) {
-  
-  # Create a mock raster structure for testing
-  # In real implementation, this would be actual SpatRaster
-  
-  raster_data <- list(
-    extent = extent,
-    n_layers = n_layers,
-    resolution = c(1, 1),  # 1 unit resolution
+  stopifnot(length(extent) == 4, n_layers >= 1)
+
+  base_raster <- terra::rast(
+    nrows = 100,
+    ncols = 100,
+    xmin = extent[1],
+    xmax = extent[2],
+    ymin = extent[3],
+    ymax = extent[4],
     crs = "EPSG:4326"
   )
-  
-  # Add mock extraction function
-  raster_data$extract <- function(coords, method = "bilinear") {
-    n_points <- nrow(coords)
-    
-    # Generate synthetic environmental values
-    env_data <- matrix(rnorm(n_points * n_layers), 
-                      nrow = n_points, ncol = n_layers + 1)
-    env_data[, 1] <- seq_len(n_points)  # ID column
-    
-    colnames(env_data) <- c("ID", paste0("layer_", seq_len(n_layers)))
-    
-    as.data.frame(env_data)
+
+  layers <- vector("list", n_layers)
+  for (i in seq_len(n_layers)) {
+    layer <- terra::setValues(base_raster, runif(terra::ncell(base_raster)))
+    names(layer) <- paste0("layer_", i)
+    layers[[i]] <- layer
   }
-  
-  class(raster_data) <- "mock_raster"
-  
-  raster_data
+
+  do.call(c, layers)
 }
 
 # Helper functions for report generation
