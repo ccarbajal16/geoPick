@@ -437,51 +437,59 @@ cat("Success rate:", round(results_constrained$quality_metrics$success_rate * 10
 ### Comprehensive Quality Analysis
 
 ```{r}
-# Calculate detailed similarity statistics
-similarity_stats <- calculate_similarity_statistics(
-  similarity_scores = results_advanced$alternative_sites$similarity_score,
-  confidence_level = 0.95
-)
+if (nrow(results_advanced$alternative_sites) > 0) {
+  # Calculate detailed similarity statistics
+  similarity_stats <- calculate_similarity_statistics(
+    similarity_scores = results_advanced$alternative_sites$similarity_score,
+    confidence_level = 0.95
+  )
 
-cat("Detailed Similarity Statistics:\n")
-cat("- Mean:", round(similarity_stats$basic_stats$mean, 3), "\n")
-cat("- 95% CI:", round(similarity_stats$confidence_intervals$mean_ci[1], 3), "-",
-    round(similarity_stats$confidence_intervals$mean_ci[2], 3), "\n")
-cat("- Quality assessment:", similarity_stats$quality_assessment$overall_quality, "\n")
+  cat("Detailed Similarity Statistics:\n")
+  cat("- Mean:", round(similarity_stats$basic_stats$mean, 3), "\n")
+  cat("- 95% CI:", round(similarity_stats$confidence_intervals$mean_ci[1], 3), "-",
+      round(similarity_stats$confidence_intervals$mean_ci[2], 3), "\n")
+  cat("- Quality assessment:", similarity_stats$quality_assessment$overall_quality, "\n")
 
-# Print recommendations
-if (length(similarity_stats$quality_assessment$recommendations) > 0) {
-  cat("\nRecommendations:\n")
-  for (rec in similarity_stats$quality_assessment$recommendations) {
-    cat("-", rec, "\n")
+  # Print recommendations
+  if (length(similarity_stats$quality_assessment$recommendations) > 0) {
+    cat("\nRecommendations:\n")
+    for (rec in similarity_stats$quality_assessment$recommendations) {
+      cat("-", rec, "\n")
+    }
   }
+} else {
+  cat("No alternative sites were generated; skipping similarity diagnostics.\n")
 }
 ```
 
 ### Spatial Distribution Analysis
 
 ```{r}
-# Comprehensive spatial evaluation
-spatial_eval <- evaluate_spatial_distribution(
-  alternative_sites = results_advanced$alternative_sites,
-  existing_sites = existing_sites
-)
+if (nrow(results_advanced$alternative_sites) > 0) {
+  # Comprehensive spatial evaluation
+  spatial_eval <- evaluate_spatial_distribution(
+    alternative_sites = results_advanced$alternative_sites,
+    existing_sites = existing_sites
+  )
 
-cat("Spatial Distribution Quality:\n")
-cat("- Mean nearest neighbor:", round(spatial_eval$spatial_pattern_metrics$mean_nearest_neighbor, 2), "\n")
-cat("- Clustering index:", round(spatial_eval$spatial_pattern_metrics$nearest_neighbor_index, 3), "\n")
-cat("- Spatial evenness:", round(spatial_eval$spatial_pattern_metrics$spatial_dispersion_index, 3), "\n")
+  cat("Spatial Distribution Quality:\n")
+  cat("- Mean nearest neighbor:", round(spatial_eval$spatial_pattern_metrics$mean_nearest_neighbor, 2), "\n")
+  cat("- Clustering index:", round(spatial_eval$spatial_pattern_metrics$nearest_neighbor_index, 3), "\n")
+  cat("- Spatial evenness:", round(spatial_eval$spatial_pattern_metrics$spatial_dispersion_index, 3), "\n")
 
-# Interpretation
-clustering_index <- spatial_eval$spatial_pattern_metrics$nearest_neighbor_index
-if (!is.na(clustering_index)) {
-  if (clustering_index < 1) {
-    cat("- Pattern: Clustered (index < 1)\n")
-  } else if (clustering_index > 1) {
-    cat("- Pattern: Dispersed (index > 1)\n")
-  } else {
-    cat("- Pattern: Random (index ≈ 1)\n")
+  # Interpretation
+  clustering_index <- spatial_eval$spatial_pattern_metrics$nearest_neighbor_index
+  if (!is.na(clustering_index)) {
+    if (clustering_index < 1) {
+      cat("- Pattern: Clustered (index < 1)\n")
+    } else if (clustering_index > 1) {
+      cat("- Pattern: Dispersed (index > 1)\n")
+    } else {
+      cat("- Pattern: Random (index ≈ 1)\n")
+    }
   }
+} else {
+  cat("Spatial diagnostics skipped because no alternative sites were produced.\n")
 }
 ```
 
