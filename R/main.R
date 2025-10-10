@@ -2472,6 +2472,6 @@ extract_buffer_data <- function(raster_data, buffer_zone, site_coords,
   }
 
   coords_valid <- coords[valid, , drop = FALSE]
-  values <- extracted[valid, , drop = FALSE]
+  values <- extracted[valid, -1, drop = FALSE]
   cbind(x = coords_valid[, 1], y = coords_valid[, 2], values)
 }
