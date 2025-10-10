@@ -79,7 +79,7 @@ S3method(print, spatial_optimization_result)
 
 # Import functions from other packages
 importFrom(stats, cor, cov, dist, kmeans, median, quantile, runif, sd, var)
-importFrom(stats, complete.cases, na.omit, rnorm, sample, t.test, shapiro.test)
+importFrom(stats, complete.cases, na.omit, rnorm, t.test, shapiro.test)
 importFrom(stats, ks.test, pnorm, qnorm, qt, rank, exp, sqrt, pmax, pmin)
 importFrom(utils, head, tail, write.csv, read.csv)
 importFrom(methods, is)
