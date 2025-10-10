@@ -307,8 +307,15 @@ process_single_site_optimized <- function(site_coords, site_id, raster_data,
   }
   
   # Step 2: Calculate environmental similarity
-  target_values <- terra::extract(raster_data, matrix(site_coords, nrow = 1),
-                                 method = "bilinear")[1, -1]
+  target_values <- terra::extract(
+    raster_data,
+    matrix(site_coords, nrow = 1),
+    method = "bilinear"
+  )
+
+  if (is.data.frame(target_values) && "ID" %in% colnames(target_values)) {
+    target_values <- target_values[, setdiff(colnames(target_values), "ID"), drop = FALSE]
+  }
   
   similarity_scores <- calculate_environmental_similarity(
     target_values = target_values,
@@ -794,7 +801,10 @@ analyze_environmental_data_characteristics <- function(raster_data, sample_size)
   
   # Extract values
   sample_values <- terra::extract(raster_data, sample_coords, method = "bilinear")
-  sample_values <- sample_values[complete.cases(sample_values), -1] # Remove ID column
+  if ("ID" %in% colnames(sample_values)) {
+    sample_values <- sample_values[, setdiff(colnames(sample_values), "ID"), drop = FALSE]
+  }
+  sample_values <- sample_values[complete.cases(sample_values), , drop = FALSE]
   
   if (nrow(sample_values) == 0) {
     return(list(
@@ -2472,6 +2482,9 @@ extract_buffer_data <- function(raster_data, buffer_zone, site_coords,
   }
 
   coords_valid <- coords[valid, , drop = FALSE]
-  values <- extracted[valid, -1, drop = FALSE]
+  values <- extracted[valid, , drop = FALSE]
+  if ("ID" %in% colnames(values)) {
+    values <- values[, setdiff(colnames(values), "ID"), drop = FALSE]
+  }
   cbind(x = coords_valid[, 1], y = coords_valid[, 2], values)
 }

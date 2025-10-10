@@ -38,7 +38,8 @@ calculate_environmental_similarity <- function(target_values,
     if (nrow(target_values) != 1) {
       stop("target_values data.frame must have exactly one row")
     }
-    target_values <- as.vector(target_values[1, ])
+    target_row <- target_values[1, , drop = FALSE]
+    target_values <- as.numeric(target_row)
     names(target_values) <- colnames(candidate_values)
   }
   
@@ -126,8 +127,8 @@ calculate_environmental_similarity <- function(target_values,
         candidate_numeric
       )
       normalized <- normalize_environmental_data(combined_numeric, method = "zscore")
-      target_numeric <- as.vector(normalized[1, ])
-      names(target_numeric) <- names(normalized)
+      target_numeric <- as.numeric(normalized[1, , drop = FALSE])
+      names(target_numeric) <- colnames(normalized)
       candidate_numeric <- normalized[-1, , drop = FALSE]
     }
     

@@ -147,8 +147,14 @@ profile_similarity_calculation <- function(site_coords, raster_data,
     return(list(mean_time = NA, component = "similarity_calculation"))
   }
   
-  target_values <- terra::extract(raster_data, matrix(site_coords, nrow = 1),
-                                 method = "bilinear")[1, -1]
+  target_values <- terra::extract(
+    raster_data,
+    matrix(site_coords, nrow = 1),
+    method = "bilinear"
+  )
+  if (is.data.frame(target_values) && "ID" %in% colnames(target_values)) {
+    target_values <- target_values[, setdiff(colnames(target_values), "ID"), drop = FALSE]
+  }
   
   times <- numeric(iterations)
   
@@ -262,8 +268,14 @@ profile_memory_usage <- function(inaccessible_sites, raster_data,
     memory_samples[[paste0("after_extraction_", i)]] <- get_memory_usage()
     
     if (nrow(candidates) > 0) {
-      target_values <- terra::extract(raster_data, matrix(site_coords, nrow = 1),
-                                     method = "bilinear")[1, -1]
+  target_values <- terra::extract(
+    raster_data,
+    matrix(site_coords, nrow = 1),
+    method = "bilinear"
+  )
+  if (is.data.frame(target_values) && "ID" %in% colnames(target_values)) {
+    target_values <- target_values[, setdiff(colnames(target_values), "ID"), drop = FALSE]
+  }
       
       similarity_scores <- calculate_environmental_similarity(
         target_values = target_values,
