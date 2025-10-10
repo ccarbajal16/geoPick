@@ -96,7 +96,7 @@ validate_config <- function(config) {
   }
   
   # Validate spatial configuration
-  valid_spatial_methods <- c("simulated_annealing", "genetic", "random")
+  valid_spatial_methods <- c("simulated_annealing", "genetic", "random", "auto")
   if (!config$spatial$optimization_method %in% valid_spatial_methods) {
     stop("spatial$optimization_method must be one of: ", 
          paste(valid_spatial_methods, collapse = ", "))
