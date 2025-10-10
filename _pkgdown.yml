@@ -45,6 +45,7 @@ navbar:
       href: news/index.html
   right:
     - icon: fa-github fa-lg
+      aria-label: "GitHub"
       href: https://github.com/ccarbajal16/geoPick
     - icon: fa-download
       href: https://github.com/ccarbajal16/geoPick/releases
@@ -59,6 +60,10 @@ reference:
   - optimize_spatial_selection
   - validate_algorithm_improvements
   - geoPick-package
+- title: "Additional Topics"
+  desc: "All remaining help topics"
+  contents:
+  - starts_with("")
 
 articles:
 - title: "Getting Started"
