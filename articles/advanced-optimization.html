@@ -242,7 +242,7 @@ environmental variables:</p>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 8 </span></span>
-<span><span class="co">#&gt; Start time: 2025-10-10 05:11:58 </span></span>
+<span><span class="co">#&gt; Start time: 2025-10-10 05:25:24 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 8 inaccessible sites</span></span>
@@ -259,7 +259,7 @@ environmental variables:</p>
 <span><span class="co">#&gt; Selection strategy: pareto_optimal </span></span>
 <span><span class="co">#&gt; Similarity threshold: 0.8 </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  [======--------------------------------------------]   12.5% (1/8)  | Success: 100.0%  | Elapsed: 00:06 | ETA: 00:46 [==================================================]  100.0% (8/8)  | Success:  62.5%  | Elapsed: 00:06 | ETA: 00:00</span></span>
+<span><span class="co">#&gt;  [======--------------------------------------------]   12.5% (1/8)  | Success: 100.0%  | Elapsed: 00:04 | ETA: 00:31 [==================================================]  100.0% (8/8)  | Success:  62.5%  | Elapsed: 00:04 | ETA: 00:00</span></span>
 <span><span class="co">#&gt; === PROCESSING COMPLETE ===</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === PROCESSING SUMMARY ===</span></span>
@@ -268,19 +268,19 @@ environmental variables:</p>
 <span><span class="co">#&gt; Successful: 5 </span></span>
 <span><span class="co">#&gt; Failed: 3 </span></span>
 <span><span class="co">#&gt; Success rate: 62.5% </span></span>
-<span><span class="co">#&gt; Total time: 00:06 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.029 seconds </span></span>
+<span><span class="co">#&gt; Total time: 00:04 </span></span>
+<span><span class="co">#&gt; Avg time per site: 0.021 seconds </span></span>
 <span><span class="co">#&gt; Status: COMPLETED</span></span>
 <span><span class="co">#&gt; ========================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 6.83 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 4.7 seconds</span></span>
 <span><span class="co">#&gt; Success rate: 62.5 %</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Advanced optimization completed!\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Advanced optimization completed!</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Processing time:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">results_advanced</span><span class="op">$</span><span class="va">processing_info</span><span class="op">$</span><span class="va">processing_time</span>, <span class="fl">2</span><span class="op">)</span>, <span class="st">"seconds\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Processing time: 6.83 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 4.7 seconds</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Success rate:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">results_advanced</span><span class="op">$</span><span class="va">quality_metrics</span><span class="op">$</span><span class="va">success_rate</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span>, <span class="st">"%\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Success rate: 62.5 %</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Alternative sites found:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/dimensions.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">results_advanced</span><span class="op">$</span><span class="va">alternative_sites</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
@@ -475,7 +475,7 @@ Advanced visualization showing criteria trade-offs and Pareto frontier
 <span><span class="co">#&gt; Testing threshold 0.6 ...</span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 5 </span></span>
-<span><span class="co">#&gt; Start time: 2025-10-10 05:12:05 </span></span>
+<span><span class="co">#&gt; Start time: 2025-10-10 05:25:29 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 5 inaccessible sites</span></span>
@@ -492,7 +492,7 @@ Advanced visualization showing criteria trade-offs and Pareto frontier
 <span><span class="co">#&gt; Selection strategy: pareto_optimal </span></span>
 <span><span class="co">#&gt; Similarity threshold: 0.65 </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  [==========----------------------------------------]   20.0% (1/5)  | Success: 100.0%  | Elapsed: 00:06 | ETA: 00:26 [==================================================]  100.0% (5/5)  | Success: 100.0%  | Elapsed: 00:06 | ETA: 00:00</span></span>
+<span><span class="co">#&gt;  [==========----------------------------------------]   20.0% (1/5)  | Success: 100.0%  | Elapsed: 00:04 | ETA: 00:17 [==================================================]  100.0% (5/5)  | Success: 100.0%  | Elapsed: 00:04 | ETA: 00:00</span></span>
 <span><span class="co">#&gt; === PROCESSING COMPLETE ===</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === PROCESSING SUMMARY ===</span></span>
@@ -501,19 +501,19 @@ Advanced visualization showing criteria trade-offs and Pareto frontier
 <span><span class="co">#&gt; Successful: 5 </span></span>
 <span><span class="co">#&gt; Failed: 0 </span></span>
 <span><span class="co">#&gt; Success rate: 100.0% </span></span>
-<span><span class="co">#&gt; Total time: 00:06 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.017 seconds </span></span>
+<span><span class="co">#&gt; Total time: 00:04 </span></span>
+<span><span class="co">#&gt; Avg time per site: 0.013 seconds </span></span>
 <span><span class="co">#&gt; Status: COMPLETED</span></span>
 <span><span class="co">#&gt; ========================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 6.81 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 4.53 seconds</span></span>
 <span><span class="co">#&gt; Success rate: 100 %</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Testing threshold 0.7 ...</span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 5 </span></span>
-<span><span class="co">#&gt; Start time: 2025-10-10 05:12:12 </span></span>
+<span><span class="co">#&gt; Start time: 2025-10-10 05:25:34 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 5 inaccessible sites</span></span>
@@ -530,7 +530,7 @@ Advanced visualization showing criteria trade-offs and Pareto frontier
 <span><span class="co">#&gt; Selection strategy: pareto_optimal </span></span>
 <span><span class="co">#&gt; Similarity threshold: 0.75 </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  [==========----------------------------------------]   20.0% (1/5)  | Success: 100.0%  | Elapsed: 00:06 | ETA: 00:25 [==================================================]  100.0% (5/5)  | Success:  80.0%  | Elapsed: 00:06 | ETA: 00:00</span></span>
+<span><span class="co">#&gt;  [==========----------------------------------------]   20.0% (1/5)  | Success: 100.0%  | Elapsed: 00:04 | ETA: 00:17 [==================================================]  100.0% (5/5)  | Success:  80.0%  | Elapsed: 00:04 | ETA: 00:00</span></span>
 <span><span class="co">#&gt; === PROCESSING COMPLETE ===</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === PROCESSING SUMMARY ===</span></span>
@@ -539,19 +539,19 @@ Advanced visualization showing criteria trade-offs and Pareto frontier
 <span><span class="co">#&gt; Successful: 4 </span></span>
 <span><span class="co">#&gt; Failed: 1 </span></span>
 <span><span class="co">#&gt; Success rate: 80.0% </span></span>
-<span><span class="co">#&gt; Total time: 00:06 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.017 seconds </span></span>
+<span><span class="co">#&gt; Total time: 00:04 </span></span>
+<span><span class="co">#&gt; Avg time per site: 0.014 seconds </span></span>
 <span><span class="co">#&gt; Status: COMPLETED</span></span>
 <span><span class="co">#&gt; ========================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 6.45 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 4.57 seconds</span></span>
 <span><span class="co">#&gt; Success rate: 80 %</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Testing threshold 0.8 ...</span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 5 </span></span>
-<span><span class="co">#&gt; Start time: 2025-10-10 05:12:18 </span></span>
+<span><span class="co">#&gt; Start time: 2025-10-10 05:25:38 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 5 inaccessible sites</span></span>
@@ -568,7 +568,7 @@ Advanced visualization showing criteria trade-offs and Pareto frontier
 <span><span class="co">#&gt; Selection strategy: pareto_optimal </span></span>
 <span><span class="co">#&gt; Similarity threshold: 0.85 </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  [==========----------------------------------------]   20.0% (1/5)  | Success:   0.0%  | Elapsed: 00:06 | ETA: 00:25 [==================================================]  100.0% (5/5)  | Success:   0.0%  | Elapsed: 00:06 | ETA: 00:00</span></span>
+<span><span class="co">#&gt;  [==========----------------------------------------]   20.0% (1/5)  | Success:   0.0%  | Elapsed: 00:04 | ETA: 00:18 [==================================================]  100.0% (5/5)  | Success:   0.0%  | Elapsed: 00:04 | ETA: 00:00</span></span>
 <span><span class="co">#&gt; === PROCESSING COMPLETE ===</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === PROCESSING SUMMARY ===</span></span>
@@ -577,19 +577,19 @@ Advanced visualization showing criteria trade-offs and Pareto frontier
 <span><span class="co">#&gt; Successful: 0 </span></span>
 <span><span class="co">#&gt; Failed: 5 </span></span>
 <span><span class="co">#&gt; Success rate: 0.0% </span></span>
-<span><span class="co">#&gt; Total time: 00:06 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.017 seconds </span></span>
+<span><span class="co">#&gt; Total time: 00:04 </span></span>
+<span><span class="co">#&gt; Avg time per site: 0.014 seconds </span></span>
 <span><span class="co">#&gt; Status: COMPLETED</span></span>
 <span><span class="co">#&gt; ========================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 6.4 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 4.67 seconds</span></span>
 <span><span class="co">#&gt; Success rate: 0 %</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Testing threshold 0.9 ...</span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 5 </span></span>
-<span><span class="co">#&gt; Start time: 2025-10-10 05:12:25 </span></span>
+<span><span class="co">#&gt; Start time: 2025-10-10 05:25:43 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 5 inaccessible sites</span></span>
@@ -606,7 +606,7 @@ Advanced visualization showing criteria trade-offs and Pareto frontier
 <span><span class="co">#&gt; Selection strategy: pareto_optimal </span></span>
 <span><span class="co">#&gt; Similarity threshold: 0.95 </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  [==========----------------------------------------]   20.0% (1/5)  | Success:   0.0%  | Elapsed: 00:06 | ETA: 00:24 [==================================================]  100.0% (5/5)  | Success:   0.0%  | Elapsed: 00:06 | ETA: 00:00</span></span>
+<span><span class="co">#&gt;  [==========----------------------------------------]   20.0% (1/5)  | Success:   0.0%  | Elapsed: 00:04 | ETA: 00:18 [==================================================]  100.0% (5/5)  | Success:   0.0%  | Elapsed: 00:04 | ETA: 00:00</span></span>
 <span><span class="co">#&gt; === PROCESSING COMPLETE ===</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === PROCESSING SUMMARY ===</span></span>
@@ -615,13 +615,13 @@ Advanced visualization showing criteria trade-offs and Pareto frontier
 <span><span class="co">#&gt; Successful: 0 </span></span>
 <span><span class="co">#&gt; Failed: 5 </span></span>
 <span><span class="co">#&gt; Success rate: 0.0% </span></span>
-<span><span class="co">#&gt; Total time: 00:06 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.015 seconds </span></span>
+<span><span class="co">#&gt; Total time: 00:04 </span></span>
+<span><span class="co">#&gt; Avg time per site: 0.013 seconds </span></span>
 <span><span class="co">#&gt; Status: COMPLETED</span></span>
 <span><span class="co">#&gt; ========================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 6.31 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 4.65 seconds</span></span>
 <span><span class="co">#&gt; Success rate: 0 %</span></span>
 <span></span>
 <span><span class="co"># Create sensitivity summary</span></span>
@@ -703,7 +703,7 @@ success rate
 <span><span class="co">#&gt; Testing random method...</span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 4 </span></span>
-<span><span class="co">#&gt; Start time: 2025-10-10 05:12:31 </span></span>
+<span><span class="co">#&gt; Start time: 2025-10-10 05:25:48 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 4 inaccessible sites</span></span>
@@ -719,7 +719,7 @@ success rate
 <span><span class="co">#&gt; Selection strategy: pareto_optimal </span></span>
 <span><span class="co">#&gt; Similarity threshold: 0.8 </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  [============--------------------------------------]   25.0% (1/4)  | Success: 100.0%  | Elapsed: 00:06 | ETA: 00:19 [==================================================]  100.0% (4/4)  | Success:  50.0%  | Elapsed: 00:06 | ETA: 00:00</span></span>
+<span><span class="co">#&gt;  [============--------------------------------------]   25.0% (1/4)  | Success: 100.0%  | Elapsed: 00:04 | ETA: 00:13 [==================================================]  100.0% (4/4)  | Success:  50.0%  | Elapsed: 00:04 | ETA: 00:00</span></span>
 <span><span class="co">#&gt; === PROCESSING COMPLETE ===</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === PROCESSING SUMMARY ===</span></span>
@@ -728,19 +728,19 @@ success rate
 <span><span class="co">#&gt; Successful: 2 </span></span>
 <span><span class="co">#&gt; Failed: 2 </span></span>
 <span><span class="co">#&gt; Success rate: 50.0% </span></span>
-<span><span class="co">#&gt; Total time: 00:06 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.017 seconds </span></span>
+<span><span class="co">#&gt; Total time: 00:04 </span></span>
+<span><span class="co">#&gt; Avg time per site: 0.013 seconds </span></span>
 <span><span class="co">#&gt; Status: COMPLETED</span></span>
 <span><span class="co">#&gt; ========================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 6.48 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 4.7 seconds</span></span>
 <span><span class="co">#&gt; Success rate: 50 %</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Testing simulated_annealing method...</span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 4 </span></span>
-<span><span class="co">#&gt; Start time: 2025-10-10 05:12:38 </span></span>
+<span><span class="co">#&gt; Start time: 2025-10-10 05:25:52 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 4 inaccessible sites</span></span>
@@ -757,7 +757,7 @@ success rate
 <span><span class="co">#&gt; Selection strategy: pareto_optimal </span></span>
 <span><span class="co">#&gt; Similarity threshold: 0.8 </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  [============--------------------------------------]   25.0% (1/4)  | Success:   0.0%  | Elapsed: 00:06 | ETA: 00:19 [==================================================]  100.0% (4/4)  | Success:  25.0%  | Elapsed: 00:06 | ETA: 00:00</span></span>
+<span><span class="co">#&gt;  [============--------------------------------------]   25.0% (1/4)  | Success:   0.0%  | Elapsed: 00:04 | ETA: 00:13 [==================================================]  100.0% (4/4)  | Success:  25.0%  | Elapsed: 00:04 | ETA: 00:00</span></span>
 <span><span class="co">#&gt; === PROCESSING COMPLETE ===</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === PROCESSING SUMMARY ===</span></span>
@@ -766,19 +766,19 @@ success rate
 <span><span class="co">#&gt; Successful: 1 </span></span>
 <span><span class="co">#&gt; Failed: 3 </span></span>
 <span><span class="co">#&gt; Success rate: 25.0% </span></span>
-<span><span class="co">#&gt; Total time: 00:06 </span></span>
+<span><span class="co">#&gt; Total time: 00:04 </span></span>
 <span><span class="co">#&gt; Avg time per site: 0.014 seconds </span></span>
 <span><span class="co">#&gt; Status: COMPLETED</span></span>
 <span><span class="co">#&gt; ========================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 6.56 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 4.7 seconds</span></span>
 <span><span class="co">#&gt; Success rate: 25 %</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Testing genetic method...</span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 4 </span></span>
-<span><span class="co">#&gt; Start time: 2025-10-10 05:12:44 </span></span>
+<span><span class="co">#&gt; Start time: 2025-10-10 05:25:57 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 4 inaccessible sites</span></span>
@@ -795,7 +795,7 @@ success rate
 <span><span class="co">#&gt; Selection strategy: pareto_optimal </span></span>
 <span><span class="co">#&gt; Similarity threshold: 0.8 </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  [============--------------------------------------]   25.0% (1/4)  | Success:   0.0%  | Elapsed: 00:06 | ETA: 00:19 [==================================================]  100.0% (4/4)  | Success:   0.0%  | Elapsed: 00:06 | ETA: 00:00</span></span>
+<span><span class="co">#&gt;  [============--------------------------------------]   25.0% (1/4)  | Success:   0.0%  | Elapsed: 00:04 | ETA: 00:13 [==================================================]  100.0% (4/4)  | Success:   0.0%  | Elapsed: 00:04 | ETA: 00:00</span></span>
 <span><span class="co">#&gt; === PROCESSING COMPLETE ===</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === PROCESSING SUMMARY ===</span></span>
@@ -804,13 +804,13 @@ success rate
 <span><span class="co">#&gt; Successful: 0 </span></span>
 <span><span class="co">#&gt; Failed: 4 </span></span>
 <span><span class="co">#&gt; Success rate: 0.0% </span></span>
-<span><span class="co">#&gt; Total time: 00:06 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.014 seconds </span></span>
+<span><span class="co">#&gt; Total time: 00:04 </span></span>
+<span><span class="co">#&gt; Avg time per site: 0.012 seconds </span></span>
 <span><span class="co">#&gt; Status: COMPLETED</span></span>
 <span><span class="co">#&gt; ========================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 6.59 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 4.59 seconds</span></span>
 <span><span class="co">#&gt; Success rate: 0 %</span></span>
 <span></span>
 <span><span class="co"># Create comparison table</span></span>
@@ -828,9 +828,9 @@ success rate
 <span><span class="co">#&gt; Algorithm Comparison:</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">comparison_df</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                                  Method Time_sec Success_Rate Mean_Similarity</span></span>
-<span><span class="co">#&gt; random                           random     6.48           50           0.808</span></span>
-<span><span class="co">#&gt; simulated_annealing simulated_annealing     6.56           25           0.816</span></span>
-<span><span class="co">#&gt; genetic                         genetic     6.59            0              NA</span></span>
+<span><span class="co">#&gt; random                           random     4.70           50           0.808</span></span>
+<span><span class="co">#&gt; simulated_annealing simulated_annealing     4.70           25           0.816</span></span>
+<span><span class="co">#&gt; genetic                         genetic     4.59            0              NA</span></span>
 <span><span class="co">#&gt;                     Spatial_Score</span></span>
 <span><span class="co">#&gt; random                       0.75</span></span>
 <span><span class="co">#&gt; simulated_annealing          0.50</span></span>
@@ -895,7 +895,7 @@ success rate
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 5 </span></span>
-<span><span class="co">#&gt; Start time: 2025-10-10 05:12:51 </span></span>
+<span><span class="co">#&gt; Start time: 2025-10-10 05:26:02 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 5 inaccessible sites</span></span>
@@ -912,7 +912,7 @@ success rate
 <span><span class="co">#&gt; Selection strategy: pareto_optimal </span></span>
 <span><span class="co">#&gt; Similarity threshold: 0.8 </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  [==========----------------------------------------]   20.0% (1/5)  | Success:   0.0%  | Elapsed: 00:06 | ETA: 00:25 [==================================================]  100.0% (5/5)  | Success:  20.0%  | Elapsed: 00:06 | ETA: 00:00</span></span>
+<span><span class="co">#&gt;  [==========----------------------------------------]   20.0% (1/5)  | Success:   0.0%  | Elapsed: 00:04 | ETA: 00:18 [==================================================]  100.0% (5/5)  | Success:  20.0%  | Elapsed: 00:04 | ETA: 00:00</span></span>
 <span><span class="co">#&gt; === PROCESSING COMPLETE ===</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === PROCESSING SUMMARY ===</span></span>
@@ -921,13 +921,13 @@ success rate
 <span><span class="co">#&gt; Successful: 1 </span></span>
 <span><span class="co">#&gt; Failed: 4 </span></span>
 <span><span class="co">#&gt; Success rate: 20.0% </span></span>
-<span><span class="co">#&gt; Total time: 00:06 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.019 seconds </span></span>
+<span><span class="co">#&gt; Total time: 00:04 </span></span>
+<span><span class="co">#&gt; Avg time per site: 0.014 seconds </span></span>
 <span><span class="co">#&gt; Status: COMPLETED</span></span>
 <span><span class="co">#&gt; ========================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 6.57 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 4.69 seconds</span></span>
 <span><span class="co">#&gt; Success rate: 20 %</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Constrained optimization completed!\n"</span><span class="op">)</span></span>
