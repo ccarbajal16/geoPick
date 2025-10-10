@@ -81,7 +81,7 @@ raster_data <- create_synthetic_raster(
   n_layers = 5
 )
 
-cat("Environmental raster created with", raster_data$n_layers, "layers\n")
+cat("Environmental raster created with", terra::nlyr(raster_data), "layers\n")
 ```
 
 ### Step 2: Basic Optimization
