@@ -25,7 +25,8 @@ Imports:
     stats,
     utils,
     methods,
-    parallel
+    parallel,
+    units
 Suggests:
     testthat (>= 3.0.0),
     knitr,
