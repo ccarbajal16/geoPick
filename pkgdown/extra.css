@@ -25,11 +25,22 @@
 }
 
 /* Syntax highlighting improvements */
-code {
+:not(pre) > code {
   background-color: #f1f3f4;
   padding: 0.2em 0.4em;
   border-radius: 0.25rem;
   font-size: 0.9em;
+}
+
+.sourceCode pre {
+  line-height: 1.5;
+}
+
+.sourceCode pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.95em;
+  display: block;
 }
 
 /* Function reference improvements */
