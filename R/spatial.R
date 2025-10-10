@@ -1007,10 +1007,18 @@ calculate_spatial_fitness <- function(sites, existing_sites = NULL,
   
   # Normalize metrics to 0-1 scale (higher is better)
   # Clustering index: closer to 1 (random) is better than clustered (<1)
-  clustering_score <- pmin(1, pmax(0, 2 - abs(metrics$clustering_index - 1)))
+  clustering_score <- if (is.na(metrics$clustering_index)) {
+    0.5
+  } else {
+    pmin(1, pmax(0, 2 - abs(metrics$clustering_index - 1)))
+  }
   
   # Spatial evenness: lower coefficient of variation is better (more even)
-  evenness_score <- pmax(0, 1 - pmin(1, metrics$spatial_evenness))
+  evenness_score <- if (is.na(metrics$spatial_evenness)) {
+    0.5
+  } else {
+    pmax(0, 1 - pmin(1, metrics$spatial_evenness))
+  }
   
   # Distance to existing: moderate distance is preferred
   existing_score <- 0.5  # Default neutral score
