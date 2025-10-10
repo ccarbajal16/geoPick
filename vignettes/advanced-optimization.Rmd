@@ -156,12 +156,17 @@ if (nrow(results_advanced$alternative_sites) > 0) {
     alt_sites$spatial_score,
     alt_sites$composite_score
   )
+  criteria_matrix <- criteria_matrix[stats::complete.cases(criteria_matrix), , drop = FALSE]
   
-  criteria_cor <- cor(criteria_matrix, use = "complete.obs")
-  colnames(criteria_cor) <- rownames(criteria_cor) <- c("Similarity", "Spatial", "Composite")
-  
-  cat("Criteria Correlations:\n")
-  print(round(criteria_cor, 3))
+  if (nrow(criteria_matrix) > 1) {
+    criteria_cor <- stats::cor(criteria_matrix, use = "complete.obs")
+    colnames(criteria_cor) <- rownames(criteria_cor) <- c("Similarity", "Spatial", "Composite")
+    
+    cat("Criteria Correlations:\n")
+    print(round(criteria_cor, 3))
+  } else {
+    cat("Insufficient non-missing data to compute criteria correlations.\n")
+  }
 }
 ```
 
@@ -171,21 +176,25 @@ if (nrow(results_advanced$alternative_sites) > 0) {
 # Identify Pareto-optimal solutions
 if (nrow(results_advanced$alternative_sites) > 0) {
   # Apply Pareto optimization to similarity vs spatial scores
-  pareto_indices <- apply_pareto_optimization(
-    criteria_matrix[, 1:2],  # similarity vs spatial
-    maximize = c(TRUE, TRUE)
-  )
+  if (nrow(criteria_matrix) > 0) {
+    pareto_indices <- apply_pareto_optimization(
+      criteria_matrix[, 1:2, drop = FALSE],  # similarity vs spatial
+      maximize = c(TRUE, TRUE)
+    )
   
-  cat("Pareto Analysis Results:\n")
-  cat("- Total alternatives:", nrow(alt_sites), "\n")
-  cat("- Pareto-optimal solutions:", length(pareto_indices), "\n")
-  cat("- Pareto efficiency:", round(length(pareto_indices) / nrow(alt_sites) * 100, 1), "%\n")
-  
-  # Show Pareto-optimal alternatives
-  if (length(pareto_indices) > 0) {
-    pareto_sites <- alt_sites[pareto_indices, ]
-    cat("\nPareto-optimal alternatives:\n")
-    print(pareto_sites[, c("x", "y", "similarity_score", "spatial_score", "composite_score")])
+    cat("Pareto Analysis Results:\n")
+    cat("- Total alternatives:", nrow(alt_sites), "\n")
+    cat("- Pareto-optimal solutions:", length(pareto_indices), "\n")
+    cat("- Pareto efficiency:", round(length(pareto_indices) / nrow(alt_sites) * 100, 1), "%\n")
+    
+    # Show Pareto-optimal alternatives
+    if (length(pareto_indices) > 0) {
+      pareto_sites <- alt_sites[pareto_indices, ]
+      cat("\nPareto-optimal alternatives:\n")
+      print(pareto_sites[, c("x", "y", "similarity_score", "spatial_score", "composite_score")])
+    }
+  } else {
+    cat("Pareto analysis skipped due to insufficient complete data.\n")
   }
 }
 ```
