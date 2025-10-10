@@ -437,13 +437,17 @@ benchmark_df <- do.call(rbind, lapply(benchmark_results, function(x) {
   )
 }))
 
+benchmark_df <- benchmark_df[stats::complete.cases(benchmark_df), , drop = FALSE]
+
 cat("Benchmark Results:\n")
 print(benchmark_df)
 ```
 
 ```{r fig.cap="Performance benchmark comparison showing time vs quality trade-offs"}
 # Visualize benchmark results
-if (nrow(benchmark_df) > 0) {
+if (nrow(benchmark_df) > 0 &&
+    all(is.finite(benchmark_df$Time_sec)) &&
+    all(is.finite(benchmark_df$Mean_Similarity))) {
   par(mfrow = c(1, 2))
   
   # Processing time comparison
