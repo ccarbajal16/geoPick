@@ -20,6 +20,15 @@ home:
     href: https://github.com/ccarbajal16/geoPick
   - text: Report a bug
     href: https://github.com/ccarbajal16/geoPick/issues
+  - text: Contributing guide
+    href: CONTRIBUTING.html
+  sidebar:
+    structure:
+    - links
+    - license
+    - citation
+    - authors
+    - dev
 
 navbar:
   title: "geoPick"
