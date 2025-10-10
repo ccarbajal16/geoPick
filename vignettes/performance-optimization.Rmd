@@ -83,15 +83,18 @@ profiling_results <- profile_optimization_performance(
 cat("Performance Profiling Results:\n")
 cat("- Main function time:", round(profiling_results$main_function$mean_time, 2), "seconds\n")
 
-if (!is.na(profiling_results$candidate_extraction$mean_time)) {
+if (!is.null(profiling_results$candidate_extraction$mean_time) &&
+    !is.na(profiling_results$candidate_extraction$mean_time)) {
   cat("- Candidate extraction:", round(profiling_results$candidate_extraction$mean_time, 3), "seconds\n")
 }
 
-if (!is.na(profiling_results$similarity_calculation$mean_time)) {
+if (!is.null(profiling_results$similarity_calculation$mean_time) &&
+    !is.na(profiling_results$similarity_calculation$mean_time)) {
   cat("- Similarity calculation:", round(profiling_results$similarity_calculation$mean_time, 3), "seconds\n")
 }
 
-if (!is.na(profiling_results$spatial_optimization$mean_time)) {
+if (!is.null(profiling_results$spatial_optimization$mean_time) &&
+    !is.na(profiling_results$spatial_optimization$mean_time)) {
   cat("- Spatial optimization:", round(profiling_results$spatial_optimization$mean_time, 3), "seconds\n")
 }
 ```
