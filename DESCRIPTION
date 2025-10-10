@@ -4,7 +4,7 @@ Title: Advanced Alternative Sites Optimization for Environmental Sampling
 Version: 1.0.0
 Date: 2024-01-15
 Authors@R: c(
-    person("Your", "Name", email = "your.email@example.com", role = c("aut", "cre")),
+    person("Carlos", email = "ccarbajal@educagis.com", role = c("aut", "cre")),
     person("Contributor", "Name", email = "contributor@example.com", role = "ctb")
     )
 Description: Provides advanced algorithms for optimizing alternative sampling site 
