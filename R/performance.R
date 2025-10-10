@@ -307,29 +307,6 @@ profile_memory_usage <- function(inaccessible_sites, raster_data,
   )
 }
 
-#' Get current memory usage in MB
-#'
-#' @return Memory usage in megabytes
-get_memory_usage <- function() {
-  # Get memory usage (works on most systems)
-  tryCatch({
-    if (.Platform$OS.type == "windows") {
-      # Windows-specific memory check
-      memory_info <- system("tasklist /FI \"PID eq %s\" /FO CSV" %s% Sys.getpid(), 
-                           intern = TRUE)
-      # Parse memory from tasklist output (simplified)
-      return(as.numeric(object.size(ls(envir = .GlobalEnv))) / 1024^2)
-    } else {
-      # Unix-like systems
-      memory_info <- system(paste("ps -o rss= -p", Sys.getpid()), intern = TRUE)
-      return(as.numeric(memory_info) / 1024)  # Convert KB to MB
-    }
-  }, error = function(e) {
-    # Fallback: estimate from R objects
-    return(as.numeric(object.size(ls(envir = .GlobalEnv))) / 1024^2)
-  })
-}
-
 #' Generate performance optimization recommendations
 #'
 #' @param profiling_results Results from performance profiling
