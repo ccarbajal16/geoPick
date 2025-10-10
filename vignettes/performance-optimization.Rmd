@@ -65,7 +65,7 @@ cat("Test datasets created:\n")
 cat("- Small:", nrow(small_sites), "sites\n")
 cat("- Medium:", nrow(medium_sites), "sites\n")
 cat("- Large:", nrow(large_sites), "sites\n")
-cat("- Environmental layers:", raster_data$n_layers, "\n")
+cat("- Environmental layers:", terra::nlyr(raster_data), "\n")
 ```
 
 ## Performance Profiling
