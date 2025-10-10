@@ -545,7 +545,7 @@ calculate_overall_quality_metrics <- function(alternative_sites, successful_resu
   if (n_successful > 0) {
     similarity_stats <- list(
       mean = mean(alternative_sites$similarity_score, na.rm = TRUE),
-      median = median(alternative_sites$similarity_score, na.rm = TRUE),
+      median = stats::median(alternative_sites$similarity_score, na.rm = TRUE),
       sd = sd(alternative_sites$similarity_score, na.rm = TRUE),
       min = min(alternative_sites$similarity_score, na.rm = TRUE),
       max = max(alternative_sites$similarity_score, na.rm = TRUE),
@@ -559,7 +559,7 @@ calculate_overall_quality_metrics <- function(alternative_sites, successful_resu
     # Composite score statistics
     composite_stats <- list(
       mean = mean(alternative_sites$composite_score, na.rm = TRUE),
-      median = median(alternative_sites$composite_score, na.rm = TRUE),
+      median = stats::median(alternative_sites$composite_score, na.rm = TRUE),
       sd = sd(alternative_sites$composite_score, na.rm = TRUE)
     )
   } else {
@@ -2050,7 +2050,7 @@ create_results_summary <- function(results) {
     sim_scores <- results$alternative_sites$similarity_score
     summary$similarity_summary <- list(
       mean = mean(sim_scores, na.rm = TRUE),
-      median = median(sim_scores, na.rm = TRUE),
+      median = stats::median(sim_scores, na.rm = TRUE),
       min = min(sim_scores, na.rm = TRUE),
       max = max(sim_scores, na.rm = TRUE)
     )
@@ -2120,7 +2120,7 @@ create_similarity_analysis_summary <- function(results) {
     n_scores = length(valid_scores),
     distribution = list(
       mean = mean(valid_scores),
-      median = median(valid_scores),
+      median = stats::median(valid_scores),
       sd = sd(valid_scores),
       quartiles = quantile(valid_scores, c(0.25, 0.75))
     ),
@@ -2319,7 +2319,7 @@ create_export_summary_report <- function(results, export_path, export_status) {
     "",
     "Quality Metrics:",
     paste("- Mean similarity:", round(mean(results$alternative_sites$similarity_score, na.rm = TRUE), 3)),
-    paste("- Median similarity:", round(median(results$alternative_sites$similarity_score, na.rm = TRUE), 3)),
+    paste("- Median similarity:", round(stats::median(results$alternative_sites$similarity_score, na.rm = TRUE), 3)),
     "",
     "Export Status:",
     paste("- Files exported:", length(export_status$exported_files)),

@@ -45,7 +45,7 @@ normalize_criteria_matrix <- function(criteria_matrix, method = "min_max") {
         }
       },
       "robust" = {
-        median_val <- median(col_data, na.rm = TRUE)
+        median_val <- stats::median(col_data, na.rm = TRUE)
         mad_val <- mad(col_data, na.rm = TRUE)
         if (mad_val == 0) {
           rep(0.5, length(col_data))  # No variation

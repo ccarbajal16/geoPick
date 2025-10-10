@@ -51,7 +51,7 @@ calculate_similarity_statistics <- function(similarity_scores,
   basic_stats <- list(
     count = length(valid_scores),
     mean = mean(valid_scores),
-    median = median(valid_scores),
+    median = stats::median(valid_scores),
     sd = sd(valid_scores),
     min = min(valid_scores),
     max = max(valid_scores),
@@ -546,7 +546,7 @@ bootstrap_median_ci <- function(x, confidence_level = 0.95, n_bootstrap = 1000) 
   # Generate bootstrap samples
   bootstrap_medians <- replicate(n_bootstrap, {
     sample_indices <- sample(length(x), replace = TRUE)
-    median(x[sample_indices])
+    stats::median(x[sample_indices])
   })
   
   # Calculate percentile confidence interval

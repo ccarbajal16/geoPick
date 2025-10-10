@@ -268,7 +268,7 @@ normalize_environmental_data <- function(data, method = "zscore",
       
     } else if (method == "robust") {
       # Robust normalization using median and MAD
-      var_median <- median(var_data, na.rm = TRUE)
+      var_median <- stats::median(var_data, na.rm = TRUE)
       var_mad <- mad(var_data, na.rm = TRUE)
       
       if (var_mad == 0) {
@@ -397,7 +397,7 @@ handle_missing_values <- function(data, method = "pairwise",
       if (method == "mean") {
         impute_value <- mean(var_data, na.rm = TRUE)
       } else if (method == "median") {
-        impute_value <- median(var_data, na.rm = TRUE)
+        impute_value <- stats::median(var_data, na.rm = TRUE)
       }
       
       if (!is.na(impute_value)) {

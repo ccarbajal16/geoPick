@@ -44,7 +44,7 @@ profile_optimization_performance <- function(inaccessible_sites,
   
   profiling_results$main_function <- list(
     mean_time = mean(main_times),
-    median_time = median(main_times),
+    median_time = stats::median(main_times),
     min_time = min(main_times),
     max_time = max(main_times),
     times = main_times
@@ -118,7 +118,7 @@ profile_candidate_extraction <- function(site_coords, raster_data,
   
   list(
     mean_time = mean(times),
-    median_time = median(times),
+    median_time = stats::median(times),
     times = times,
     component = "candidate_extraction"
   )
@@ -174,7 +174,7 @@ profile_similarity_calculation <- function(site_coords, raster_data,
   
   list(
     mean_time = mean(times),
-    median_time = median(times),
+    median_time = stats::median(times),
     times = times,
     n_candidates = nrow(candidates),
     component = "similarity_calculation"
@@ -226,7 +226,7 @@ profile_spatial_optimization <- function(site_coords, raster_data,
   
   list(
     mean_time = mean(times),
-    median_time = median(times),
+    median_time = stats::median(times),
     times = times,
     n_candidates = nrow(candidates),
     component = "spatial_optimization"
