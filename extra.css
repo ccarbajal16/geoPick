@@ -1,0 +1,150 @@
+/* Custom CSS for alternativesites pkgdown site */
+
+/* Brand colors */
+:root {
+  --primary-color: #0054AD;
+  --secondary-color: #2E8B57;
+  --accent-color: #FF6B35;
+  --success-color: #28a745;
+  --warning-color: #ffc107;
+  --danger-color: #dc3545;
+}
+
+/* Header styling */
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.3em;
+}
+
+/* Code blocks */
+.sourceCode {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 0.375rem;
+  padding: 1rem;
+}
+
+/* Syntax highlighting improvements */
+code {
+  background-color: #f1f3f4;
+  padding: 0.2em 0.4em;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
+}
+
+/* Function reference improvements */
+.ref-index th {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.ref-index .icon {
+  width: 20px;
+}
+
+/* Article navigation */
+.contents h2 {
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 0.5rem;
+}
+
+/* Badges */
+.badge {
+  font-size: 0.8em;
+}
+
+.badge-primary {
+  background-color: var(--primary-color);
+}
+
+.badge-success {
+  background-color: var(--success-color);
+}
+
+/* Cards */
+.card {
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  font-weight: 600;
+}
+
+/* Tables */
+.table {
+  font-size: 0.9em;
+}
+
+.table th {
+  background-color: #f8f9fa;
+  border-top: none;
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+  background-color: #003d7a;
+  border-color: #003d7a;
+}
+
+/* Alerts */
+.alert-info {
+  background-color: #e7f3ff;
+  border-color: #b3d9ff;
+  color: #0c5460;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  border-color: #c3e6cb;
+  color: #155724;
+}
+
+.alert-warning {
+  background-color: #fff3cd;
+  border-color: #ffeaa7;
+  color: #856404;
+}
+
+/* Footer */
+.footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  margin-top: 3rem;
+  padding: 2rem 0;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  .navbar-brand {
+    font-size: 1.1em;
+  }
+  
+  .sourceCode {
+    font-size: 0.8em;
+  }
+}
+
+/* Print styles */
+@media print {
+  .navbar,
+  .footer,
+  .btn,
+  .sidebar {
+    display: none !important;
+  }
+  
+  .main {
+    margin-left: 0 !important;
+  }
+}
