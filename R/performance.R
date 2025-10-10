@@ -612,7 +612,8 @@ extract_buffer_data_optimized <- function(site_coords, raster_data,
     # Use standard extraction
     buffer_zone <- create_buffer_zone(site_coords, buffer_distance,
                                      crs = terra::crs(raster_data))
-    return(extract_buffer_data(raster_data, buffer_zone))
+    return(extract_buffer_data(raster_data, buffer_zone,
+                               site_coords, buffer_distance))
   }
   
   # Apply optimization strategy
@@ -628,7 +629,8 @@ extract_buffer_data_optimized <- function(site_coords, raster_data,
     # In-memory processing
     buffer_zone <- create_buffer_zone(site_coords, buffer_distance,
                                      crs = terra::crs(raster_data))
-    return(extract_buffer_data(raster_data, buffer_zone))
+    return(extract_buffer_data(raster_data, buffer_zone,
+                               site_coords, buffer_distance))
   }
 }
 
@@ -654,7 +656,8 @@ extract_buffer_data_streaming <- function(site_coords, raster_data,
   cropped_raster <- terra::crop(raster_data, buffer_ext)
   
   # Extract data from cropped raster
-  buffer_data <- extract_buffer_data(cropped_raster, buffer_zone)
+  buffer_data <- extract_buffer_data(cropped_raster, buffer_zone,
+                                     site_coords, buffer_distance)
   
   # Clean up temporary objects
   rm(cropped_raster)
@@ -679,7 +682,8 @@ extract_buffer_data_cached <- function(site_coords, raster_data,
   # For now, use standard extraction with periodic garbage collection
   buffer_zone <- create_buffer_zone(site_coords, buffer_distance,
                                    crs = terra::crs(raster_data))
-  buffer_data <- extract_buffer_data(raster_data, buffer_zone)
+  buffer_data <- extract_buffer_data(raster_data, buffer_zone,
+                                     site_coords, buffer_distance)
   
   # Periodic cleanup
   if (runif(1) < 1/optimization_strategy$gc_frequency) {

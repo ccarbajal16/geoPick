@@ -400,7 +400,8 @@ extract_candidate_sites_from_buffer <- function(site_coords, raster_data,
                                    crs = terra::crs(raster_data))
   
   # Extract environmental data within buffer
-  buffer_data <- extract_buffer_data(raster_data, buffer_zone)
+  buffer_data <- extract_buffer_data(raster_data, buffer_zone,
+                                     site_coords, buffer_distance)
   
   if (nrow(buffer_data) == 0) {
     return(data.frame())
@@ -741,7 +742,8 @@ analyze_problem_characteristics <- function(inaccessible_sites, raster_data,
   sample_site <- c(inaccessible_sites$x[1], inaccessible_sites$y[1])
   buffer_zone <- create_buffer_zone(sample_site, buffer_distance,
                                    crs = terra::crs(raster_data))
-  sample_candidates <- extract_buffer_data(raster_data, buffer_zone)
+  sample_candidates <- extract_buffer_data(raster_data, buffer_zone,
+                                           sample_site, buffer_distance)
   avg_candidates_per_site <- nrow(sample_candidates)
   
   # Analyze data characteristics
@@ -2434,16 +2436,42 @@ create_buffer_zone <- function(site_coords, buffer_distance, crs = "EPSG:4326") 
 #' @param buffer_zone SpatVector polygon defining the buffer
 #'
 #' @return Data frame with coordinates and raster values inside the buffer
-extract_buffer_data <- function(raster_data, buffer_zone) {
+extract_buffer_data <- function(raster_data, buffer_zone, site_coords,
+                                buffer_distance, max_samples = 1000) {
   stopifnot(inherits(raster_data, "SpatRaster"))
+  stopifnot(length(site_coords) == 2)
+  if (!is.numeric(buffer_distance) || buffer_distance <= 0) {
+    stop("buffer_distance must be a positive numeric value", call. = FALSE)
+  }
 
-  masked_raster <- terra::mask(raster_data, buffer_zone)
-  buffer_df <- terra::as.data.frame(masked_raster, xy = TRUE, na.rm = TRUE)
+  sample_size <- min(max_samples, terra::ncell(raster_data))
+  angles <- runif(sample_size, 0, 2 * pi)
+  radii <- sqrt(runif(sample_size)) * buffer_distance
+  coords <- cbind(
+    x = site_coords[1] + radii * cos(angles),
+    y = site_coords[2] + radii * sin(angles)
+  )
 
-  if (nrow(buffer_df) == 0) {
+  raster_ext <- terra::ext(raster_data)
+  inside <- coords[, 1] >= raster_ext[1] & coords[, 1] <= raster_ext[2] &
+            coords[, 2] >= raster_ext[3] & coords[, 2] <= raster_ext[4]
+  coords <- coords[inside, , drop = FALSE]
+
+  if (nrow(coords) == 0) {
     return(data.frame())
   }
 
-  buffer_df <- buffer_df[stats::complete.cases(buffer_df), , drop = FALSE]
-  buffer_df
+  extracted <- terra::extract(raster_data, coords)
+  if (is.null(extracted) || nrow(extracted) == 0) {
+    return(data.frame())
+  }
+
+  valid <- stats::complete.cases(extracted)
+  if (!any(valid)) {
+    return(data.frame())
+  }
+
+  coords_valid <- coords[valid, , drop = FALSE]
+  values <- extracted[valid, , drop = FALSE]
+  cbind(x = coords_valid[, 1], y = coords_valid[, 2], values)
 }
