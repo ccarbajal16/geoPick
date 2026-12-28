@@ -1,9 +1,15 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file. -->
 
-# geoPick
+# geoPick <img src="man/figures/logo.png" align="right" height="139" alt="geoPick logo" />
 
+<!-- badges: start -->
 [![R-CMD-check](https://github.com/ccarbajal16/geoPick/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ccarbajal16/geoPick/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://github.com/ccarbajal16/geoPick/actions/workflows/pkgdown.yaml/badge.svg)](https://ccarbajal16.github.io/geoPick/)
+[![R >= 4.0.0](https://img.shields.io/badge/R-%E2%89%A5%204.0.0-276DC3?logo=r&logoColor=white)](https://cran.r-project.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ccarbajal16/geoPick/blob/main/LICENSE.md)
+[![GitHub last commit](https://img.shields.io/github/last-commit/ccarbajal16/geoPick)](https://github.com/ccarbajal16/geoPick/commits/main)
+<!-- badges: end -->
 
 **geoPick** finds nearby replacements for inaccessible environmental
 sampling sites. Give it the original coordinates and a raster of
