@@ -3,6 +3,7 @@
 <url><loc>https://ccarbajal16.github.io/geoPick/CODE_OF_CONDUCT.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/CONTRIBUTING.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/LICENSE-text.html</loc></url>
+<url><loc>https://ccarbajal16.github.io/geoPick/LICENSE.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/articles/advanced-optimization.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/articles/geoPick-introduction.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/articles/index.html</loc></url>
@@ -156,7 +157,6 @@
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/generate_validation_report.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/genetic_algorithm_optimizer.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/geoPick-package.html</loc></url>
-<url><loc>https://ccarbajal16.github.io/geoPick/reference/geoPick.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/get_memory_usage.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/handle_constraint_violations.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/handle_missing_values.html</loc></url>
@@ -206,6 +206,7 @@
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/rate_spatial_quality.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/rate_success_rate_quality.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/sample_candidates_efficiently.html</loc></url>
+<url><loc>https://ccarbajal16.github.io/geoPick/reference/save_config.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/select_optimal_algorithms.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/select_optimization_algorithm.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/select_similarity_method.html</loc></url>
@@ -227,10 +228,10 @@
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/tournament_selection.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/tune_algorithm_parameters.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/tune_performance_parameters.html</loc></url>
-<url><loc>https://ccarbajal16.github.io/geoPick/reference/tune_selection_parameters.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/tune_similarity_parameters.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/tune_spatial_parameters.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/update_config.html</loc></url>
+<url><loc>https://ccarbajal16.github.io/geoPick/reference/update_progress.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/validate.optimization_config.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/validate_algorithm_improvements.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/validate_confidence_intervals_requirement.html</loc></url>

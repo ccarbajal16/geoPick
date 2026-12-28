@@ -1,0 +1,15 @@
+# Print profiling summary
+
+Print profiling summary
+
+## Usage
+
+``` r
+print_profiling_summary(profiling_results)
+```
+
+## Arguments
+
+- profiling_results:
+
+  Profiling results

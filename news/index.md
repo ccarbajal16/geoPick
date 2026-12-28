@@ -1,0 +1,163 @@
+# Changelog
+
+## geoPick (development version)
+
+- [`optimize_alternative_sites()`](https://ccarbajal16.github.io/geoPick/reference/optimize_alternative_sites.md)
+  now requires a projected raster. Transform site coordinates to the
+  same CRS and specify distances in its map units.
+- Candidate weights and optional Pareto filtering now determine the
+  winning replacement. Minimum distances and similarity thresholds
+  remain fixed. Use
+  [`optimize_spatial_selection()`](https://ccarbajal16.github.io/geoPick/reference/optimize_spatial_selection.md)
+  for joint optimization of a set of sites.
+- Single-layer rasters, mixed Gower comparisons, failed-site
+  diagnostics, and configuration round trips now have regression tests.
+
+## geoPick 1.0.0
+
+### Major Features
+
+- **Core Optimization Engine**: Complete implementation of alternative
+  sites optimization with environmental similarity, spatial
+  optimization, and multi-criteria decision making
+- **Advanced Similarity Metrics**: Support for Mahalanobis, Euclidean,
+  and Gower distances with mixed data types
+- **Spatial Optimization Algorithms**: Simulated annealing, genetic
+  algorithms, and adaptive selection methods
+- **Multi-Criteria Decision Making**: Flexible weighting systems and
+  Pareto optimization
+- **Performance Optimization**: Parallel processing, memory management,
+  and fast algorithms for large datasets
+
+### Similarity Functions
+
+- [`calculate_environmental_similarity()`](https://ccarbajal16.github.io/geoPick/reference/calculate_environmental_similarity.md):
+  Multivariate environmental similarity with multiple distance metrics
+- [`normalize_environmental_data()`](https://ccarbajal16.github.io/geoPick/reference/normalize_environmental_data.md):
+  Data normalization with multiple methods (z-score, min-max, robust)
+- [`handle_missing_values()`](https://ccarbajal16.github.io/geoPick/reference/handle_missing_values.md):
+  Comprehensive missing value handling strategies
+- [`compute_mahalanobis_distance()`](https://ccarbajal16.github.io/geoPick/reference/compute_mahalanobis_distance.md),
+  [`compute_euclidean_distance()`](https://ccarbajal16.github.io/geoPick/reference/compute_euclidean_distance.md),
+  [`compute_gower_distance()`](https://ccarbajal16.github.io/geoPick/reference/compute_gower_distance.md):
+  Specialized distance calculations
+
+### Spatial Optimization
+
+- [`optimize_spatial_selection()`](https://ccarbajal16.github.io/geoPick/reference/optimize_spatial_selection.md):
+  Advanced spatial optimization with multiple algorithms
+- [`simulated_annealing_optimizer()`](https://ccarbajal16.github.io/geoPick/reference/simulated_annealing_optimizer.md):
+  Simulated annealing implementation with adaptive cooling
+- [`genetic_algorithm_optimizer()`](https://ccarbajal16.github.io/geoPick/reference/genetic_algorithm_optimizer.md):
+  Genetic algorithm with customizable operators
+- [`calculate_spatial_metrics()`](https://ccarbajal16.github.io/geoPick/reference/calculate_spatial_metrics.md):
+  Comprehensive spatial quality assessment
+
+### Multi-Criteria Decision Making
+
+- [`multi_criteria_selection()`](https://ccarbajal16.github.io/geoPick/reference/multi_criteria_selection.md):
+  Flexible multi-criteria optimization
+- [`apply_pareto_optimization()`](https://ccarbajal16.github.io/geoPick/reference/apply_pareto_optimization.md):
+  Pareto frontier analysis for conflicting objectives
+- [`calculate_composite_scores()`](https://ccarbajal16.github.io/geoPick/reference/calculate_composite_scores.md):
+  Weighted scoring with multiple combination methods
+- [`calculate_accessibility_scores()`](https://ccarbajal16.github.io/geoPick/reference/calculate_accessibility_scores.md):
+  Accessibility constraint integration
+
+### Performance & Validation
+
+- [`profile_optimization_performance()`](https://ccarbajal16.github.io/geoPick/reference/profile_optimization_performance.md):
+  Comprehensive performance profiling
+- [`implement_performance_optimizations()`](https://ccarbajal16.github.io/geoPick/reference/implement_performance_optimizations.md):
+  Automatic performance optimization
+- [`validate_algorithm_improvements()`](https://ccarbajal16.github.io/geoPick/reference/validate_algorithm_improvements.md):
+  Statistical validation and benchmarking
+- [`optimize_memory_usage()`](https://ccarbajal16.github.io/geoPick/reference/optimize_memory_usage.md):
+  Memory optimization for large datasets
+
+### Quality Assessment
+
+- [`calculate_similarity_statistics()`](https://ccarbajal16.github.io/geoPick/reference/calculate_similarity_statistics.md):
+  Detailed similarity statistics with confidence intervals
+- [`evaluate_spatial_distribution()`](https://ccarbajal16.github.io/geoPick/reference/evaluate_spatial_distribution.md):
+  Spatial pattern analysis and quality metrics
+- [`generate_diagnostic_report()`](https://ccarbajal16.github.io/geoPick/reference/generate_diagnostic_report.md):
+  Comprehensive diagnostic reporting
+
+### Reporting & Visualization
+
+- [`generate_performance_comparison_report()`](https://ccarbajal16.github.io/geoPick/reference/generate_performance_comparison_report.md):
+  Detailed performance reports
+- [`create_performance_visualization_data()`](https://ccarbajal16.github.io/geoPick/reference/create_performance_visualization_data.md):
+  Data preparation for visualization
+- [`export_validation_results_csv()`](https://ccarbajal16.github.io/geoPick/reference/export_validation_results_csv.md):
+  Results export functionality
+
+### Configuration & Utilities
+
+- [`create_optimization_config()`](https://ccarbajal16.github.io/geoPick/reference/create_optimization_config.md):
+  Flexible configuration system
+- [`validate_config()`](https://ccarbajal16.github.io/geoPick/reference/validate_config.md):
+  Configuration validation
+- [`create_benchmark_dataset()`](https://ccarbajal16.github.io/geoPick/reference/create_benchmark_dataset.md):
+  Benchmark dataset generation
+- [`sample_candidates_efficiently()`](https://ccarbajal16.github.io/geoPick/reference/sample_candidates_efficiently.md):
+  Efficient candidate sampling for large datasets
+
+### Documentation
+
+- **Comprehensive Vignettes**: Four detailed vignettes covering
+  introduction, advanced optimization, performance optimization, and
+  validation
+- **Complete Function Documentation**: Detailed documentation for all
+  exported functions
+- **Examples**: Extensive examples throughout documentation
+- **Best Practices**: Guidelines for optimal usage
+
+### Performance Improvements
+
+- **Fast Similarity Calculations**: Optimized implementations using
+  vectorized operations
+- **Parallel Processing**: Multi-core support for large datasets
+- **Memory Optimization**: Efficient memory management for large raster
+  datasets
+- **Adaptive Algorithms**: Automatic algorithm selection based on
+  problem characteristics
+
+### Quality Assurance
+
+- **Comprehensive Testing**: Extensive test suite covering all major
+  functionality
+- **Statistical Validation**: Built-in validation against baseline
+  methods
+- **Performance Benchmarking**: Automated performance testing and
+  comparison
+- **Diagnostic Tools**: Comprehensive failure analysis and quality
+  assessment
+
+------------------------------------------------------------------------
+
+### Development Notes
+
+### Package Structure
+
+- **R/**: Core R functions organized by functionality
+- **man/**: Complete function documentation
+- **vignettes/**: Four comprehensive tutorial vignettes
+- **tests/**: Extensive test suite
+- **examples/**: Practical usage examples
+
+### Dependencies
+
+- **Required**: R (\>= 4.0.0), terra (\>= 1.6.0), stats, utils, methods,
+  parallel
+- **Suggested**: testthat (\>= 3.0.0), knitr, rmarkdown, sf, ggplot2,
+  dplyr
+
+### Future Enhancements
+
+- Integration with additional spatial data formats
+- Enhanced visualization capabilities
+- Additional optimization algorithms
+- Extended accessibility constraint types
+- Real-time optimization monitoring
