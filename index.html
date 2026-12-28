@@ -72,19 +72,30 @@
 <!-- badges: start -->
 
 <p><strong>geoPick</strong> finds nearby replacements for inaccessible environmental sampling sites. Give it the original coordinates and a raster of environmental variables. It returns a table of alternatives, scores for each replacement, and a reason for each site it could not replace.</p>
+<p>It supports two ways of working:</p>
+<ul>
+<li>
+<strong>Replace individual sites</strong> with <code><a href="reference/optimize_alternative_sites.html">optimize_alternative_sites()</a></code>, which searches the raster around each inaccessible site.</li>
+<li>
+<strong>Adapt a complete design and test it</strong> with the experimental ECSSR workflow: <code><a href="reference/ecssr_design.html">ecssr_design()</a></code> builds a field-ready design from a pool of accessible candidates, and <code><a href="reference/validate_ecssr.html">validate_ecssr()</a></code> checks how well it predicts on an independent spatial holdout.</li>
+</ul>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>Use R 4.0 or later. The installer resolves dependencies, including <code>terra</code>.</p>
+<p>Use R 4.0 or later. We recommend <a href="https://pak.r-lib.org/" class="external-link">pak</a>, which installs from GitHub and resolves all dependencies, including <code>terra</code>, in one step:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># install.packages("devtools")</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"ccarbajal16/geoPick"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"ccarbajal16/geoPick"</span><span class="op">)</span></span></code></pre></div>
+<p>To reproduce an analysis, install a tagged <a href="https://github.com/ccarbajal16/geoPick/releases" class="external-link">release</a> instead of the development version:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"ccarbajal16/geoPick@v1.1.0"</span><span class="op">)</span></span></code></pre></div>
+<p><code>remotes::install_github("ccarbajal16/geoPick")</code> also works. The articles are available on the <a href="https://ccarbajal16.github.io/geoPick/">package website</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="quick-start">Quick start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
 </h2>
 <p>This example creates a small environmental gradient in memory. No files or downloads are needed after installation.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ccarbajal16.github.io/geoPick">geoPick</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rspatial.org/" class="external-link">terra</a></span><span class="op">)</span></span>
 <span></span>
@@ -106,7 +117,7 @@
 <span>  config <span class="op">=</span> <span class="va">config</span>,</span>
 <span>  buffer_distance <span class="op">=</span> <span class="fl">50</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">quality_metrics</span><span class="op">$</span><span class="va">success_rate</span></span>
 <span><span class="co">#&gt; [1] 1</span></span>
 <span><span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">result</span><span class="op">$</span><span class="va">alternative_sites</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"original_site_id"</span>, <span class="st">"x"</span>, <span class="st">"y"</span>,</span>
@@ -128,7 +139,7 @@
 <li>
 <strong>Existing sites:</strong> pass a second <code>x</code>, <code>y</code> data frame as <code>existing_sites</code> to exclude candidates too close to those locations. This does not enforce separation between replacements chosen in independent searches.</li>
 </ul>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">config</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/create_optimization_config.html">create_optimization_config</a></span><span class="op">(</span></span>
 <span>  similarity_config <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"euclidean"</span>, threshold <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span>,</span>
 <span>  spatial_config <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min_distance <span class="op">=</span> <span class="fl">20</span><span class="op">)</span>,</span>
@@ -143,7 +154,7 @@
 <div class="section level2">
 <h2 id="check-the-results">Check the results<a class="anchor" aria-label="anchor" href="#check-the-results"></a>
 </h2>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span><span class="op">$</span><span class="va">diagnostics</span><span class="op">$</span><span class="va">algorithm_parameters</span></span>
 <span><span class="va">result</span><span class="op">$</span><span class="va">diagnostics</span><span class="op">$</span><span class="va">failed_sites</span></span>
 <span><span class="va">result</span><span class="op">$</span><span class="va">diagnostics</span><span class="op">$</span><span class="va">processing_errors</span></span></code></pre></div>
@@ -180,9 +191,49 @@
 </table>
 </div>
 <div class="section level2">
-<h2 id="adapt-a-complete-design-and-evaluate-predictions">Adapt a complete design and evaluate predictions<a class="anchor" aria-label="anchor" href="#adapt-a-complete-design-and-evaluate-predictions"></a>
+<h2 id="ecssr-from-a-sampling-plan-to-a-spatial-prediction-test">ECSSR: from a sampling plan to a spatial prediction test<a class="anchor" aria-label="anchor" href="#ecssr-from-a-sampling-plan-to-a-spatial-prediction-test"></a>
 </h2>
-<p>For a <strong>pre-screened pool of accessible reserves</strong>, the experimental <code><a href="reference/ecssr_design.html">ecssr_design()</a></code> keeps reachable sites, prevents reuse of replacements and scores how closely the replacement environments match those lost. <code><a href="reference/validate_ecssr.html">validate_ecssr()</a></code> compares the original, retained and adapted designs on a common spatial holdout. Each new location needs its own measurement. See the <a href="https://ccarbajal16.github.io/geoPick/articles/ecssr.html">five-block example</a> or run <code><a href="articles/ecssr.html">vignette("ecssr", package = "geoPick")</a></code> with vignettes installed.</p>
+<p>Replacing sites one at a time can shift the design away from the environments it was meant to cover. The experimental ECSSR workflow (Environmentally Constrained Sampling Site Replacement) adapts the <strong>whole design</strong> instead. It then checks whether the adapted design still supports good predictions. It works with a <strong>pre-screened pool of accessible candidates</strong>, never reuses a replacement, and scores how closely the replacements match the environments that were lost.</p>
+<p>All tables need <code>site_id</code>, <code>x</code> and <code>y</code> in the CRS of the projected raster. Candidates can carry an <code>accessibility</code> score from 0 to 1. Observations and the holdout also need a numeric <code>response</code>.</p>
+<p><strong>Step 1. Adapt the design</strong></p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ccarbajal16.github.io/geoPick">geoPick</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rspatial.org/" class="external-link">terra</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">design</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ecssr_design.html">ecssr_design</a></span><span class="op">(</span></span>
+<span>  original_sites <span class="op">=</span> <span class="va">original_sites</span>,</span>
+<span>  inaccessible_ids <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"S05"</span>, <span class="st">"S12"</span>, <span class="st">"S18"</span><span class="op">)</span>,</span>
+<span>  candidates <span class="op">=</span> <span class="va">accessible_candidates</span>,</span>
+<span>  raster_data <span class="op">=</span> <span class="va">environmental_raster</span>,</span>
+<span>  buffer_distance <span class="op">=</span> <span class="fl">500</span>,</span>
+<span>  min_distance <span class="op">=</span> <span class="fl">100</span>,</span>
+<span>  min_similarity <span class="op">=</span> <span class="fl">0.75</span>,</span>
+<span>  weights <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    similarity <span class="op">=</span> <span class="fl">0.40</span>,</span>
+<span>    spatial <span class="op">=</span> <span class="fl">0.20</span>,</span>
+<span>    accessibility <span class="op">=</span> <span class="fl">0.10</span>,</span>
+<span>    representativeness <span class="op">=</span> <span class="fl">0.30</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><strong>Step 2. Inspect the new design</strong></p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">design</span><span class="op">$</span><span class="va">adapted</span>      <span class="co"># complete design for field work</span></span>
+<span><span class="va">design</span><span class="op">$</span><span class="va">assignments</span>  <span class="co"># which candidate replaces each original site</span></span>
+<span><span class="va">design</span><span class="op">$</span><span class="va">diagnostics</span>  <span class="co"># environmental representativeness of each design</span></span></code></pre></div>
+<p><strong>Step 3. Validate predictive performance</strong></p>
+<p>Measure the response at every site in the adapted design. Responses are never copied from the sites that were replaced. Then compare predictions on a holdout region that was set aside before planning:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">validation</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/validate_ecssr.html">validate_ecssr</a></span><span class="op">(</span></span>
+<span>  design <span class="op">=</span> <span class="va">design</span>,</span>
+<span>  observations <span class="op">=</span> <span class="va">field_observations</span>,</span>
+<span>  holdout <span class="op">=</span> <span class="va">independent_validation_sites</span>,</span>
+<span>  raster_data <span class="op">=</span> <span class="va">environmental_raster</span>,</span>
+<span>  min_separation <span class="op">=</span> <span class="fl">250</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">validation</span><span class="op">$</span><span class="va">metrics</span>      <span class="co"># RMSE, MAE and predictive R-squared by design</span></span>
+<span><span class="va">validation</span><span class="op">$</span><span class="va">predictions</span>  <span class="co"># predictions for each holdout site</span></span></code></pre></div>
+<p>For a complete, reproducible run, see the <a href="https://ccarbajal16.github.io/geoPick/articles/ecssr.html">five-block soil pH example</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="further-reading">Further reading<a class="anchor" aria-label="anchor" href="#further-reading"></a>
