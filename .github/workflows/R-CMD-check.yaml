@@ -3,8 +3,28 @@
 on:
   push:
     branches: [main, master]
+    paths-ignore:
+      # Files excluded by .Rbuildignore cannot affect R CMD check.
+      - 'README.md'
+      - 'README.Rmd'
+      - 'CONTRIBUTING.md'
+      - 'CODE_OF_CONDUCT.md'
+      - '.gitignore'
+      - '_pkgdown.yml'
+      - 'pkgdown/**'
+      - '**.png'
   pull_request:
     branches: [main, master]
+    paths-ignore:
+      # Files excluded by .Rbuildignore cannot affect R CMD check.
+      - 'README.md'
+      - 'README.Rmd'
+      - 'CONTRIBUTING.md'
+      - 'CODE_OF_CONDUCT.md'
+      - '.gitignore'
+      - '_pkgdown.yml'
+      - 'pkgdown/**'
+      - '**.png'
 
 name: R-CMD-check
 
