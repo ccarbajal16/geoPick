@@ -122,6 +122,17 @@ use `optimize_spatial_selection()`.
 | No candidates meet the minimum distance | Existing sites, `min_distance`, and search radius |
 | A processing error | The original row number and message in `processing_errors` |
 
+## Adapt a complete design and evaluate predictions
+
+For a **pre-screened pool of accessible reserves**, the experimental
+`ecssr_design()` keeps reachable sites, prevents reuse of replacements
+and scores how closely the replacement environments match those lost.
+`validate_ecssr()` compares the original, retained and adapted designs
+on a common spatial holdout. Each new location needs its own
+measurement. See the [five-block
+example](https://ccarbajal16.github.io/geoPick/articles/ecssr.html) or
+run `vignette("ecssr", package = "geoPick")` with vignettes installed.
+
 ## Further reading
 
 - [Getting

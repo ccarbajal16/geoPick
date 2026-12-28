@@ -1,5 +1,9 @@
 # geoPick (development version)
 
+* Experimental `ecssr_design()` adapts an existing sampling plan using a
+  feasible candidate pool, with a distribution-preservation score and an
+  audit trail. `validate_ecssr()` compares predictions on a common spatial
+  holdout using measurements at the actual sites.
 * `optimize_alternative_sites()` now requires a projected raster. Transform
   site coordinates to the same CRS and specify distances in its map units.
 * Candidate weights and optional Pareto filtering now determine the winning
