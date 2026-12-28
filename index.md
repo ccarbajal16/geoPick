@@ -148,6 +148,8 @@ with vignettes installed.
   profiling](https://ccarbajal16.github.io/geoPick/articles/performance-optimization.html)
 - [Validation and
   diagnostics](https://ccarbajal16.github.io/geoPick/articles/validation-and-diagnostics.html)
+- [ECSSR: from a sampling plan to a spatial prediction
+  test](https://ccarbajal16.github.io/geoPick/articles/ecssr.html)
 - [Function
   reference](https://ccarbajal16.github.io/geoPick/reference/index.html)
 
