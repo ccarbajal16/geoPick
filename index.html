@@ -45,6 +45,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="articles/geoPick-introduction.html">Introduction</a></li>
+    <li><a class="dropdown-item" href="articles/ecssr.html">ECSSR and predictive validation</a></li>
     <li><a class="dropdown-item" href="articles/advanced-optimization.html">Advanced Optimization</a></li>
     <li><a class="dropdown-item" href="articles/performance-optimization.html">Performance Optimization</a></li>
     <li><a class="dropdown-item" href="articles/validation-and-diagnostics.html">Validation &amp; Diagnostics</a></li>
@@ -173,6 +174,11 @@
 </tr>
 </tbody>
 </table>
+</div>
+<div class="section level2">
+<h2 id="adapt-a-complete-design-and-evaluate-predictions">Adapt a complete design and evaluate predictions<a class="anchor" aria-label="anchor" href="#adapt-a-complete-design-and-evaluate-predictions"></a>
+</h2>
+<p>For a <strong>pre-screened pool of accessible reserves</strong>, the experimental <code><a href="reference/ecssr_design.html">ecssr_design()</a></code> keeps reachable sites, prevents reuse of replacements and scores how closely the replacement environments match those lost. <code><a href="reference/validate_ecssr.html">validate_ecssr()</a></code> compares the original, retained and adapted designs on a common spatial holdout. Each new location needs its own measurement. See the <a href="https://ccarbajal16.github.io/geoPick/articles/ecssr.html">five-block example</a> or run <code><a href="articles/ecssr.html">vignette("ecssr", package = "geoPick")</a></code> with vignettes installed.</p>
 </div>
 <div class="section level2">
 <h2 id="further-reading">Further reading<a class="anchor" aria-label="anchor" href="#further-reading"></a>

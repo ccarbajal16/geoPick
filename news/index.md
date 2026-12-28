@@ -2,6 +2,13 @@
 
 ## geoPick (development version)
 
+- Experimental
+  [`ecssr_design()`](https://ccarbajal16.github.io/geoPick/reference/ecssr_design.md)
+  adapts an existing sampling plan using a feasible candidate pool, with
+  a distribution-preservation score and an audit trail.
+  [`validate_ecssr()`](https://ccarbajal16.github.io/geoPick/reference/validate_ecssr.md)
+  compares predictions on a common spatial holdout using measurements at
+  the actual sites.
 - [`optimize_alternative_sites()`](https://ccarbajal16.github.io/geoPick/reference/optimize_alternative_sites.md)
   now requires a projected raster. Transform site coordinates to the
   same CRS and specify distances in its map units.

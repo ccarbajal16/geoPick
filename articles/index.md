@@ -7,6 +7,8 @@
 
 ### Advanced Topics
 
+- [ECSSR: from a sampling plan to a spatial prediction
+  test](https://ccarbajal16.github.io/geoPick/articles/ecssr.md):
 - [Advanced Optimization
   Techniques](https://ccarbajal16.github.io/geoPick/articles/advanced-optimization.md):
 - [Performance Optimization for Large

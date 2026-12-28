@@ -6,6 +6,10 @@ Core optimization functions
 
 - [`optimize_alternative_sites()`](https://ccarbajal16.github.io/geoPick/reference/optimize_alternative_sites.md)
   : Optimize Alternative Site Selection
+- [`ecssr_design()`](https://ccarbajal16.github.io/geoPick/reference/ecssr_design.md)
+  : Adapt a sampling design using environmental and spatial constraints
+- [`validate_ecssr()`](https://ccarbajal16.github.io/geoPick/reference/validate_ecssr.md)
+  : Compare predictive performance after ECSSR replacement
 - [`create_optimization_config()`](https://ccarbajal16.github.io/geoPick/reference/create_optimization_config.md)
   : Create Optimization Configuration
 - [`calculate_environmental_similarity()`](https://ccarbajal16.github.io/geoPick/reference/calculate_environmental_similarity.md)
@@ -240,6 +244,8 @@ All remaining help topics
   : Disable early termination handling
 - [`display_progress()`](https://ccarbajal16.github.io/geoPick/reference/display_progress.md)
   : Display current progress
+- [`ecssr_design()`](https://ccarbajal16.github.io/geoPick/reference/ecssr_design.md)
+  : Adapt a sampling design using environmental and spatial constraints
 - [`enable_early_termination()`](https://ccarbajal16.github.io/geoPick/reference/enable_early_termination.md)
   : Enable early termination handling
 - [`encode_categorical_variables()`](https://ccarbajal16.github.io/geoPick/reference/encode_categorical_variables.md)
@@ -475,6 +481,8 @@ All remaining help topics
   : Validate data integrity across all result components
 - [`validate_diagnostic_information_requirement()`](https://ccarbajal16.github.io/geoPick/reference/validate_diagnostic_information_requirement.md)
   : Validate diagnostic information requirement (4.4)
+- [`validate_ecssr()`](https://ccarbajal16.github.io/geoPick/reference/validate_ecssr.md)
+  : Compare predictive performance after ECSSR replacement
 - [`validate_optimization_inputs()`](https://ccarbajal16.github.io/geoPick/reference/validate_optimization_inputs.md)
   : Validate inputs for optimization function
 - [`validate_optimization_results()`](https://ccarbajal16.github.io/geoPick/reference/validate_optimization_results.md)

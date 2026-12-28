@@ -125,6 +125,21 @@ use
 | No candidates meet the minimum distance | Existing sites, `min_distance`, and search radius |
 | A processing error | The original row number and message in `processing_errors` |
 
+## Adapt a complete design and evaluate predictions
+
+For a **pre-screened pool of accessible reserves**, the experimental
+[`ecssr_design()`](https://ccarbajal16.github.io/geoPick/reference/ecssr_design.md)
+keeps reachable sites, prevents reuse of replacements and scores how
+closely the replacement environments match those lost.
+[`validate_ecssr()`](https://ccarbajal16.github.io/geoPick/reference/validate_ecssr.md)
+compares the original, retained and adapted designs on a common spatial
+holdout. Each new location needs its own measurement. See the
+[five-block
+example](https://ccarbajal16.github.io/geoPick/articles/ecssr.html) or
+run
+[`vignette("ecssr", package = "geoPick")`](https://ccarbajal16.github.io/geoPick/articles/ecssr.md)
+with vignettes installed.
+
 ## Further reading
 
 - [Getting

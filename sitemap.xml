@@ -5,6 +5,7 @@
 <url><loc>https://ccarbajal16.github.io/geoPick/LICENSE-text.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/LICENSE.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/articles/advanced-optimization.html</loc></url>
+<url><loc>https://ccarbajal16.github.io/geoPick/articles/ecssr.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/articles/geoPick-introduction.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/articles/index.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/articles/performance-optimization.html</loc></url>
@@ -121,6 +122,7 @@
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/detect_spatial_overlap.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/disable_early_termination.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/display_progress.html</loc></url>
+<url><loc>https://ccarbajal16.github.io/geoPick/reference/ecssr_design.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/enable_early_termination.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/encode_categorical_variables.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/enforce_minimum_distance.html</loc></url>
@@ -239,6 +241,7 @@
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/validate_criteria_weights.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/validate_data_integrity.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/validate_diagnostic_information_requirement.html</loc></url>
+<url><loc>https://ccarbajal16.github.io/geoPick/reference/validate_ecssr.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/validate_optimization_inputs.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/validate_optimization_results.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/validate_similarity_statistics_requirement.html</loc></url>

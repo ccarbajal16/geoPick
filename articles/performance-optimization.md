@@ -79,7 +79,7 @@ profiling_results <- profile_optimization_performance(
 #> Profiling main optimization function...
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 3 
-#> Start time: 2026-12-28 03:21:58 
+#> Start time: 2026-12-28 04:07:24 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 3 inaccessible sites
@@ -106,12 +106,12 @@ profiling_results <- profile_optimization_performance(
 #> ========================
 #> 
 #> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.18 seconds
+#> Processing time: 0.17 seconds
 #> Success rate: 0 %
 #> 
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 3 
-#> Start time: 2026-12-28 03:21:58 
+#> Start time: 2026-12-28 04:07:25 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 3 inaccessible sites
@@ -133,17 +133,17 @@ profiling_results <- profile_optimization_performance(
 #> Failed: 3 
 #> Success rate: 0.0% 
 #> Total time: 00:00 
-#> Avg time per site: 0.012 seconds 
+#> Avg time per site: 0.014 seconds 
 #> Status: COMPLETED
 #> ========================
 #> 
 #> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.05 seconds
+#> Processing time: 0.06 seconds
 #> Success rate: 0 %
 #> 
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 3 
-#> Start time: 2026-12-28 03:21:58 
+#> Start time: 2026-12-28 04:07:25 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 3 inaccessible sites
@@ -178,16 +178,16 @@ profiling_results <- profile_optimization_performance(
 #> 
 #> === Performance Profiling Summary ===
 #> Main Function Performance:
-#>   Mean time: 0.095 seconds
-#>   Range: 0.051 - 0.181 seconds
+#>   Mean time: 0.096 seconds
+#>   Range: 0.053 - 0.176 seconds
 #> 
 #> Component Performance:
 #>   Candidate extraction: 0.006 s
 #>   Similarity calculation: 0.003 s
-#>   Spatial optimization: 0.009 s
+#>   Spatial optimization: 0.01 s
 #> 
 #> Memory Usage:
-#>   Peak memory: 289.2 MB
+#>   Peak memory: 290 MB
 #>   Memory increase: 0 MB
 
 cat("Performance Profiling Results:\n")
@@ -211,7 +211,7 @@ if (!is.null(profiling_results$spatial_optimization$mean_time) &&
     !is.na(profiling_results$spatial_optimization$mean_time)) {
   cat("- Spatial optimization:", round(profiling_results$spatial_optimization$mean_time, 3), "seconds\n")
 }
-#> - Spatial optimization: 0.009 seconds
+#> - Spatial optimization: 0.01 seconds
 ```
 
 ### Analyzing Performance Recommendations
@@ -294,7 +294,7 @@ result_small <- optimize_alternative_sites(
 )
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 3 
-#> Start time: 2026-12-28 03:21:59 
+#> Start time: 2026-12-28 04:07:25 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 3 inaccessible sites
@@ -316,7 +316,7 @@ result_small <- optimize_alternative_sites(
 #> Failed: 3 
 #> Success rate: 0.0% 
 #> Total time: 00:00 
-#> Avg time per site: 0.011 seconds 
+#> Avg time per site: 0.010 seconds 
 #> Status: COMPLETED
 #> ========================
 #> 
@@ -481,7 +481,7 @@ batch_results <- process_sites_in_batches(
 #> Processing batch 1 of 3 (sites 1 - 3 )
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 3 
-#> Start time: 2026-12-28 03:21:59 
+#> Start time: 2026-12-28 04:07:26 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 3 inaccessible sites
@@ -514,7 +514,7 @@ batch_results <- process_sites_in_batches(
 #> Processing batch 2 of 3 (sites 4 - 6 )
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 3 
-#> Start time: 2026-12-28 03:21:59 
+#> Start time: 2026-12-28 04:07:26 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 3 inaccessible sites
@@ -536,7 +536,7 @@ batch_results <- process_sites_in_batches(
 #> Failed: 3 
 #> Success rate: 0.0% 
 #> Total time: 00:00 
-#> Avg time per site: 0.012 seconds 
+#> Avg time per site: 0.011 seconds 
 #> Status: COMPLETED
 #> ========================
 #> 
@@ -547,7 +547,7 @@ batch_results <- process_sites_in_batches(
 #> Processing batch 3 of 3 (sites 7 - 8 )
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 2 
-#> Start time: 2026-12-28 03:21:59 
+#> Start time: 2026-12-28 04:07:26 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 2 inaccessible sites
@@ -602,7 +602,7 @@ system.time({
   )
 })
 #>    user  system elapsed 
-#>   0.001   0.000   0.002
+#>   0.002   0.000   0.002
 
 # Fast method timing
 system.time({
@@ -613,7 +613,7 @@ system.time({
   )
 })
 #>    user  system elapsed 
-#>   0.001   0.000   0.000
+#>       0       0       0
 
 # Check correlation between methods
 correlation <- cor(standard_scores, fast_scores)
@@ -672,7 +672,7 @@ system.time({
 })
 #> Small candidate set, using genetic algorithm
 #>    user  system elapsed 
-#>  76.109   0.048  76.203
+#>  74.782   0.038  74.824
 
 cat("Fast spatial optimization completed\n")
 #> Fast spatial optimization completed
@@ -752,7 +752,7 @@ for (config_name in names(benchmark_configs)) {
 #> Benchmarking fast configuration...
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 6 
-#> Start time: 2026-12-28 03:23:16 
+#> Start time: 2026-12-28 04:08:42 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 6 inaccessible sites
@@ -785,7 +785,7 @@ for (config_name in names(benchmark_configs)) {
 #> Benchmarking balanced configuration...
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 6 
-#> Start time: 2026-12-28 03:23:17 
+#> Start time: 2026-12-28 04:08:42 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 6 inaccessible sites
@@ -807,18 +807,18 @@ for (config_name in names(benchmark_configs)) {
 #> Failed: 6 
 #> Success rate: 0.0% 
 #> Total time: 00:00 
-#> Avg time per site: 0.012 seconds 
+#> Avg time per site: 0.011 seconds 
 #> Status: COMPLETED
 #> ========================
 #> 
 #> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.09 seconds
+#> Processing time: 0.08 seconds
 #> Success rate: 0 %
 #> 
 #> Benchmarking optimized configuration...
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 6 
-#> Start time: 2026-12-28 03:23:17 
+#> Start time: 2026-12-28 04:08:42 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 6 inaccessible sites
@@ -932,10 +932,10 @@ memory_result <- monitor_memory_usage(
   raster_data = raster_data,
   config = optimized_config
 )
-#> Initial memory usage: 310.8 MB
+#> Initial memory usage: 311.8 MB
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 5 
-#> Start time: 2026-12-28 03:23:17 
+#> Start time: 2026-12-28 04:08:42 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 5 inaccessible sites
@@ -965,7 +965,7 @@ memory_result <- monitor_memory_usage(
 #> Processing time: 0.07 seconds
 #> Success rate: 0 %
 #> 
-#> Final memory usage: 310.8 MB
+#> Final memory usage: 311.8 MB
 #> Memory increase: 0 MB
 ```
 

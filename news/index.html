@@ -21,6 +21,7 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/geoPick-introduction.html">Introduction</a></li>
+    <li><a class="dropdown-item" href="../articles/ecssr.html">ECSSR and predictive validation</a></li>
     <li><a class="dropdown-item" href="../articles/advanced-optimization.html">Advanced Optimization</a></li>
     <li><a class="dropdown-item" href="../articles/performance-optimization.html">Performance Optimization</a></li>
     <li><a class="dropdown-item" href="../articles/validation-and-diagnostics.html">Validation &amp; Diagnostics</a></li>
@@ -42,7 +43,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="geopick-development-version">geoPick (development version)<a class="anchor" aria-label="anchor" href="#geopick-development-version"></a></h2>
-<ul><li>
+<ul><li>Experimental <code><a href="../reference/ecssr_design.html">ecssr_design()</a></code> adapts an existing sampling plan using a feasible candidate pool, with a distribution-preservation score and an audit trail. <code><a href="../reference/validate_ecssr.html">validate_ecssr()</a></code> compares predictions on a common spatial holdout using measurements at the actual sites.</li>
+<li>
 <code><a href="../reference/optimize_alternative_sites.html">optimize_alternative_sites()</a></code> now requires a projected raster. Transform site coordinates to the same CRS and specify distances in its map units.</li>
 <li>Candidate weights and optional Pareto filtering now determine the winning replacement. Minimum distances and similarity thresholds remain fixed. Use <code><a href="../reference/optimize_spatial_selection.html">optimize_spatial_selection()</a></code> for joint optimization of a set of sites.</li>
 <li>Single-layer rasters, mixed Gower comparisons, failed-site diagnostics, and configuration round trips now have regression tests.</li>
