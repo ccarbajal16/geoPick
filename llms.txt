@@ -1,4 +1,4 @@
-# geoPick ![geoPick logo](reference/figures/logo.png)
+# geoPick
 
 **geoPick** finds nearby replacements for inaccessible environmental
 sampling sites. Give it the original coordinates and a raster of
