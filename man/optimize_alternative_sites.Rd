@@ -20,7 +20,7 @@ optimize_alternative_sites(
 Must contain columns named 'x' and 'y' with numeric coordinates.}
 
 \item{raster_data}{SpatRaster object containing environmental covariates.
-Should have multiple layers representing different environmental variables.}
+Use one or more layers in the same projected coordinate system as the sites.}
 
 \item{config}{optimization_config object with algorithm parameters. 
 Created using \code{\link{create_optimization_config}}.}
@@ -41,56 +41,33 @@ A \code{selection_results} object containing:
 \details{
 This function implements a comprehensive workflow for alternative site selection:
 
-1. \strong{Candidate Extraction}: Identifies potential alternative sites within 
+1. \strong{Candidate Extraction}: Identifies potential alternative sites within
    buffer zones around inaccessible locations
 2. \strong{Environmental Similarity}: Calculates similarity between inaccessible 
    and candidate sites using advanced distance metrics
-3. \strong{Spatial Optimization}: Optimizes spatial distribution using algorithms 
-   like simulated annealing or genetic algorithms
-4. \strong{Multi-Criteria Selection}: Combines environmental, spatial, and 
-   accessibility criteria for final selection
+3. \strong{Separation}: Excludes candidates closer than \code{min_distance}
+   to an existing site. For nearest existing distance d and search radius r,
+   the spatial score is d/(d+r), or 0.5 if no existing sites are supplied.
+4. \strong{Scoring}: Returns the highest weighted score among eligible points,
+   optionally restricting the choice to the Pareto frontier. Ties go to
+   the first sampled point. The default accessibility score is 1;
+   verify access separately before fieldwork.
 
-The function supports multiple similarity methods (Mahalanobis, Euclidean, Gower),
-spatial optimization algorithms, and handles both continuous and categorical 
-environmental variables.
+Each original site is processed independently. Use
+\code{\link{optimize_spatial_selection}} for joint selection of multiple sites.
 }
 \examples{
-\dontrun{
-# Basic usage
-library(terra)
-
-# Create example data
-inaccessible_sites <- data.frame(
-  x = c(100, 200, 300),
-  y = c(150, 250, 350)
+sites <- data.frame(x = c(100, 200, 300), y = c(100, 200, 300))
+r <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 400,
+                 ymin = 0, ymax = 400, crs = "EPSG:32618")
+r <- terra::setValues(r, seq_len(terra::ncell(r)))
+config <- create_optimization_config(
+  performance_config = list(parallel_processing = FALSE)
 )
-
-# Load environmental raster (replace with your data)
-raster_data <- rast("environmental_layers.tif")
-
-# Run optimization
-results <- optimize_alternative_sites(
-  inaccessible_sites = inaccessible_sites,
-  raster_data = raster_data,
-  buffer_distance = 500
-)
-
-# View results
-print(results)
-summary(results$alternative_sites)
-
-# Custom configuration
-config <- create_optimization_config()
-config$similarity$method <- "mahalanobis"
-config$similarity$threshold <- 0.8
-
-results <- optimize_alternative_sites(
-  inaccessible_sites = inaccessible_sites,
-  raster_data = raster_data,
-  config = config,
-  buffer_distance = 400
-)
-}
+set.seed(42)
+results <- optimize_alternative_sites(sites, r, config, buffer_distance = 50)
+results$alternative_sites
+results$diagnostics$failed_sites
 }
 \seealso{
 \code{\link{create_optimization_config}} for configuration options,
@@ -99,7 +76,7 @@ results <- optimize_alternative_sites(
 \code{\link{evaluate_spatial_distribution}} for quality assessment
 }
 \author{
-Your Name
+Carlos Carbajal
 }
 \keyword{spatial}
 \keyword{optimization}

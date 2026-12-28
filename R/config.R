@@ -85,7 +85,9 @@ validate_config <- function(config) {
          paste(valid_methods, collapse = ", "))
   }
   
-  if (config$similarity$threshold < 0 || config$similarity$threshold > 1) {
+  threshold <- config$similarity$threshold
+  if (!is.numeric(threshold) || length(threshold) != 1L ||
+      !is.finite(threshold) || threshold < 0 || threshold > 1) {
     stop("similarity$threshold must be between 0 and 1")
   }
   
@@ -102,8 +104,10 @@ validate_config <- function(config) {
          paste(valid_spatial_methods, collapse = ", "))
   }
   
-  if (config$spatial$min_distance < 0) {
-    stop("spatial$min_distance must be non-negative")
+  distance <- config$spatial$min_distance
+  if (!is.numeric(distance) || length(distance) != 1L ||
+      !is.finite(distance) || distance < 0) {
+    stop("spatial$min_distance must be a finite non-negative number")
   }
   
   if (config$spatial$max_iterations <= 0) {
@@ -111,6 +115,13 @@ validate_config <- function(config) {
   }
   
   # Validate selection configuration
+  weights <- config$selection$criteria_weights
+  if (!is.numeric(weights) || length(weights) != 3L || any(!is.finite(weights)) ||
+      (!is.null(names(weights)) &&
+       !setequal(names(weights), c("similarity", "spatial", "accessibility")))) {
+    stop("criteria_weights must contain three finite weights for similarity, ",
+         "spatial and accessibility")
+  }
   if (abs(sum(config$selection$criteria_weights) - 1.0) > 1e-6) {
     stop("selection$criteria_weights must sum to 1.0")
   }
@@ -245,8 +256,8 @@ create_progress_tracker <- function(total_sites, enable_progress = TRUE,
   
   progress_tracker
 }
-#
-' Save configuration to file
+
+#' Save configuration to file
 #'
 #' @param config optimization_config object
 #' @param file_path Path to save configuration file
@@ -260,14 +271,21 @@ save_config <- function(config, file_path) {
   
   validate_config(config)
   
-  # Convert to list and save as JSON
+  # JSON arrays lose vector names; preserve named weights as JSON objects.
   config_list <- unclass(config)
+  if (!is.null(names(config_list$selection$criteria_weights))) {
+    config_list$selection$criteria_weights <- as.list(config_list$selection$criteria_weights)
+  }
+  if (!is.null(names(config_list$similarity$variable_weights))) {
+    config_list$similarity$variable_weights <- as.list(config_list$similarity$variable_weights)
+  }
   
   # Create directory if it doesn't exist
   dir.create(dirname(file_path), recursive = TRUE, showWarnings = FALSE)
   
   # Save as JSON
-  jsonlite::write_json(config_list, file_path, pretty = TRUE, auto_unbox = TRUE)
+  jsonlite::write_json(config_list, file_path, pretty = TRUE, auto_unbox = TRUE,
+                       null = "null", digits = NA)
   
   invisible(TRUE)
 }
@@ -285,6 +303,11 @@ load_config <- function(file_path) {
   
   # Load JSON and convert to config object
   config_list <- jsonlite::read_json(file_path, simplifyVector = TRUE)
+  config_list$selection$criteria_weights <- unlist(config_list$selection$criteria_weights)
+  config_list$similarity$variable_weights <- unlist(config_list$similarity$variable_weights)
+  if (!length(config_list$similarity$categorical_vars)) {
+    config_list$similarity$categorical_vars <- character()
+  }
   
   # Reconstruct configuration object
   config <- create_optimization_config(
@@ -665,45 +688,7 @@ cleanup_parallel_processing <- function(cluster) {
   invisible(NULL)
 }
 
-#' Optimize memory usage for large raster operations
-#'
-#' @param raster_data SpatRaster object
-#' @param max_memory_gb Maximum memory to use in GB
-#'
-#' @return Optimized processing parameters
-#' @export
-optimize_memory_usage <- function(raster_data, max_memory_gb = 4) {
-  if (!inherits(raster_data, "SpatRaster")) {
-    stop("raster_data must be a SpatRaster object")
-  }
-  
-  # Calculate raster memory requirements
-  n_cells <- terra::ncell(raster_data)
-  n_layers <- terra::nlyr(raster_data)
-  
-  # Estimate memory per cell (8 bytes per double value)
-  memory_per_cell <- n_layers * 8
-  total_memory_gb <- (n_cells * memory_per_cell) / (1024^3)
-  
-  # Calculate optimal chunk size
-  max_memory_bytes <- max_memory_gb * (1024^3)
-  optimal_chunk_size <- floor(max_memory_bytes / memory_per_cell)
-  
-  # Ensure minimum chunk size
-  optimal_chunk_size <- max(optimal_chunk_size, 100)
-  
-  # Calculate number of chunks needed
-  n_chunks <- ceiling(n_cells / optimal_chunk_size)
-  
-  list(
-    total_memory_gb = total_memory_gb,
-    optimal_chunk_size = optimal_chunk_size,
-    n_chunks = n_chunks,
-    memory_efficient = total_memory_gb > max_memory_gb,
-    recommended_cores = min(4, max(1, floor(max_memory_gb / 2)))
-  )
-}#
-' Update progress tracker
+#' Update progress tracker
 #'
 #' @param progress_tracker Progress tracking object
 #' @param sites_completed Number of additional sites completed

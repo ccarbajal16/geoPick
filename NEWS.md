@@ -1,3 +1,13 @@
+# geoPick (development version)
+
+* `optimize_alternative_sites()` now requires a projected raster. Transform
+  site coordinates to the same CRS and specify distances in its map units.
+* Candidate weights and optional Pareto filtering now determine the winning
+  replacement. Minimum distances and similarity thresholds remain fixed.
+  Use `optimize_spatial_selection()` for joint optimization of a set of sites.
+* Single-layer rasters, mixed Gower comparisons, failed-site diagnostics,
+  and configuration round trips now have regression tests.
+
 # geoPick 1.0.0
 
 ## Major Features
@@ -78,7 +88,7 @@
 
 ---
 
-# Development Notes
+## Development Notes
 
 ## Package Structure
 

@@ -5,7 +5,7 @@ We welcome contributions to the geoPick package! This document provides guidelin
 ## Types of Contributions
 
 ### Bug Reports
-- Use the [GitHub issue tracker](https://github.com/yourusername/geoPick/issues)
+- Use the [GitHub issue tracker](https://github.com/ccarbajal16/geoPick/issues)
 - Include a minimal reproducible example
 - Describe expected vs actual behavior
 - Include session information (`sessionInfo()`)
@@ -103,7 +103,7 @@ test_that("calculate_environmental_similarity works correctly", {
 devtools::test()
 
 # Run specific test file
-devtools::test_file("tests/testthat/test-similarity.R")
+devtools::test(filter = "core-interfaces")
 
 # Check test coverage
 covr::package_coverage()
@@ -126,7 +126,8 @@ covr::package_coverage()
 
 1. **Fork and Branch**
    ```bash
-   git fork https://github.com/yourusername/geoPick
+   gh repo fork ccarbajal16/geoPick --clone
+   cd geoPick
    git checkout -b feature/your-feature-name
    ```
 
@@ -188,8 +189,8 @@ We use [Semantic Versioning](https://semver.org/):
 
 ## Getting Help
 
-- **Questions**: Open a [GitHub Discussion](https://github.com/yourusername/geoPick/discussions)
-- **Bugs**: Use the [Issue Tracker](https://github.com/yourusername/geoPick/issues)
+- **Questions**: Open a [GitHub Discussion](https://github.com/ccarbajal16/geoPick/discussions)
+- **Bugs**: Use the [Issue Tracker](https://github.com/ccarbajal16/geoPick/issues)
 - **Email**: Contact maintainers directly for sensitive issues
 
 ## Code of Conduct

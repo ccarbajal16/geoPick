@@ -831,27 +831,6 @@ assess_spatial_coverage <- function(coordinates, study_bounds) {
 # Helper functions for spatial analysis
 # ============================================================================
 
-#' Calculate nearest neighbor distances
-#'
-#' @param coordinates Data frame with x, y coordinates
-#'
-#' @return Vector of nearest neighbor distances
-calculate_nearest_neighbor_distances <- function(coordinates) {
-  n <- nrow(coordinates)
-  nn_distances <- numeric(n)
-  
-  for (i in seq_len(n)) {
-    # Calculate distances to all other points
-    distances <- sqrt(
-      (coordinates$x[i] - coordinates$x[-i])^2 + 
-      (coordinates$y[i] - coordinates$y[-i])^2
-    )
-    nn_distances[i] <- min(distances)
-  }
-  
-  nn_distances
-}
-
 #' Calculate nearest neighbor index
 #'
 #' @param coordinates Data frame with x, y coordinates

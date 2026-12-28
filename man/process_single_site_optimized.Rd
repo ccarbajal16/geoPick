@@ -10,8 +10,7 @@ process_single_site_optimized(
   raster_data,
   config,
   buffer_distance,
-  existing_sites = NULL,
-  cluster = NULL
+  existing_sites = NULL
 )
 }
 \arguments{
@@ -26,8 +25,6 @@ process_single_site_optimized(
 \item{buffer_distance}{Buffer distance for candidate extraction}
 
 \item{existing_sites}{Existing accessible sites (optional)}
-
-\item{cluster}{Parallel processing cluster (optional)}
 }
 \value{
 List with optimization results for the site

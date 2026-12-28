@@ -18,7 +18,7 @@ validate_algorithm_improvements <- function(test_sites,
   cat("=== Algorithm Validation ===\n")
   cat("Test sites:", nrow(test_sites), "\n")
   cat("Validation iterations:", n_iterations, "\n")
-  cat("Buffer distance:", buffer_distance, "m\n\n")
+  cat("Buffer distance:", buffer_distance, "map units\n\n")
   
   # Initialize validation results
   validation_results <- list()
@@ -34,8 +34,8 @@ validate_algorithm_improvements <- function(test_sites,
   optimized_config$spatial$optimization_method <- "simulated_annealing"
   
   cat("Comparing configurations:\n")
-  cat("Baseline: euclidean similarity, random spatial selection\n")
-  cat("Optimized: mahalanobis similarity, simulated annealing\n\n")
+  cat("Baseline: euclidean similarity, weighted candidate ranking\n")
+  cat("Optimized: mahalanobis similarity, weighted candidate ranking\n\n")
   
   # Run validation iterations
   baseline_results <- list()
@@ -466,7 +466,7 @@ generate_validation_report <- function(validation_analysis) {
   )
   
   # Recommendations
-  report$recommendations <- generate_validation_recommendations(
+  report$recommendations <- generate_benchmark_recommendations(
     validation_analysis$improvement_assessment
   )
   
@@ -589,10 +589,10 @@ create_benchmark_dataset <- function(n_sites = 20,
 
 #' Create synthetic raster data for testing
 #'
-#' @param extent Spatial extent
+#' @param extent Synthetic extent in metres (xmin, xmax, ymin, ymax).
 #' @param n_layers Number of layers
 #'
-#' @return Synthetic raster data structure
+#' @return A synthetic SpatRaster in EPSG:3857 with metre coordinates.
 #' @export
 create_synthetic_raster <- function(extent, n_layers) {
   stopifnot(length(extent) == 4, n_layers >= 1)
@@ -604,7 +604,7 @@ create_synthetic_raster <- function(extent, n_layers) {
     xmax = extent[2],
     ymin = extent[3],
     ymax = extent[4],
-    crs = "EPSG:4326"
+    crs = "EPSG:3857"
   )
 
   layers <- vector("list", n_layers)
@@ -641,9 +641,12 @@ generate_quality_report <- function(quality_comparison) {
 }
 
 generate_statistical_report <- function(significance_tests) {
-  significant_tests <- sum(sapply(significance_tests, function(test) {
-    !is.null(test) && test$p.value < 0.05
-  }))
+  if (!length(significance_tests)) {
+    return("No statistical tests were performed.")
+  }
+  significant_tests <- sum(vapply(significance_tests, function(test) {
+    isTRUE(test$p.value < 0.05)
+  }, logical(1)))
   
   paste(
     significant_tests, "out of", length(significance_tests),
@@ -651,7 +654,7 @@ generate_statistical_report <- function(significance_tests) {
   )
 }
 
-generate_validation_recommendations <- function(improvement_assessment) {
+generate_benchmark_recommendations <- function(improvement_assessment) {
   recommendations <- character(0)
   
   if (improvement_assessment$overall_assessment == "highly_successful") {

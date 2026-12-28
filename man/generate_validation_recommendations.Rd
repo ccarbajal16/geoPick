@@ -4,7 +4,7 @@
 \alias{generate_validation_recommendations}
 \title{Generate validation recommendations}
 \usage{
-generate_validation_recommendations(improvement_assessment)
+generate_validation_recommendations(validation_results)
 }
 \arguments{
 \item{validation_results}{Complete validation results}

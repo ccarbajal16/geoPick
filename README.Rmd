@@ -1,188 +1,138 @@
 ---
-output: github_document
+output:
+  github_document:
+    html_preview: false
 ---
 
-<!-- README.md is generated from README.Rmd. Please edit that file -->
+<!-- README.md is generated from README.Rmd. Please edit that file. -->
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>",
-  fig.path = "man/figures/README-",
-  out.width = "100%"
-)
+```{r, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
 ```
 
-# geoPick <img src="man/figures/logo.png" align="right" height="139" />
+# geoPick
 
-<!-- badges: start -->
-[![R-CMD-check](https://github.com/yourusername/geoPick/workflows/R-CMD-check/badge.svg)](https://github.com/yourusername/geoPick/actions)
-[![Codecov test coverage](https://codecov.io/gh/yourusername/geoPick/branch/main/graph/badge.svg)](https://app.codecov.io/gh/yourusername/geoPick?branch=main)
-[![CRAN status](https://www.r-pkg.org/badges/version/geoPick)](https://CRAN.R-project.org/package=geoPick)
-[![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
-<!-- badges: end -->
+[![R-CMD-check](https://github.com/ccarbajal16/geoPick/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ccarbajal16/geoPick/actions/workflows/R-CMD-check.yaml)
 
-## Overview
-
-The **geoPick** package provides advanced algorithms for optimizing alternative sampling site selection when original locations become inaccessible. This is a common challenge in environmental monitoring, ecological research, and field studies where sites may become unavailable due to access restrictions, environmental changes, or logistical constraints.
-
-## Key Features
-
-- 🎯 **Advanced Environmental Similarity**: Multiple distance metrics (Mahalanobis, Euclidean, Gower) with support for mixed data types
-- 🗺️ **Spatial Optimization**: Sophisticated algorithms (simulated annealing, genetic algorithms) for optimal spatial distribution  
-- ⚖️ **Multi-Criteria Decision Making**: Flexible weighting of environmental, spatial, and accessibility criteria
-- ⚡ **High Performance**: Parallel processing, memory optimization, and adaptive algorithms for large datasets
-- 📊 **Comprehensive Validation**: Built-in quality assessment, diagnostic tools, and performance benchmarking
+**geoPick** finds nearby replacements for inaccessible environmental sampling
+sites. Give it the original coordinates and a raster of environmental variables.
+It returns a table of alternatives, scores for each replacement, and a reason
+for each site it could not replace.
 
 ## Installation
 
-You can install the development version of geoPick from [GitHub](https://github.com/) with:
+Use R 4.0 or later. The installer resolves dependencies, including `terra`.
 
-```{r eval=FALSE}
+```{r install, eval=FALSE}
 # install.packages("devtools")
-devtools::install_github("yourusername/geoPick")
+devtools::install_github("ccarbajal16/geoPick")
 ```
 
-## Quick Start
+## Quick start
 
-```{r example, eval=FALSE}
+This example creates a small environmental gradient in memory. No files or
+downloads are needed after installation.
+
+```{r example, results='hide'}
 library(geoPick)
 library(terra)
 
-# Create example data
-inaccessible_sites <- data.frame(
-  x = c(100, 200, 300),
-  y = c(150, 250, 350)
+sites <- data.frame(x = c(100, 200, 300), y = c(100, 200, 300))
+environmental <- rast(
+  nrows = 20, ncols = 20, xmin = 0, xmax = 400, ymin = 0, ymax = 400,
+  crs = "EPSG:32618"
 )
+values(environmental) <- seq_len(ncell(environmental))
+names(environmental) <- "elevation"
 
-# Load environmental raster data
-raster_data <- rast("environmental_layers.tif")
-
-# Run optimization
-results <- optimize_alternative_sites(
-  inaccessible_sites = inaccessible_sites,
-  raster_data = raster_data,
-  buffer_distance = 500
+config <- create_optimization_config(
+  performance_config = list(parallel_processing = FALSE)
 )
-
-# View results
-print(results)
-summary(results$alternative_sites)
-```
-
-## Main Functions
-
-| Function | Description |
-|----------|-------------|
-| `optimize_alternative_sites()` | Main optimization function |
-| `create_optimization_config()` | Configure optimization parameters |
-| `calculate_environmental_similarity()` | Environmental similarity metrics |
-| `optimize_spatial_selection()` | Spatial distribution optimization |
-| `validate_algorithm_improvements()` | Performance validation |
-
-## Workflow
-
-```{r workflow, echo=FALSE, eval=FALSE}
-# This would create a workflow diagram
-# For now, we'll describe it in text
-```
-
-1. **Data Preparation**: Load inaccessible sites and environmental raster data
-2. **Configuration**: Set up optimization parameters using `create_optimization_config()`
-3. **Optimization**: Run `optimize_alternative_sites()` to find alternatives
-4. **Quality Assessment**: Evaluate results using built-in quality metrics
-5. **Validation**: Use diagnostic tools to ensure reliability
-
-## Advanced Features
-
-### Multi-Criteria Optimization
-
-```{r advanced, eval=FALSE}
-# Configure for multi-criteria optimization
-config <- create_optimization_config()
-config$similarity$method <- "mahalanobis"
-config$spatial$optimization_method <- "genetic"
-config$selection$criteria_weights <- c(0.6, 0.3, 0.1)  # similarity, spatial, accessibility
-
-results <- optimize_alternative_sites(
+set.seed(42)
+result <- optimize_alternative_sites(
   inaccessible_sites = sites,
-  raster_data = raster_data,
+  raster_data = environmental,
   config = config,
-  existing_sites = existing_sites
+  buffer_distance = 50
 )
 ```
 
-### Performance Optimization
+```{r results}
+result$quality_metrics$success_rate
+round(result$alternative_sites[, c("original_site_id", "x", "y",
+                                   "similarity_score", "composite_score")], 3)
+```
 
-```{r performance, eval=FALSE}
-# Apply automatic performance optimizations
-optimized_config <- implement_performance_optimizations()
+`original_site_id` is the **row number** in `sites`. To recover the original
+coordinates even when some sites fail, use `sites[result$alternative_sites$original_site_id, ]`.
+The search samples candidate points, so set a seed to reproduce a run.
 
-# Profile performance
-profiling_results <- profile_optimization_performance(
-  inaccessible_sites = test_sites,
-  raster_data = raster_data
+## Use your own data
+
+- **Coordinates:** supply finite numeric `x` and `y` columns in the same
+  projected coordinate system as your raster. Distances use coordinate units.
+  For a search in metres, project both sites and raster to a suitable local
+  CRS in metres first. Do not pass longitude and latitude with a metre radius.
+- **Environmental layers:** use `terra::rast("path/to/layers.tif")` to read
+  one or more layers. Check coverage and missing values around each site.
+- **Existing sites:** pass a second `x`, `y` data frame as `existing_sites`
+  to exclude candidates too close to those locations. This does not enforce
+  separation between replacements chosen in independent searches.
+
+```{r configuration, results='hide'}
+config <- create_optimization_config(
+  similarity_config = list(method = "euclidean", threshold = 0.7),
+  spatial_config = list(min_distance = 20),
+  performance_config = list(parallel_processing = FALSE)
+)
+existing <- data.frame(x = 110, y = 100)
+set.seed(42)
+result <- optimize_alternative_sites(
+  sites, environmental, config, buffer_distance = 50, existing_sites = existing
 )
 ```
 
-### Algorithm Validation
+## Check the results
 
-```{r validation, eval=FALSE}
-# Validate algorithm improvements
-validation_results <- validate_algorithm_improvements(
-  test_sites = benchmark_sites,
-  raster_data = raster_data,
-  n_iterations = 5
-)
-
-# Generate performance report
-report <- generate_performance_comparison_report(validation_results)
+```{r diagnostics, eval=FALSE}
+result$diagnostics$algorithm_parameters
+result$diagnostics$failed_sites
+result$diagnostics$processing_errors
 ```
 
-## Documentation
+The optimizer can adapt the similarity method to the data. It keeps your
+threshold, minimum distance, weights, and selection strategy. For each original
+site it scores **all eligible sampled points** and takes the highest weighted
+score. With `selection_strategy = "pareto_optimal"` it first excludes points
+that another candidate matches or beats on every criterion and beats on at
+least one. Ties go to the first sampled point.
 
-- [Get Started](https://yourusername.github.io/geoPick/articles/geoPick-introduction.html): Introduction and basic usage
-- [Advanced Optimization](https://yourusername.github.io/geoPick/articles/advanced-optimization.html): Multi-criteria optimization and advanced techniques
-- [Performance Optimization](https://yourusername.github.io/geoPick/articles/performance-optimization.html): Optimizing for large datasets
-- [Validation & Diagnostics](https://yourusername.github.io/geoPick/articles/validation-and-diagnostics.html): Quality assessment and validation
+The default weights are 60% environmental similarity, 30% spatial separation,
+and 10% accessibility. For a nearest existing site at distance `d` and search
+radius `r`, separation is `d / (d + r)`. Without existing sites it is 0.5 for
+every point. Accessibility is fixed at 1, so **verify access separately**.
+For joint selection of multiple points, use `optimize_spatial_selection()`.
 
-## Performance
+| If you see… | Check… |
+|:--|:--|
+| No candidate sites found in buffer | Coordinate system, raster extent, missing cells, and radius |
+| No candidates meet similarity threshold | Environmental layers and the effective threshold |
+| No candidates meet the minimum distance | Existing sites, `min_distance`, and search radius |
+| A processing error | The original row number and message in `processing_errors` |
 
-Expected performance for typical datasets:
+## Further reading
 
-| Dataset Size | Processing Time | Memory Usage |
-|-------------|----------------|--------------|
-| 1-10 sites   | < 30 seconds   | < 500 MB     |
-| 11-25 sites  | 1-3 minutes    | < 1 GB       |
-| 26-50 sites  | 3-10 minutes   | < 2 GB       |
-| 50+ sites    | 10+ minutes    | 2+ GB        |
+- [Getting started](https://ccarbajal16.github.io/geoPick/articles/geoPick-introduction.html)
+- [Similarity and spatial selection](https://ccarbajal16.github.io/geoPick/articles/advanced-optimization.html)
+- [Performance profiling](https://ccarbajal16.github.io/geoPick/articles/performance-optimization.html)
+- [Validation and diagnostics](https://ccarbajal16.github.io/geoPick/articles/validation-and-diagnostics.html)
+- [Function reference](https://ccarbajal16.github.io/geoPick/reference/index.html)
 
-*Performance can be significantly improved with optimization settings*
+## Development
 
-## Use Cases
+From a local checkout, run `devtools::install_dev_deps()` once, then
+`devtools::test()` and `devtools::check()`. See [Contributing](CONTRIBUTING.md),
+the [Code of Conduct](CODE_OF_CONDUCT.md), and the [changelog](NEWS.md).
 
-- **Environmental Monitoring**: Replace inaccessible monitoring stations
-- **Ecological Sampling**: Find alternative sampling locations for field studies  
-- **Survey Design**: Optimize sampling networks when sites become unavailable
-- **Conservation Planning**: Adapt conservation strategies to changing access conditions
-
-## Contributing
-
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
-
-## Code of Conduct
-
-Please note that the geoPick project is released with a [Contributor Code of Conduct](https://contributor-covenant.org/version/2/1/CODE_OF_CONDUCT.html). By contributing to this project, you agree to abide by its terms.
-
-## Citation
-
-If you use geoPick in your research, please cite:
-
-```
-Your Name (2024). geoPick: Advanced Alternative Sites Optimization for Environmental Sampling. 
-R package version 1.0.0. https://github.com/yourusername/geoPick
-```
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Use `citation("geoPick")` for citation details. Released under the
+[MIT license](LICENSE.md).

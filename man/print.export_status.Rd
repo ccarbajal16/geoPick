@@ -6,6 +6,11 @@
 \usage{
 \method{print}{export_status}(x, ...)
 }
+\arguments{
+\item{x}{Export status to print.}
+
+\item{...}{Additional arguments.}
+}
 \description{
 Print method for export_status
 }

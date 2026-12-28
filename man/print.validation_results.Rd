@@ -6,6 +6,11 @@
 \usage{
 \method{print}{validation_results}(x, ...)
 }
+\arguments{
+\item{x}{Validation results to print.}
+
+\item{...}{Additional arguments.}
+}
 \description{
 Print method for validation_results
 }

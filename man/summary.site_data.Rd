@@ -4,7 +4,7 @@
 \alias{summary.site_data}
 \title{Summary method for site_data objects}
 \usage{
-summary.site_data(object, ...)
+\method{summary}{site_data}(object, ...)
 }
 \arguments{
 \item{object}{site_data object}

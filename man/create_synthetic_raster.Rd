@@ -7,12 +7,12 @@
 create_synthetic_raster(extent, n_layers)
 }
 \arguments{
-\item{extent}{Spatial extent}
+\item{extent}{Synthetic extent in metres (xmin, xmax, ymin, ymax).}
 
 \item{n_layers}{Number of layers}
 }
 \value{
-Synthetic raster data structure
+A synthetic SpatRaster in EPSG:3857 with metre coordinates.
 }
 \description{
 Create synthetic raster data for testing

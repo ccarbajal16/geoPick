@@ -90,7 +90,7 @@ result <- optimize_spatial_selection(
 )
 
 print(result)
-plot(result)
+plot(result$selected_sites[, c("x", "y")])
 
 # With distance constraints and existing sites
 existing_sites <- data.frame(

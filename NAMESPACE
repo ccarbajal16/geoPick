@@ -10,6 +10,8 @@ S3method(print,spatial_evaluation)
 S3method(print,spatial_optimization_result)
 S3method(print,standardized_output)
 S3method(print,validation_results)
+S3method(summary,selection_results)
+S3method(summary,site_data)
 export(apply_criteria_weights)
 export(apply_normalization)
 export(apply_pareto_optimization)
@@ -57,8 +59,8 @@ export(extract_candidate_data)
 export(finalize_progress)
 export(generate_diagnostic_report)
 export(generate_performance_comparison_report)
-export(get_memory_usage)
 export(genetic_algorithm_optimizer)
+export(get_memory_usage)
 export(handle_constraint_violations)
 export(handle_missing_values)
 export(implement_fallback_strategy)
@@ -86,8 +88,6 @@ export(select_optimal_algorithms)
 export(select_top_candidates)
 export(setup_parallel_processing)
 export(simulated_annealing_optimizer)
-export(summary.selection_results)
-export(summary.site_data)
 export(update_config)
 export(update_progress)
 export(validate.optimization_config)
@@ -95,10 +95,36 @@ export(validate_algorithm_improvements)
 export(validate_config)
 export(validate_criteria_weights)
 export(validate_optimization_results)
-import(sf)
-import(terra)
-importFrom(stats,complete.cases)
-importFrom(stats,runif)
-importFrom(stats,sd)
-importFrom(utils,modifyList)
-importFrom(utils,str)
+importFrom(grDevices,chull)
+importFrom(graphics,
+  abline,
+  barplot,
+  hist,
+  legend,
+  lines,
+  plot.new,
+  text
+)
+importFrom(stats,
+  aggregate,
+  complete.cases,
+  cor,
+  ks.test,
+  mad,
+  pnorm,
+  qnorm,
+  qt,
+  quantile,
+  rnorm,
+  runif,
+  sd,
+  shapiro.test,
+  t.test
+)
+importFrom(utils,
+  modifyList,
+  object.size,
+  str,
+  tail,
+  write.csv
+)

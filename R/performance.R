@@ -147,15 +147,8 @@ profile_similarity_calculation <- function(site_coords, raster_data,
     return(list(mean_time = NA, component = "similarity_calculation"))
   }
   
-  target_values <- terra::extract(
-    raster_data,
-    matrix(site_coords, nrow = 1),
-    method = "bilinear"
-  )
-  if (is.data.frame(target_values) && "ID" %in% colnames(target_values)) {
-    target_values <- target_values[, setdiff(colnames(target_values), "ID"), drop = FALSE]
-  }
-  
+  target_values <- extract_target_values(raster_data, site_coords, config)
+
   times <- numeric(iterations)
   
   for (i in seq_len(iterations)) {
@@ -163,7 +156,7 @@ profile_similarity_calculation <- function(site_coords, raster_data,
     
     similarity_scores <- calculate_environmental_similarity(
       target_values = target_values,
-      candidate_values = candidates[, -(1:2)],
+      candidate_values = candidates[, -(1:2), drop = FALSE],
       categorical_vars = config$similarity$categorical_vars,
       weights = config$similarity$variable_weights,
       method = config$similarity$method
@@ -268,18 +261,11 @@ profile_memory_usage <- function(inaccessible_sites, raster_data,
     memory_samples[[paste0("after_extraction_", i)]] <- get_memory_usage()
     
     if (nrow(candidates) > 0) {
-  target_values <- terra::extract(
-    raster_data,
-    matrix(site_coords, nrow = 1),
-    method = "bilinear"
-  )
-  if (is.data.frame(target_values) && "ID" %in% colnames(target_values)) {
-    target_values <- target_values[, setdiff(colnames(target_values), "ID"), drop = FALSE]
-  }
+      target_values <- extract_target_values(raster_data, site_coords, config)
       
       similarity_scores <- calculate_environmental_similarity(
         target_values = target_values,
-        candidate_values = candidates[, -(1:2)],
+        candidate_values = candidates[, -(1:2), drop = FALSE],
         method = config$similarity$method
       )
       
@@ -440,27 +426,27 @@ implement_performance_optimizations <- function(config = create_optimization_con
   if (is.null(config$problem_analysis) || 
       config$problem_analysis$problem_size == "large") {
     optimized_config$similarity$method <- "euclidean"
-    cat("✓ Switched to euclidean distance for better performance\n")
+    cat("Switched to euclidean distance for better performance\n")
   }
   
   # Optimization 2: Reduce spatial optimization iterations for speed
   if (optimized_config$spatial$max_iterations > 500) {
     optimized_config$spatial$max_iterations <- 500
-    cat("✓ Reduced spatial optimization iterations to 500\n")
+    cat("Reduced spatial optimization iterations to 500\n")
   }
   
   # Optimization 3: Enable parallel processing
   optimized_config$performance$parallel_processing <- TRUE
   optimized_config$performance$max_memory_gb <- 4
-  cat("✓ Enabled parallel processing with 4GB memory limit\n")
+  cat("Enabled parallel processing with 4GB memory limit\n")
   
   # Optimization 4: Enable progress tracking
   optimized_config$performance$progress_tracking <- TRUE
-  cat("✓ Enabled progress tracking\n")
+  cat("Enabled progress tracking\n")
   
   # Optimization 5: Implement early termination
   optimized_config$performance$early_termination <- TRUE
-  cat("✓ Enabled early termination for optimization algorithms\n")
+  cat("Enabled early termination for optimization algorithms\n")
   
   cat("\nPerformance optimizations implemented successfully!\n\n")
   
@@ -492,7 +478,7 @@ optimize_memory_usage <- function(raster_data, max_memory_gb = 4) {
     )
     optimization_strategy$use_temp_files <- TRUE
     
-    cat("✓ Using streaming processing with chunk size:", 
+    cat("Using streaming processing with chunk size:",
         optimization_strategy$chunk_size, "\n")
     
   } else if (raster_size_gb > max_memory_gb * 0.5) {
@@ -501,7 +487,7 @@ optimize_memory_usage <- function(raster_data, max_memory_gb = 4) {
     optimization_strategy$cache_size <- max_memory_gb * 0.3
     optimization_strategy$use_temp_files <- FALSE
     
-    cat("✓ Using cached processing with", 
+    cat("Using cached processing with",
         round(optimization_strategy$cache_size, 1), "GB cache\n")
     
   } else {
@@ -509,7 +495,7 @@ optimize_memory_usage <- function(raster_data, max_memory_gb = 4) {
     optimization_strategy$method <- "in_memory"
     optimization_strategy$preload_data <- TRUE
     
-    cat("✓ Using in-memory processing (raster fits in memory)\n")
+    cat("Using in-memory processing (raster fits in memory)\n")
   }
   
   # Additional memory optimizations
@@ -518,8 +504,8 @@ optimize_memory_usage <- function(raster_data, max_memory_gb = 4) {
     raster_size_gb, max_memory_gb
   )
   
-  cat("✓ Garbage collection every", optimization_strategy$gc_frequency, "operations\n")
-  cat("✓ Processing batch size:", optimization_strategy$batch_size, "sites\n")
+  cat("Garbage collection every", optimization_strategy$gc_frequency, "operations\n")
+  cat("Processing batch size:", optimization_strategy$batch_size, "sites\n")
   
   cat("\nMemory optimization strategy configured!\n\n")
   

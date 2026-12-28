@@ -7,7 +7,8 @@
 compute_gower_distance(
   target_values,
   candidate_values,
-  categorical_vars = NULL
+  categorical_vars = NULL,
+  weights = NULL
 )
 }
 \arguments{
@@ -16,6 +17,8 @@ compute_gower_distance(
 \item{candidate_values}{Candidate environmental values (matrix or data.frame)}
 
 \item{categorical_vars}{Names of categorical variables}
+
+\item{weights}{Optional nonnegative variable weights.}
 }
 \value{
 Numeric vector of Gower distances

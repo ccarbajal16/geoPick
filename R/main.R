@@ -41,31 +41,28 @@ optimize_alternative_sites <- function(inaccessible_sites,
   # Apply adaptive algorithm selection
   cat("=== Optimized Alternative Sites Selection ===\n")
   cat("Processing", n_sites, "inaccessible sites\n")
-  cat("Buffer distance:", buffer_distance, "m\n")
+  cat("Buffer distance:", buffer_distance, "map units\n")
   cat("Environmental layers:", terra::nlyr(raster_data), "\n\n")
   
   cat("Analyzing problem characteristics for adaptive optimization...\n")
-  adaptive_config <- select_optimal_algorithms(
-    inaccessible_sites = inaccessible_sites,
-    raster_data = raster_data,
-    config = config,
-    buffer_distance = buffer_distance
+  # Only adapt the similarity metric. Set optimizers and iteration tuning
+  # belong to joint selection, not an exact ranking of individual candidates.
+  analysis <- analyze_problem_characteristics(inaccessible_sites, raster_data,
+                                               buffer_distance)
+  adaptive_config <- tune_similarity_parameters(config, analysis)
+  adaptive_config$similarity$method <- select_similarity_method(
+    analysis, config$similarity$method
   )
+  if (length(adaptive_config$similarity$categorical_vars)) {
+    adaptive_config$similarity$method <- "gower"
+  }
   
-  cat("Final configuration:", adaptive_config$similarity$method, "similarity,",
-      adaptive_config$spatial$optimization_method, "spatial optimization\n")
+  cat("Similarity method:", adaptive_config$similarity$method, "\n")
   cat("Selection strategy:", adaptive_config$selection$selection_strategy, "\n")
   cat("Similarity threshold:", adaptive_config$similarity$threshold, "\n\n")
   
-  # Setup parallel processing if enabled
-  cluster <- NULL
-  if (adaptive_config$performance$parallel_processing && n_sites > 1) {
-    cluster <- setup_parallel_processing(
-      memory_limit = adaptive_config$performance$max_memory_gb
-    )
-  }
-  
-  # Initialize results storage
+  # Candidate scoring is vectorized within each site; the site loop is serial.
+  adaptive_config$performance$parallel_processing <- FALSE
   all_results <- list()
   processing_errors <- list()
   
@@ -83,30 +80,16 @@ optimize_alternative_sites <- function(inaccessible_sites,
       # Extract site coordinates
       site_coords <- c(inaccessible_sites$x[i], inaccessible_sites$y[i])
       
-      tryCatch({
-        # Process single site with full optimization pipeline
-        site_result <- process_single_site_optimized(
+      # Return the outcome from the handler; assignments inside it are local.
+      site_result <- tryCatch({
+        process_single_site_optimized(
           site_coords = site_coords,
           site_id = i,
           raster_data = raster_data,
           config = adaptive_config,
           buffer_distance = buffer_distance,
-          existing_sites = existing_sites,
-          cluster = cluster
+          existing_sites = existing_sites
         )
-        
-        all_results[[i]] <- site_result
-        
-        # Update progress tracking
-        site_processing_time <- as.numeric(difftime(Sys.time(), site_start_time,
-                                                  units = "secs"))
-        progress_tracker <- update_progress(
-          progress_tracker,
-          sites_completed = 1,
-          sites_successful = if (!is.null(site_result$alternative_site)) 1 else 0,
-          processing_time = site_processing_time
-        )
-        
       }, error = function(e) {
         # Try fallback strategies before giving up
         fallback_result <- tryCatch({
@@ -125,9 +108,8 @@ optimize_alternative_sites <- function(inaccessible_sites,
               site_id = i,
               raster_data = raster_data,
               config = fallback_config,
-              buffer_distance = buffer_distance * 1.5, # Expand buffer as fallback
-              existing_sites = existing_sites,
-              cluster = NULL # Disable parallel for fallback
+              buffer_distance = buffer_distance,
+              existing_sites = existing_sites
             )
           } else {
             NULL
@@ -136,42 +118,27 @@ optimize_alternative_sites <- function(inaccessible_sites,
           NULL
         })
         
-        if (!is.null(fallback_result)) {
-          # Fallback succeeded
-          all_results[[i]] <- fallback_result
-          progress_tracker <- update_progress(
-            progress_tracker,
-            sites_completed = 1,
-            sites_successful = if (!is.null(fallback_result$alternative_site)) 1 else 0
-          )
-          
-          if (adaptive_config$performance$progress_tracking) {
-            cat("\nFallback successful for site", i, "\n")
-          }
-        } else {
-          # Handle complete failure
-          error_info <- list(
-            site_id = i,
-            coordinates = site_coords,
-            error_message = e$message,
-            timestamp = Sys.time(),
-            fallback_attempted = TRUE
-          )
-          processing_errors[[length(processing_errors) + 1]] <- error_info
-          all_results[[i]] <- NULL
-          
-          # Update progress for failed site
-          progress_tracker <- update_progress(
-            progress_tracker,
-            sites_completed = 1,
-            sites_successful = 0
-          )
-          
-          if (adaptive_config$performance$progress_tracking) {
-            cat("\nWarning: Site", i, "failed after fallback:", e$message, "\n")
-          }
-        }
+        if (is.null(fallback_result)) e else fallback_result
       })
+
+      if (inherits(site_result, "error")) {
+        processing_errors[[length(processing_errors) + 1L]] <- list(
+          site_id = i, coordinates = site_coords,
+          error_message = conditionMessage(site_result),
+          timestamp = Sys.time(), fallback_attempted = TRUE
+        )
+        site_result <- list(
+          site_id = i, alternative_site = NULL,
+          failure_reason = paste("Error:", conditionMessage(site_result))
+        )
+      }
+      all_results[[i]] <- site_result
+      progress_tracker <- update_progress(
+        progress_tracker,
+        sites_successful = as.integer(!is.null(site_result$alternative_site)),
+        processing_time = as.numeric(difftime(Sys.time(), site_start_time,
+                                              units = "secs"))
+      )
       
       # Monitor memory usage periodically
       if (i %% 10 == 0) {
@@ -185,9 +152,6 @@ optimize_alternative_sites <- function(inaccessible_sites,
     stop("Processing terminated due to critical error: ", e$message,
          call. = FALSE)
     
-  }, finally = {
-    # Cleanup parallel processing resources
-    cleanup_parallel_processing(cluster)
   })
   
   # Finalize progress tracking
@@ -249,6 +213,7 @@ validate_optimization_inputs <- function(inaccessible_sites, raster_data, config
   if (terra::nlyr(raster_data) == 0) {
     stop("raster_data must contain at least one layer")
   }
+  validate_projected_raster(raster_data)
   
   # Validate configuration
   if (!inherits(config, "optimization_config")) {
@@ -258,7 +223,8 @@ validate_optimization_inputs <- function(inaccessible_sites, raster_data, config
   validate_config(config)
   
   # Validate buffer distance
-  if (!is.numeric(buffer_distance) || buffer_distance <= 0) {
+  if (!is.numeric(buffer_distance) || length(buffer_distance) != 1L ||
+      !is.finite(buffer_distance) || buffer_distance <= 0) {
     stop("buffer_distance must be a positive number")
   }
   
@@ -269,8 +235,24 @@ validate_optimization_inputs <- function(inaccessible_sites, raster_data, config
       stop("existing_sites must be a data frame with 'x' and 'y' columns")
     }
   }
+
+  for (sites in list(inaccessible_sites, existing_sites)) {
+    if (!is.null(sites) &&
+        (!is.numeric(sites$x) || !is.numeric(sites$y) ||
+         any(!is.finite(sites$x)) || any(!is.finite(sites$y)))) {
+      stop("Site coordinates must be finite numeric values")
+    }
+  }
   
   TRUE
+}
+
+validate_projected_raster <- function(raster_data) {
+  if (!nzchar(terra::crs(raster_data)) || !isFALSE(terra::is.lonlat(raster_data))) {
+    stop("raster_data must have a projected CRS. Reproject the raster and ",
+         "site coordinates to the same local projected CRS before sampling; ",
+         "distances use its map units.", call. = FALSE)
+  }
 }
 
 #' Process a single inaccessible site with full optimization pipeline
@@ -281,13 +263,11 @@ validate_optimization_inputs <- function(inaccessible_sites, raster_data, config
 #' @param config Optimization configuration
 #' @param buffer_distance Buffer distance for candidate extraction
 #' @param existing_sites Existing accessible sites (optional)
-#' @param cluster Parallel processing cluster (optional)
 #'
 #' @return List with optimization results for the site
 process_single_site_optimized <- function(site_coords, site_id, raster_data,
                                          config, buffer_distance,
-                                         existing_sites = NULL,
-                                         cluster = NULL) {
+                                         existing_sites = NULL) {
   
   # Step 1: Extract candidate sites from buffer
   candidate_sites <- extract_candidate_sites_from_buffer(
@@ -307,19 +287,18 @@ process_single_site_optimized <- function(site_coords, site_id, raster_data,
   }
   
   # Step 2: Calculate environmental similarity
-  target_values <- terra::extract(
-    raster_data,
-    matrix(site_coords, nrow = 1),
-    method = "bilinear"
-  )
-
-  if (is.data.frame(target_values) && "ID" %in% colnames(target_values)) {
-    target_values <- target_values[, setdiff(colnames(target_values), "ID"), drop = FALSE]
-  }
+  target_values <- extract_target_values(raster_data, site_coords, config)
   
+  if (all(is.na(target_values))) {
+    return(list(
+      site_id = site_id, original_coords = site_coords, alternative_site = NULL,
+      failure_reason = "No environmental data at the original site"
+    ))
+  }
+
   similarity_scores <- calculate_environmental_similarity(
     target_values = target_values,
-    candidate_values = candidate_sites[, -(1:2)], # Exclude x,y columns
+    candidate_values = candidate_sites[, -(1:2), drop = FALSE],
     categorical_vars = config$similarity$categorical_vars,
     weights = config$similarity$variable_weights,
     method = config$similarity$method,
@@ -327,7 +306,8 @@ process_single_site_optimized <- function(site_coords, site_id, raster_data,
   )
   
   # Filter candidates by similarity threshold
-  valid_candidates <- similarity_scores >= config$similarity$threshold
+  valid_candidates <- is.finite(similarity_scores) &
+    similarity_scores >= config$similarity$threshold
   if (!any(valid_candidates)) {
     return(list(
       site_id = site_id,
@@ -337,38 +317,33 @@ process_single_site_optimized <- function(site_coords, site_id, raster_data,
     ))
   }
   
-  filtered_candidates <- candidate_sites[valid_candidates, ]
-  filtered_similarities <- similarity_scores[valid_candidates]
-  
-  # Step 3: Spatial optimization (if multiple candidates)
-  if (nrow(filtered_candidates) > 1) {
-    spatial_result <- optimize_spatial_selection(
-      candidate_sites = filtered_candidates,
-      n_select = 1,
-      existing_sites = existing_sites,
-      min_distance = config$spatial$min_distance,
-      optimization_method = config$spatial$optimization_method,
-      max_iterations = min(config$spatial$max_iterations, 100) # Limit for single site
-    )
-    
-    selected_site <- spatial_result$selected_sites[1, ]
-    spatial_score <- spatial_result$spatial_score
-    selected_similarity <- filtered_similarities[spatial_result$selected_indices[1]]
-  } else {
-    # Single candidate - no spatial optimization needed
-    selected_site <- filtered_candidates[1, ]
-    spatial_score <- 1.0
-    selected_similarity <- filtered_similarities[1]
+  # Reuse the nearest-site distances for both eligibility and scoring.
+  distances <- nearest_existing_distances(candidate_sites, existing_sites)
+  valid_candidates <- valid_candidates & distances >= config$spatial$min_distance
+  if (!any(valid_candidates)) {
+    return(list(
+      site_id = site_id, original_coords = site_coords, alternative_site = NULL,
+      failure_reason = "No candidates meet the minimum distance to existing sites"
+    ))
   }
-  
-  # Step 4: Multi-criteria decision making
-  accessibility_score <- 1.0 # Default - will be enhanced in future tasks
-  
-  composite_score <- calculate_composite_scores(
-    criteria_matrix = matrix(c(selected_similarity, spatial_score,
-                              accessibility_score), nrow = 1),
-    weights = config$selection$criteria_weights
+  # For a single replacement we can score the entire sampled set exactly.
+  # Scale separation by the search radius, not the extrema of a random sample.
+  distance <- distances[valid_candidates]
+  spatial <- ifelse(is.finite(distance), distance / (distance + buffer_distance), 0.5)
+  criteria <- cbind(
+    similarity = similarity_scores[valid_candidates],
+    spatial = spatial,
+    accessibility = 1
   )
+  weights <- config$selection$criteria_weights
+  if (!is.null(names(weights))) weights <- weights[colnames(criteria)]
+  scores <- rowSums(apply_criteria_weights(criteria, weights))
+  eligible <- seq_len(nrow(criteria))
+  if (config$selection$selection_strategy == "pareto_optimal") {
+    eligible <- apply_pareto_optimization(criteria)
+  }
+  best <- eligible[which.max(scores[eligible])]
+  selected_site <- candidate_sites[which(valid_candidates)[best], ]
   
   # Prepare result
   result <- list(
@@ -377,18 +352,33 @@ process_single_site_optimized <- function(site_coords, site_id, raster_data,
     alternative_site = data.frame(
       x = selected_site$x,
       y = selected_site$y,
-      similarity_score = selected_similarity,
-      spatial_score = spatial_score,
-      accessibility_score = accessibility_score,
-      composite_score = composite_score[1],
+      row.names = NULL,
+      similarity_score = criteria[best, "similarity"],
+      spatial_score = criteria[best, "spatial"],
+      accessibility_score = criteria[best, "accessibility"],
+      composite_score = scores[best],
       original_site_id = site_id
     ),
     n_candidates_found = nrow(candidate_sites),
     n_candidates_valid = sum(valid_candidates),
-    processing_method = config$spatial$optimization_method
+    processing_method = config$selection$selection_strategy
   )
   
   result
+}
+
+extract_target_values <- function(raster_data, site_coords, config) {
+  xy <- matrix(site_coords, nrow = 1)
+  categorical <- names(raster_data) %in% config$similarity$categorical_vars |
+    terra::is.factor(raster_data)
+  # Interpolating category codes can produce classes that do not exist.
+  if (!any(categorical)) return(terra::extract(raster_data, xy, method = "bilinear"))
+  target <- terra::extract(raster_data, xy)
+  if (any(!categorical)) {
+    target[!categorical] <- terra::extract(raster_data[[which(!categorical)]],
+                                         xy, method = "bilinear")
+  }
+  target
 }
 
 #' Extract candidate sites from buffer zone around target site
@@ -447,27 +437,10 @@ compile_optimization_results <- function(all_results, processing_errors,
                                        start_time, progress_summary) {
   
   # Extract successful results
-  successful_results <- all_results[!sapply(all_results, is.null)]
-  
-  # Compile alternative sites
+  successful_results <- Filter(function(x) !is.null(x$alternative_site), all_results)
   if (length(successful_results) > 0) {
-    alternative_sites_list <- lapply(successful_results, function(x) {
-      if (!is.null(x$alternative_site)) {
-        return(x$alternative_site)
-      } else {
-        return(NULL)
-      }
-    })
-    
-    # Remove NULL entries
-    alternative_sites_list <- alternative_sites_list[!sapply(alternative_sites_list,
-                                                           is.null)]
-    
-    if (length(alternative_sites_list) > 0) {
-      alternative_sites <- do.call(rbind, alternative_sites_list)
-    } else {
-      alternative_sites <- create_empty_alternative_sites_df()
-    }
+    alternatives <- lapply(successful_results, `[[`, "alternative_site")
+    alternative_sites <- do.call(rbind, alternatives)
   } else {
     alternative_sites <- create_empty_alternative_sites_df()
   }
@@ -590,7 +563,7 @@ calculate_overall_quality_metrics <- function(alternative_sites, successful_resu
 compile_diagnostics_info <- function(all_results, processing_errors, config) {
   
   # Identify failed sites
-  failed_sites <- data.frame()
+  failed_sites <- data.frame(site_id = integer(), failure_reason = character())
   
   for (i in seq_along(all_results)) {
     result <- all_results[[i]]
@@ -608,25 +581,10 @@ compile_diagnostics_info <- function(all_results, processing_errors, config) {
     }
   }
   
-  # Add processing errors
-  if (length(processing_errors) > 0) {
-    error_df <- do.call(rbind, lapply(processing_errors, function(e) {
-      data.frame(
-        site_id = e$site_id,
-        failure_reason = paste("Error:", e$error_message)
-      )
-    }))
-    
-    failed_sites <- rbind(failed_sites, error_df)
-  }
-  
-  # Remove duplicates
-  failed_sites <- unique(failed_sites)
-  
   # Algorithm parameters
   algorithm_parameters <- list(
     similarity_method = config$similarity$method,
-    spatial_method = config$spatial$optimization_method,
+    spatial_method = "nearest_existing_distance",
     selection_strategy = config$selection$selection_strategy,
     similarity_threshold = config$similarity$threshold,
     min_distance = config$spatial$min_distance,
@@ -636,7 +594,7 @@ compile_diagnostics_info <- function(all_results, processing_errors, config) {
   # Performance statistics
   performance_stats <- list(
     n_errors = length(processing_errors),
-    error_rate = length(processing_errors) / length(all_results),
+    error_rate = length(processing_errors) / max(1L, length(all_results)),
     parallel_processing_used = config$performance$parallel_processing
   )
   
@@ -684,6 +642,7 @@ process_inaccessible_sites_optimized <- function(...) {
 #' @export
 select_optimal_algorithms <- function(inaccessible_sites, raster_data, config,
                                     buffer_distance) {
+  validate_projected_raster(raster_data)
   
   # Analyze problem characteristics
   problem_analysis <- analyze_problem_characteristics(
@@ -756,7 +715,7 @@ analyze_problem_characteristics <- function(inaccessible_sites, raster_data,
   # Analyze data characteristics
   data_characteristics <- analyze_environmental_data_characteristics(
     raster_data = raster_data,
-    sample_size = min(1000, avg_candidates_per_site)
+    sample_size = min(1000, terra::ncell(raster_data))
   )
   
   # Calculate problem complexity metrics
@@ -801,9 +760,7 @@ analyze_environmental_data_characteristics <- function(raster_data, sample_size)
   
   # Extract values
   sample_values <- terra::extract(raster_data, sample_coords, method = "bilinear")
-  if ("ID" %in% colnames(sample_values)) {
-    sample_values <- sample_values[, setdiff(colnames(sample_values), "ID"), drop = FALSE]
-  }
+  missing_rate <- mean(is.na(as.matrix(sample_values)))
   sample_values <- sample_values[complete.cases(sample_values), , drop = FALSE]
   
   if (nrow(sample_values) == 0) {
@@ -816,12 +773,17 @@ analyze_environmental_data_characteristics <- function(raster_data, sample_size)
   }
   
   # Detect categorical variables
-  categorical_vars <- detect_categorical_variables(sample_values)
+  categorical_vars <- union(names(raster_data)[terra::is.factor(raster_data)],
+                            detect_categorical_variables(sample_values))
   has_categorical <- length(categorical_vars) > 0
   
   # Analyze correlation structure
-  if (ncol(sample_values) > 1) {
-    cor_matrix <- cor(sample_values, use = "pairwise.complete.obs")
+  max_correlation <- NA_real_
+  numeric_vars <- vapply(sample_values, function(x) {
+    is.numeric(x) && length(unique(x)) > 1L
+  }, logical(1))
+  if (sum(numeric_vars) > 1 && nrow(sample_values) > 1) {
+    cor_matrix <- cor(sample_values[numeric_vars], use = "pairwise.complete.obs")
     max_correlation <- max(abs(cor_matrix[upper.tri(cor_matrix)]), na.rm = TRUE)
     
     if (max_correlation > 0.8) {
@@ -836,8 +798,6 @@ analyze_environmental_data_characteristics <- function(raster_data, sample_size)
   }
   
   # Assess data quality
-  missing_rate <- sum(is.na(sample_values)) / length(sample_values)
-  
   if (missing_rate < 0.05) {
     data_quality <- "excellent"
   } else if (missing_rate < 0.15) {
@@ -853,7 +813,7 @@ analyze_environmental_data_characteristics <- function(raster_data, sample_size)
     n_categorical = length(categorical_vars),
     categorical_vars = categorical_vars,
     correlation_structure = correlation_structure,
-    max_correlation = if (exists("max_correlation")) max_correlation else NA,
+    max_correlation = max_correlation,
     data_quality = data_quality,
     missing_data_rate = missing_rate,
     n_variables = ncol(sample_values)
@@ -870,6 +830,10 @@ detect_categorical_variables <- function(data_sample) {
   
   for (col_name in names(data_sample)) {
     col_data <- data_sample[[col_name]]
+    if (!is.numeric(col_data)) {
+      categorical_vars <- c(categorical_vars, col_name)
+      next
+    }
     
     # Remove missing values for analysis
     clean_data <- col_data[!is.na(col_data)]
@@ -954,8 +918,8 @@ select_similarity_method <- function(problem_analysis, current_method) {
   data_chars <- problem_analysis$data_characteristics
   
   # Decision logic for similarity method selection
-  if (data_chars$has_categorical && data_chars$n_categorical > 2) {
-    # Many categorical variables - use Gower distance
+  if (current_method == "gower" || data_chars$has_categorical) {
+    # A continuous-only metric would silently discard categorical layers.
     optimal_method <- "gower"
   } else if (data_chars$correlation_structure == "high" &&
              data_chars$n_variables > 3) {
@@ -1021,9 +985,6 @@ tune_algorithm_parameters <- function(config, problem_analysis) {
   # Tune spatial optimization parameters
   adaptive_config <- tune_spatial_parameters(adaptive_config, problem_analysis)
   
-  # Tune selection parameters
-  adaptive_config <- tune_selection_parameters(adaptive_config, problem_analysis)
-  
   # Tune performance parameters
   adaptive_config <- tune_performance_parameters(adaptive_config, problem_analysis)
   
@@ -1039,19 +1000,6 @@ tune_algorithm_parameters <- function(config, problem_analysis) {
 tune_similarity_parameters <- function(config, problem_analysis) {
   
   data_chars <- problem_analysis$data_characteristics
-  
-  # Adjust similarity threshold based on data quality
-  if (data_chars$data_quality == "poor") {
-    # Lower threshold for poor quality data
-    config$similarity$threshold <- max(0.6, config$similarity$threshold - 0.1)
-    cat("Adaptive tuning: Lowered similarity threshold to",
-        config$similarity$threshold, "due to poor data quality\n")
-  } else if (data_chars$data_quality == "excellent") {
-    # Higher threshold for excellent data
-    config$similarity$threshold <- min(0.95, config$similarity$threshold + 0.05)
-    cat("Adaptive tuning: Raised similarity threshold to",
-        config$similarity$threshold, "for excellent data quality\n")
-  }
   
   # Set categorical variables if detected
   if (data_chars$has_categorical && length(config$similarity$categorical_vars) == 0) {
@@ -1091,14 +1039,6 @@ tune_spatial_parameters <- function(config, problem_analysis) {
         config$spatial$max_iterations, "for small problem\n")
   }
   
-  # Adjust minimum distance based on spatial complexity
-  if (problem_analysis$spatial_complexity > 1.5) {
-    # Reduce minimum distance for highly dispersed sites
-    config$spatial$min_distance <- config$spatial$min_distance * 0.8
-    cat("Adaptive tuning: Reduced min distance to",
-        config$spatial$min_distance, "for high spatial complexity\n")
-  }
-  
   # Tune simulated annealing parameters if selected
   if (config$spatial$optimization_method == "simulated_annealing") {
     if (problem_analysis$problem_size == "large") {
@@ -1108,41 +1048,6 @@ tune_spatial_parameters <- function(config, problem_analysis) {
       # Slower cooling for better exploration
       config$spatial$cooling_rate <- 0.95
     }
-  }
-  
-  config
-}
-
-#' Tune selection strategy parameters
-#'
-#' @param config Current configuration
-#' @param problem_analysis Problem characteristics analysis
-#'
-#' @return Configuration with tuned selection parameters
-tune_selection_parameters <- function(config, problem_analysis) {
-  
-  # Adjust criteria weights based on data characteristics
-  data_chars <- problem_analysis$data_characteristics
-  
-  if (data_chars$data_quality == "poor") {
-    # Emphasize spatial optimization over similarity for poor data
-    config$selection$criteria_weights["similarity"] <- 0.4
-    config$selection$criteria_weights["spatial"] <- 0.5
-    config$selection$criteria_weights["accessibility"] <- 0.1
-    cat("Adaptive tuning: Adjusted weights to emphasize spatial optimization\n")
-  } else if (data_chars$correlation_structure == "high") {
-    # Emphasize similarity for highly correlated data
-    config$selection$criteria_weights["similarity"] <- 0.7
-    config$selection$criteria_weights["spatial"] <- 0.2
-    config$selection$criteria_weights["accessibility"] <- 0.1
-    cat("Adaptive tuning: Adjusted weights to emphasize similarity\n")
-  }
-  
-  # Use Pareto optimization for complex problems
-  if (problem_analysis$problem_size == "large" &&
-      config$selection$selection_strategy == "weighted_sum") {
-    config$selection$selection_strategy <- "pareto_optimal"
-    cat("Adaptive tuning: Changed to Pareto optimization for complex problem\n")
   }
   
   config
@@ -1261,12 +1166,10 @@ implement_fallback_strategy <- function(error_info, config, site_coords,
     }
   }
   
-  # Generic fallback: simplify all settings
+  # Retry with a simpler metric without changing eligibility or priorities.
   cat("Applying generic fallback strategy\n")
-  generic_fallback_config <- create_config_preset("fast")
-  generic_fallback_config$similarity$threshold <- 0.5
-  
-  generic_fallback_config
+  config$similarity$method <- "euclidean"
+  config
 }
 
 # Result Validation and Output Functions
@@ -1362,8 +1265,8 @@ validate_optimization_results <- function(results,
   # Performance validation (if comprehensive level)
   if (validation_level == "comprehensive") {
     cat("Performing comprehensive performance validation...\n")
-    validation_results$performance_validation <- validate_performance_metrics(
-      results, config
+    validation_results$performance_validation <- calculate_performance_metrics(
+      results, results$processing_info
     )
   }
   
@@ -2349,6 +2252,8 @@ create_export_summary_report <- function(results, export_path, export_status) {
 # ============================================================================
 
 #' Print method for validation_results
+#' @param x Validation results to print.
+#' @param ... Additional arguments.
 #' @export
 print.validation_results <- function(x, ...) {
   cat("Result Validation Summary\n")
@@ -2376,6 +2281,8 @@ print.validation_results <- function(x, ...) {
 }
 
 #' Print method for standardized_output
+#' @param x Standardized output to print.
+#' @param ... Additional arguments.
 #' @export
 print.standardized_output <- function(x, ...) {
   cat("Standardized Alternative Sites Output\n")
@@ -2399,6 +2306,8 @@ print.standardized_output <- function(x, ...) {
 }
 
 #' Print method for export_status
+#' @param x Export status to print.
+#' @param ... Additional arguments.
 #' @export
 print.export_status <- function(x, ...) {
   cat("Export Status Summary\n")
@@ -2430,7 +2339,7 @@ print.export_status <- function(x, ...) {
 #' @param crs Coordinate reference system for the buffer geometry
 #'
 #' @return SpatVector polygon of the buffer area
-create_buffer_zone <- function(site_coords, buffer_distance, crs = "EPSG:4326") {
+create_buffer_zone <- function(site_coords, buffer_distance, crs) {
   stopifnot(length(site_coords) == 2)
   if (!is.numeric(buffer_distance) || buffer_distance <= 0) {
     stop("buffer_distance must be a positive numeric value", call. = FALSE)
@@ -2444,6 +2353,9 @@ create_buffer_zone <- function(site_coords, buffer_distance, crs = "EPSG:4326") 
 #'
 #' @param raster_data SpatRaster with environmental layers
 #' @param buffer_zone SpatVector polygon defining the buffer
+#' @param site_coords Numeric x and y coordinates of the search center.
+#' @param buffer_distance Search radius in projected map units.
+#' @param max_samples Maximum number of candidate points to sample.
 #'
 #' @return Data frame with coordinates and raster values inside the buffer
 extract_buffer_data <- function(raster_data, buffer_zone, site_coords,
@@ -2483,8 +2395,5 @@ extract_buffer_data <- function(raster_data, buffer_zone, site_coords,
 
   coords_valid <- coords[valid, , drop = FALSE]
   values <- extracted[valid, , drop = FALSE]
-  if ("ID" %in% colnames(values)) {
-    values <- values[, setdiff(colnames(values), "ID"), drop = FALSE]
-  }
   cbind(x = coords_valid[, 1], y = coords_valid[, 2], values)
 }

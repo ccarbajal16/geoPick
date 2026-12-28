@@ -6,6 +6,11 @@
 \usage{
 \method{print}{standardized_output}(x, ...)
 }
+\arguments{
+\item{x}{Standardized output to print.}
+
+\item{...}{Additional arguments.}
+}
 \description{
 Print method for standardized_output
 }

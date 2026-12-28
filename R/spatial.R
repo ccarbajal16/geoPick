@@ -33,10 +33,12 @@ optimize_spatial_selection <- function(candidate_sites,
                          min_distance, optimization_method)
   
   # Apply minimum distance constraints if specified
+  candidate_indices <- seq_len(nrow(candidate_sites))
   if (!is.null(min_distance) && min_distance > 0) {
     valid_candidates <- enforce_minimum_distance(candidate_sites, 
                                                existing_sites, 
                                                min_distance)
+    candidate_indices <- candidate_indices[valid_candidates]
     candidate_sites <- candidate_sites[valid_candidates, ]
     
     if (nrow(candidate_sites) < n_select) {
@@ -91,7 +93,7 @@ optimize_spatial_selection <- function(candidate_sites,
   # Prepare comprehensive results
   optimization_result <- list(
     selected_sites = result$selected_sites,
-    selected_indices = result$selected_indices,
+    selected_indices = candidate_indices[result$selected_indices],
     spatial_score = result$best_score,
     spatial_metrics = final_metrics,
     optimization_method = optimization_method,
@@ -911,16 +913,18 @@ calculate_study_area <- function(sites) {
 #'
 #' @return Mean distance to nearest existing site
 calculate_mean_distance_to_existing <- function(sites, existing_sites) {
-  distances_to_existing <- numeric(nrow(sites))
-  
-  for (i in seq_len(nrow(sites))) {
-    # Calculate distances to all existing sites
-    distances <- sqrt((sites$x[i] - existing_sites$x)^2 + 
-                     (sites$y[i] - existing_sites$y)^2)
-    distances_to_existing[i] <- min(distances)
+  mean(nearest_existing_distances(sites, existing_sites))
+}
+
+nearest_existing_distances <- function(sites, existing_sites) {
+  if (is.null(existing_sites) || !nrow(existing_sites)) {
+    return(rep(Inf, nrow(sites)))
   }
-  
-  mean(distances_to_existing)
+  vapply(seq_len(nrow(sites)), function(i) {
+    dx <- sites$x[i] - existing_sites$x
+    dy <- sites$y[i] - existing_sites$y
+    sqrt(min(dx^2 + dy^2))
+  }, numeric(1))
 }
 
 #' Enforce minimum distance constraints between sites
@@ -937,20 +941,7 @@ enforce_minimum_distance <- function(candidate_sites, selected_sites = NULL,
     return(rep(TRUE, nrow(candidate_sites)))
   }
   
-  valid_candidates <- rep(TRUE, nrow(candidate_sites))
-  
-  # Check distance to already selected sites
-  if (!is.null(selected_sites) && nrow(selected_sites) > 0) {
-    for (i in seq_len(nrow(candidate_sites))) {
-      distances <- sqrt((candidate_sites$x[i] - selected_sites$x)^2 + 
-                       (candidate_sites$y[i] - selected_sites$y)^2)
-      if (any(distances < min_distance)) {
-        valid_candidates[i] <- FALSE
-      }
-    }
-  }
-  
-  valid_candidates
+  nearest_existing_distances(candidate_sites, selected_sites) >= min_distance
 }
 
 #' Detect and prevent spatial overlap between site selections

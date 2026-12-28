@@ -38,19 +38,17 @@
 #'
 #' @section Performance Evaluation:
 #' \itemize{
-#'   \item \code{\link{evaluate_selection_quality}}: Quality evaluation
+#'   \item \code{\link{validate_optimization_results}}: Quality evaluation
 #'   \item \code{\link{calculate_similarity_statistics}}: Similarity statistics
 #'   \item \code{\link{evaluate_spatial_distribution}}: Spatial evaluation
 #' }
 #'
-#' @docType package
-#' @name geoPick
-#' @aliases geoPick-package
-NULL
+"_PACKAGE"
 
 # Import required packages
-#' @import terra
-#' @import sf
-#' @importFrom stats runif median sd complete.cases
-#' @importFrom utils modifyList str
+#' @importFrom graphics abline barplot hist legend lines plot.new text
+#' @importFrom grDevices chull
+#' @importFrom stats aggregate complete.cases cor ks.test mad pnorm qnorm qt
+#'   quantile rnorm runif sd shapiro.test t.test
+#' @importFrom utils modifyList object.size str tail write.csv
 NULL

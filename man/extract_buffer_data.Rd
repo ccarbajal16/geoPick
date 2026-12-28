@@ -16,6 +16,12 @@ extract_buffer_data(
 \item{raster_data}{SpatRaster with environmental layers}
 
 \item{buffer_zone}{SpatVector polygon defining the buffer}
+
+\item{site_coords}{Numeric x and y coordinates of the search center.}
+
+\item{buffer_distance}{Search radius in projected map units.}
+
+\item{max_samples}{Maximum number of candidate points to sample.}
 }
 \value{
 Data frame with coordinates and raster values inside the buffer

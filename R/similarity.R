@@ -29,32 +29,39 @@ calculate_environmental_similarity <- function(target_values,
     stop("candidate_values must be a matrix or data.frame")
   }
   
-  # Convert inputs to consistent format
-  if (is.vector(target_values)) {
-    if (is.null(names(target_values))) {
-      names(target_values) <- colnames(candidate_values)
-    }
-  } else if (is.data.frame(target_values)) {
+  # Resolve column names before indexing the target by variable. Unnamed
+  # matrices acquire V1, V2, ... when converted to a data frame.
+  if (is.data.frame(target_values)) {
     if (nrow(target_values) != 1) {
       stop("target_values data.frame must have exactly one row")
     }
-    target_row <- target_values[1, , drop = FALSE]
-    target_values <- as.numeric(target_row)
-    names(target_values) <- colnames(candidate_values)
+    if (method != "gower") {
+      target_values <- unlist(target_values, use.names = TRUE)
+    }
   }
-  
-  # Convert candidate_values to data.frame for consistent handling
+  if (length(target_values) != ncol(candidate_values)) {
+    stop("Dimension mismatch between target_values and candidate_values")
+  }
   if (is.matrix(candidate_values)) {
+    if (is.null(colnames(candidate_values))) {
+      colnames(candidate_values) <- names(target_values)
+    }
     candidate_values <- as.data.frame(candidate_values)
   }
+  if (is.null(names(target_values))) {
+    names(target_values) <- names(candidate_values)
+  } else if (!setequal(names(target_values), names(candidate_values))) {
+    stop("Target and candidate variable names must match")
+  }
+  target_values <- target_values[names(candidate_values)]
   
   # Handle missing values if requested
   if (missing_method != "pairwise") {
     # Combine target and candidates for consistent imputation
-    combined_data <- rbind(
-      data.frame(t(target_values)),
-      candidate_values
-    )
+    target_row <- if (is.data.frame(target_values)) target_values else {
+      as.data.frame(as.list(target_values), check.names = FALSE)
+    }
+    combined_data <- rbind(target_row, candidate_values)
     
     processed_data <- handle_missing_values(
       combined_data, 
@@ -63,13 +70,13 @@ calculate_environmental_similarity <- function(target_values,
     )
     
     # Split back
-    target_values <- as.vector(processed_data[1, ])
-    names(target_values) <- names(processed_data)
+    target_values <- processed_data[1, , drop = FALSE]
+    if (method != "gower") target_values <- unlist(target_values)
     candidate_values <- processed_data[-1, , drop = FALSE]
   }
   
   # Apply variable weights if provided
-  if (!is.null(weights)) {
+  if (!is.null(weights) && method != "gower") {
     # Validate weights
     if (!is.numeric(weights)) {
       stop("weights must be numeric")
@@ -133,7 +140,13 @@ calculate_environmental_similarity <- function(target_values,
     }
     
     # Calculate covariance matrix
-    cov_matrix <- cov(candidate_numeric, use = "pairwise.complete.obs")
+    # One observation cannot estimate covariance. Use unit variance in
+    # the same feature space rather than propagating an all-NA matrix.
+    cov_matrix <- if (nrow(candidate_numeric) == 1L) {
+      diag(ncol(candidate_numeric))
+    } else {
+      stats::cov(candidate_numeric, use = "pairwise.complete.obs")
+    }
     
     # Calculate Mahalanobis distances
     distances <- compute_mahalanobis_distance(
@@ -166,12 +179,8 @@ calculate_environmental_similarity <- function(target_values,
     )
     
   } else if (method == "gower") {
-    # Gower distance handles mixed data types
-    distances <- compute_gower_distance(
-      target_values, 
-      candidate_values, 
-      categorical_vars
-    )
+    distances <- compute_gower_distance(target_values, candidate_values,
+                                        categorical_vars, weights)
   }
   
   # Convert distances to similarity scores (0-1 scale)
@@ -179,8 +188,8 @@ calculate_environmental_similarity <- function(target_values,
   # This ensures similarity is between 0 and 1, with 1 being perfect match
   
   # Handle infinite or missing distances
-  distances[is.infinite(distances)] <- max(distances[is.finite(distances)], na.rm = TRUE) * 2
-  distances[is.na(distances)] <- max(distances[is.finite(distances)], na.rm = TRUE) * 2
+  if (!any(is.finite(distances))) return(rep(NA_real_, length(distances)))
+  distances[!is.finite(distances)] <- NA_real_
   
   # Apply exponential transformation
   if (method == "gower") {
@@ -541,11 +550,12 @@ compute_euclidean_distance <- function(target_values, candidate_values,
 #' @param target_values Target environmental values (named vector or data.frame row)
 #' @param candidate_values Candidate environmental values (matrix or data.frame)
 #' @param categorical_vars Names of categorical variables
+#' @param weights Optional nonnegative variable weights.
 #'
 #' @return Numeric vector of Gower distances
 #' @export
-compute_gower_distance <- function(target_values, candidate_values, 
-                                  categorical_vars = NULL) {
+compute_gower_distance <- function(target_values, candidate_values,
+                                   categorical_vars = NULL, weights = NULL) {
   # Validate inputs
   if (!is.vector(target_values) && !is.data.frame(target_values)) {
     stop("target_values must be a vector or single-row data.frame")
@@ -555,13 +565,8 @@ compute_gower_distance <- function(target_values, candidate_values,
     stop("candidate_values must be a matrix or data.frame")
   }
   
-  # Convert target to named vector if data.frame
-  if (is.data.frame(target_values)) {
-    if (nrow(target_values) != 1) {
-      stop("target_values data.frame must have exactly one row")
-    }
-    target_values <- as.vector(target_values[1, ])
-    names(target_values) <- names(candidate_values)
+  if (is.data.frame(target_values) && nrow(target_values) != 1L) {
+    stop("target_values data.frame must have exactly one row")
   }
   
   # Convert to data.frame if matrix
@@ -574,74 +579,40 @@ compute_gower_distance <- function(target_values, candidate_values,
     stop("Dimension mismatch between target_values and candidate_values")
   }
   
-  # Identify variable types
-  if (is.null(categorical_vars)) {
-    categorical_vars <- character(0)
+  vars <- names(candidate_values)
+  if (is.null(names(target_values))) names(target_values) <- vars
+  if (!setequal(names(target_values), vars)) {
+    stop("Target and candidate variable names must match")
   }
-  
-  continuous_vars <- setdiff(names(candidate_values), categorical_vars)
-  
-  # Calculate Gower distance for each candidate
-  distances <- numeric(nrow(candidate_values))
-  
-  for (i in seq_len(nrow(candidate_values))) {
-    candidate_row <- candidate_values[i, ]
-    
-    # Initialize distance components
-    total_distance <- 0
-    valid_comparisons <- 0
-    
-    # Process continuous variables
-    for (var in continuous_vars) {
-      target_val <- target_values[var]
-      candidate_val <- candidate_row[[var]]
-      
-      # Skip if either value is missing
-      if (is.na(target_val) || is.na(candidate_val)) {
-        next
-      }
-      
-      # Calculate range for this variable across all data
-      all_vals <- c(target_val, candidate_values[[var]])
-      var_range <- diff(range(all_vals, na.rm = TRUE))
-      
-      # Avoid division by zero
-      if (var_range == 0) {
-        distance_component <- 0
-      } else {
-        distance_component <- abs(target_val - candidate_val) / var_range
-      }
-      
-      total_distance <- total_distance + distance_component
-      valid_comparisons <- valid_comparisons + 1
-    }
-    
-    # Process categorical variables
-    for (var in categorical_vars) {
-      target_val <- target_values[var]
-      candidate_val <- candidate_row[[var]]
-      
-      # Skip if either value is missing
-      if (is.na(target_val) || is.na(candidate_val)) {
-        next
-      }
-      
-      # Binary comparison for categorical variables
-      distance_component <- ifelse(target_val == candidate_val, 0, 1)
-      
-      total_distance <- total_distance + distance_component
-      valid_comparisons <- valid_comparisons + 1
-    }
-    
-    # Calculate average distance (Gower coefficient)
-    if (valid_comparisons > 0) {
-      distances[i] <- total_distance / valid_comparisons
+  if (!is.null(names(weights))) {
+    weights <- weights[vars]
+    weights[is.na(names(weights))] <- 1
+  }
+  weights <- validate_criteria_weights(weights, length(vars))
+
+  # Compute each range once. A mixed R vector coerces numbers to strings,
+  # so restore numeric types only for continuous variables.
+  total <- available <- numeric(nrow(candidate_values))
+  for (j in seq_along(vars)) {
+    key <- vars[j]
+    target <- target_values[[key]]
+    values <- candidate_values[[key]]
+    if (is.na(target) || weights[j] == 0) next
+    valid <- !is.na(values)
+    if (key %in% categorical_vars || is.factor(values)) {
+      component <- as.character(values) != as.character(target)
     } else {
-      distances[i] <- NA  # No valid comparisons possible
+      target <- as.numeric(target)
+      values <- as.numeric(values)
+      span <- diff(range(c(target, values), na.rm = TRUE))
+      if (span == 0) span <- 1
+      component <- abs(values - target) / span
     }
+    total[valid] <- total[valid] + weights[j] * component[valid]
+    available[valid] <- available[valid] + weights[j]
   }
-  
-  distances
+  available[available == 0] <- NA_real_
+  total / available
 }
 # Performance-Optimized Similarity Functions
 # ============================================================================
@@ -734,8 +705,8 @@ compute_mahalanobis_distance_fast <- function(target_values, candidate_matrix,
                                              weights = NULL) {
   
   # Use diagonal covariance matrix for speed (assumes independence)
-  var_vector <- apply(candidate_matrix, 2, var, na.rm = TRUE)
-  var_vector[var_vector == 0] <- 1  # Avoid division by zero
+  var_vector <- apply(candidate_matrix, 2, stats::var, na.rm = TRUE)
+  var_vector[!is.finite(var_vector) | var_vector == 0] <- 1
   
   # Apply weights to variances
   if (!is.null(weights)) {

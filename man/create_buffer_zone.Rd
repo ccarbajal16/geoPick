@@ -4,7 +4,7 @@
 \alias{create_buffer_zone}
 \title{Create a buffer polygon around site coordinates}
 \usage{
-create_buffer_zone(site_coords, buffer_distance, crs = "EPSG:4326")
+create_buffer_zone(site_coords, buffer_distance, crs)
 }
 \arguments{
 \item{site_coords}{Numeric vector of length 2 representing x and y}

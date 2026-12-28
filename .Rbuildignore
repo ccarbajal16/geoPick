@@ -4,8 +4,11 @@
 ^\.gitignore$
 ^README\.Rmd$
 ^README\.md$
+^LICENSE\.md$
 ^docs$
 ^examples$
+^data/README\.md$
+^data/environment\.tif$
 ^\.kiro$
 ^tests/test_data\.rds$
 ^validation_output$

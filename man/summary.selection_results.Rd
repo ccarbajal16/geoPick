@@ -4,7 +4,7 @@
 \alias{summary.selection_results}
 \title{Summary method for selection_results objects}
 \usage{
-summary.selection_results(object, ...)
+\method{summary}{selection_results}(object, ...)
 }
 \arguments{
 \item{object}{selection_results object}

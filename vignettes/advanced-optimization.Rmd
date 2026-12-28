@@ -96,10 +96,8 @@ print(config_advanced$similarity)
 ### Spatial Optimization with Constraints
 
 ```{r}
-# Configure sophisticated spatial optimization
-config_advanced$spatial$optimization_method <- "genetic"
-config_advanced$spatial$max_iterations <- 600
-config_advanced$spatial$min_distance <- 40  # Minimum distance between sites
+# Reject replacements within 40 map units of an existing accessible site.
+config_advanced$spatial$min_distance <- 40
 
 # Create existing accessible sites for spatial context
 existing_sites <- data.frame(
@@ -333,50 +331,24 @@ if (nrow(sensitivity_df) > 0) {
 
 ### Comparing Spatial Optimization Methods
 
+`optimize_alternative_sites()` ranks eligible points for each original site
+independently. To choose a **set** of sites together, compare the spatial
+optimizers on the same candidate pool. Here the pool is a regular grid in
+the projected coordinates of the example.
+
 ```{r}
-# Compare different spatial optimization algorithms
+pool <- expand.grid(x = seq(50, 450, 50), y = seq(50, 450, 50))
 spatial_methods <- c("random", "simulated_annealing", "genetic")
-method_results <- list()
-
-for (method in spatial_methods) {
-  cat("Testing", method, "method...\n")
-  
-  config_method <- config_advanced
-  config_method$spatial$optimization_method <- method
-  config_method$spatial$max_iterations <- 200
-  
-  start_time <- Sys.time()
-  
-  method_result <- tryCatch({
-    optimize_alternative_sites(
-      inaccessible_sites = inaccessible_sites[1:4, ],
-      raster_data = raster_data,
-      config = config_method,
-      buffer_distance = 100
-    )
-  }, error = function(e) NULL)
-  
-  processing_time <- as.numeric(difftime(Sys.time(), start_time, units = "secs"))
-  
-  if (!is.null(method_result)) {
-    method_results[[method]] <- list(
-      method = method,
-      processing_time = processing_time,
-      success_rate = method_result$quality_metrics$success_rate,
-      mean_similarity = method_result$quality_metrics$similarity_stats$mean,
-      spatial_score = mean(method_result$alternative_sites$spatial_score, na.rm = TRUE)
-    )
-  }
-}
-
-# Create comparison table
-comparison_df <- do.call(rbind, lapply(method_results, function(x) {
+set.seed(42)
+comparison_df <- do.call(rbind, lapply(spatial_methods, function(method) {
+  selected <- optimize_spatial_selection(
+    pool, n_select = 4, existing_sites = existing_sites,
+    min_distance = 40, optimization_method = method, max_iterations = 50
+  )
   data.frame(
-    Method = x$method,
-    Time_sec = round(x$processing_time, 2),
-    Success_Rate = round(x$success_rate * 100, 1),
-    Mean_Similarity = round(x$mean_similarity, 3),
-    Spatial_Score = round(x$spatial_score, 3)
+    Method = method,
+    Time_sec = round(selected$processing_time, 2),
+    Spatial_Score = round(unname(selected$spatial_score), 3)
   )
 }))
 

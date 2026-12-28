@@ -30,7 +30,8 @@ normalize_criteria_matrix <- function(criteria_matrix, method = "min_max") {
         min_val <- min(col_data, na.rm = TRUE)
         max_val <- max(col_data, na.rm = TRUE)
         if (max_val == min_val) {
-          rep(1, length(col_data))  # All values are the same
+          # A single candidate has no range. Preserve scores already on [0, 1].
+          if (min_val >= 0 && max_val <= 1) col_data else rep(1, length(col_data))
         } else {
           (col_data - min_val) / (max_val - min_val)
         }
@@ -167,7 +168,7 @@ multi_criteria_selection <- function(similarity_scores,
   # Handle accessibility scores
   if (is.null(accessibility_scores)) {
     accessibility_scores <- rep(1, n_candidates)
-    weights <- weights[1:2] / sum(weights[1:2])  # Renormalize without accessibility
+    weights <- c(weights[1:2], accessibility = 0)
   } else if (length(accessibility_scores) != n_candidates) {
     stop("Length of accessibility_scores must match similarity_scores")
   }
