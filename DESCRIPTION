@@ -1,8 +1,8 @@
 Package: geoPick
 Type: Package
 Title: Advanced Alternative Sites Optimization for Environmental Sampling
-Version: 1.0.0
-Date: 2024-01-15
+Version: 1.1.0
+Date: 2026-12-27
 Authors@R: c(
     person("Carlos", "Carbajal", email = "ccarbajal@educagis.com", role = c("aut", "cre"))
     )

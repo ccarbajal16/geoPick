@@ -16,6 +16,7 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
 [![R-CMD-check](https://github.com/ccarbajal16/geoPick/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ccarbajal16/geoPick/actions/workflows/R-CMD-check.yaml)
 [![pkgdown](https://github.com/ccarbajal16/geoPick/actions/workflows/pkgdown.yaml/badge.svg)](https://ccarbajal16.github.io/geoPick/)
 [![R >= 4.0.0](https://img.shields.io/badge/R-%E2%89%A5%204.0.0-276DC3?logo=r&logoColor=white)](https://cran.r-project.org/)
+[![GitHub release](https://img.shields.io/github/v/release/ccarbajal16/geoPick)](https://github.com/ccarbajal16/geoPick/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ccarbajal16/geoPick/blob/main/LICENSE.md)
 [![GitHub last commit](https://img.shields.io/github/last-commit/ccarbajal16/geoPick)](https://github.com/ccarbajal16/geoPick/commits/main)
 <!-- badges: end -->
