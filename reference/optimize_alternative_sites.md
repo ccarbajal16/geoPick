@@ -114,7 +114,7 @@ set.seed(42)
 results <- optimize_alternative_sites(sites, r, config, buffer_distance = 50)
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 3 
-#> Start time: 2026-12-28 05:50:54 
+#> Start time: 2026-12-28 16:49:36 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 3 inaccessible sites
@@ -137,12 +137,12 @@ results <- optimize_alternative_sites(sites, r, config, buffer_distance = 50)
 #> Failed: 0 
 #> Success rate: 100.0% 
 #> Total time: 00:00 
-#> Avg time per site: 0.044 seconds 
+#> Avg time per site: 0.024 seconds 
 #> Status: COMPLETED
 #> ========================
 #> 
 #> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.18 seconds
+#> Processing time: 0.1 seconds
 #> Success rate: 100 %
 #> 
 results$alternative_sites
