@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">geoPick</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,12 +42,24 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="geopick-development-version">geoPick (development version)<a class="anchor" aria-label="anchor" href="#geopick-development-version"></a></h2>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.0" id="geopick-110">geoPick 1.1.0<a class="anchor" aria-label="anchor" href="#geopick-110"></a></h2>
+<div class="section level3">
+<h3 id="breaking-changes-1-1-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-1-0"></a></h3>
+<ul><li>
+<code><a href="../reference/optimize_alternative_sites.html">optimize_alternative_sites()</a></code> now requires a projected raster. Transform site coordinates to the same CRS and specify distances in its map units. A raster with a geographic (longitude/latitude) or missing CRS now fails with an error.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-features-1-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-1-0"></a></h3>
 <ul><li>Experimental <code><a href="../reference/ecssr_design.html">ecssr_design()</a></code> adapts an existing sampling plan using a feasible candidate pool, with a distribution-preservation score and an audit trail. <code><a href="../reference/validate_ecssr.html">validate_ecssr()</a></code> compares predictions on a common spatial holdout using measurements at the actual sites.</li>
-<li>
-<code><a href="../reference/optimize_alternative_sites.html">optimize_alternative_sites()</a></code> now requires a projected raster. Transform site coordinates to the same CRS and specify distances in its map units.</li>
-<li>Candidate weights and optional Pareto filtering now determine the winning replacement. Minimum distances and similarity thresholds remain fixed. Use <code><a href="../reference/optimize_spatial_selection.html">optimize_spatial_selection()</a></code> for joint optimization of a set of sites.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="improvements-1-1-0">Improvements<a class="anchor" aria-label="anchor" href="#improvements-1-1-0"></a></h3>
+<ul><li>Candidate weights and optional Pareto filtering now determine the winning replacement. Minimum distances and similarity thresholds remain fixed. Use <code><a href="../reference/optimize_spatial_selection.html">optimize_spatial_selection()</a></code> for joint optimization of a set of sites.</li>
 <li>Single-layer rasters, mixed Gower comparisons, failed-site diagnostics, and configuration round trips now have regression tests.</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.0" id="geopick-100">geoPick 1.0.0<a class="anchor" aria-label="anchor" href="#geopick-100"></a></h2>
 <div class="section level3">

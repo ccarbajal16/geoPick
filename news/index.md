@@ -2,6 +2,18 @@
 
 ## geoPick (development version)
 
+## geoPick 1.1.0
+
+### Breaking changes
+
+- [`optimize_alternative_sites()`](https://ccarbajal16.github.io/geoPick/reference/optimize_alternative_sites.md)
+  now requires a projected raster. Transform site coordinates to the
+  same CRS and specify distances in its map units. A raster with a
+  geographic (longitude/latitude) or missing CRS now fails with an
+  error.
+
+### New features
+
 - Experimental
   [`ecssr_design()`](https://ccarbajal16.github.io/geoPick/reference/ecssr_design.md)
   adapts an existing sampling plan using a feasible candidate pool, with
@@ -9,9 +21,9 @@
   [`validate_ecssr()`](https://ccarbajal16.github.io/geoPick/reference/validate_ecssr.md)
   compares predictions on a common spatial holdout using measurements at
   the actual sites.
-- [`optimize_alternative_sites()`](https://ccarbajal16.github.io/geoPick/reference/optimize_alternative_sites.md)
-  now requires a projected raster. Transform site coordinates to the
-  same CRS and specify distances in its map units.
+
+### Improvements
+
 - Candidate weights and optional Pareto filtering now determine the
   winning replacement. Minimum distances and similarity thresholds
   remain fixed. Use
