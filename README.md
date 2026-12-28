@@ -4,12 +4,17 @@
 # geoPick <img src="man/figures/logo.png" align="right" height="139" alt="geoPick logo" />
 
 <!-- badges: start -->
+
 [![R-CMD-check](https://github.com/ccarbajal16/geoPick/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ccarbajal16/geoPick/actions/workflows/R-CMD-check.yaml)
 [![pkgdown](https://github.com/ccarbajal16/geoPick/actions/workflows/pkgdown.yaml/badge.svg)](https://ccarbajal16.github.io/geoPick/)
-[![R >= 4.0.0](https://img.shields.io/badge/R-%E2%89%A5%204.0.0-276DC3?logo=r&logoColor=white)](https://cran.r-project.org/)
-[![GitHub release](https://img.shields.io/github/v/release/ccarbajal16/geoPick)](https://github.com/ccarbajal16/geoPick/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ccarbajal16/geoPick/blob/main/LICENSE.md)
-[![GitHub last commit](https://img.shields.io/github/last-commit/ccarbajal16/geoPick)](https://github.com/ccarbajal16/geoPick/commits/main)
+[![R \>=
+4.0.0](https://img.shields.io/badge/R-%E2%89%A5%204.0.0-276DC3?logo=r&logoColor=white)](https://cran.r-project.org/)
+[![GitHub
+release](https://img.shields.io/github/v/release/ccarbajal16/geoPick)](https://github.com/ccarbajal16/geoPick/releases/latest)
+[![License:
+MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ccarbajal16/geoPick/blob/main/LICENSE.md)
+[![GitHub last
+commit](https://img.shields.io/github/last-commit/ccarbajal16/geoPick)](https://github.com/ccarbajal16/geoPick/commits/main)
 <!-- badges: end -->
 
 **geoPick** finds nearby replacements for inaccessible environmental
@@ -17,15 +22,37 @@ sampling sites. Give it the original coordinates and a raster of
 environmental variables. It returns a table of alternatives, scores for
 each replacement, and a reason for each site it could not replace.
 
+It supports two ways of working:
+
+- **Replace individual sites** with `optimize_alternative_sites()`,
+  which searches the raster around each inaccessible site.
+- **Adapt a complete design and test it** with the experimental ECSSR
+  workflow: `ecssr_design()` builds a field-ready design from a pool of
+  accessible candidates, and `validate_ecssr()` checks how well it
+  predicts on an independent spatial holdout.
+
 ## Installation
 
-Use R 4.0 or later. The installer resolves dependencies, including
-`terra`.
+Use R 4.0 or later. We recommend [pak](https://pak.r-lib.org/), which
+installs from GitHub and resolves all dependencies, including `terra`,
+in one step:
 
 ``` r
-# install.packages("devtools")
-devtools::install_github("ccarbajal16/geoPick")
+# install.packages("pak")
+pak::pak("ccarbajal16/geoPick")
 ```
+
+To reproduce an analysis, install a tagged
+[release](https://github.com/ccarbajal16/geoPick/releases) instead of
+the development version:
+
+``` r
+pak::pak("ccarbajal16/geoPick@v1.1.0")
+```
+
+`remotes::install_github("ccarbajal16/geoPick")` also works. The
+articles are available on the [package
+website](https://ccarbajal16.github.io/geoPick/).
 
 ## Quick start
 
@@ -129,16 +156,72 @@ use `optimize_spatial_selection()`.
 | No candidates meet the minimum distance | Existing sites, `min_distance`, and search radius |
 | A processing error | The original row number and message in `processing_errors` |
 
-## Adapt a complete design and evaluate predictions
+## ECSSR: from a sampling plan to a spatial prediction test
 
-For a **pre-screened pool of accessible reserves**, the experimental
-`ecssr_design()` keeps reachable sites, prevents reuse of replacements
-and scores how closely the replacement environments match those lost.
-`validate_ecssr()` compares the original, retained and adapted designs
-on a common spatial holdout. Each new location needs its own
-measurement. See the [five-block
-example](https://ccarbajal16.github.io/geoPick/articles/ecssr.html) or
-run `vignette("ecssr", package = "geoPick")` with vignettes installed.
+Replacing sites one at a time can shift the design away from the
+environments it was meant to cover. The experimental ECSSR workflow
+(Environmentally Constrained Sampling Site Replacement) adapts the
+**whole design** instead. It then checks whether the adapted design
+still supports good predictions. It works with a **pre-screened pool of
+accessible candidates**, never reuses a replacement, and scores how
+closely the replacements match the environments that were lost.
+
+All tables need `site_id`, `x` and `y` in the CRS of the projected
+raster. Candidates can carry an `accessibility` score from 0 to 1.
+Observations and the holdout also need a numeric `response`.
+
+**Step 1. Adapt the design**
+
+``` r
+library(geoPick)
+library(terra)
+
+design <- ecssr_design(
+  original_sites = original_sites,
+  inaccessible_ids = c("S05", "S12", "S18"),
+  candidates = accessible_candidates,
+  raster_data = environmental_raster,
+  buffer_distance = 500,
+  min_distance = 100,
+  min_similarity = 0.75,
+  weights = c(
+    similarity = 0.40,
+    spatial = 0.20,
+    accessibility = 0.10,
+    representativeness = 0.30
+  )
+)
+```
+
+**Step 2. Inspect the new design**
+
+``` r
+design$adapted      # complete design for field work
+design$assignments  # which candidate replaces each original site
+design$diagnostics  # environmental representativeness of each design
+```
+
+**Step 3. Validate predictive performance**
+
+Measure the response at every site in the adapted design. Responses are
+never copied from the sites that were replaced. Then compare predictions
+on a holdout region that was set aside before planning:
+
+``` r
+validation <- validate_ecssr(
+  design = design,
+  observations = field_observations,
+  holdout = independent_validation_sites,
+  raster_data = environmental_raster,
+  min_separation = 250
+)
+
+validation$metrics      # RMSE, MAE and predictive R-squared by design
+validation$predictions  # predictions for each holdout site
+```
+
+For a complete, reproducible run, see the [five-block soil pH
+example](https://ccarbajal16.github.io/geoPick/articles/ecssr.html).
 
 ## Further reading
 
