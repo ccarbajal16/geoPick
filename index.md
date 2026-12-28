@@ -1,6 +1,4 @@
-# geoPick
-
-[![R-CMD-check](https://github.com/ccarbajal16/geoPick/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ccarbajal16/geoPick/actions/workflows/R-CMD-check.yaml)
+# geoPick ![geoPick logo](reference/figures/logo.png)
 
 **geoPick** finds nearby replacements for inaccessible environmental
 sampling sites. Give it the original coordinates and a raster of

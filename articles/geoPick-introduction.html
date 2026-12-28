@@ -180,7 +180,7 @@ practice, you would load real raster data:</p>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 6 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-28 04:07:17 </span></span>
+<span><span class="co">#&gt; Start time: 2026-12-28 04:48:02 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 6 inaccessible sites</span></span>
@@ -202,17 +202,17 @@ practice, you would load real raster data:</p>
 <span><span class="co">#&gt; Failed: 4 </span></span>
 <span><span class="co">#&gt; Success rate: 33.3% </span></span>
 <span><span class="co">#&gt; Total time: 00:00 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.026 seconds </span></span>
+<span><span class="co">#&gt; Avg time per site: 0.015 seconds </span></span>
 <span><span class="co">#&gt; Status: COMPLETED</span></span>
 <span><span class="co">#&gt; ========================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 0.21 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 0.13 seconds</span></span>
 <span><span class="co">#&gt; Success rate: 33.3 %</span></span>
 <span></span>
 <span><span class="co"># View results summary</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Processing time:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">results</span><span class="op">$</span><span class="va">processing_info</span><span class="op">$</span><span class="va">processing_time</span>, <span class="fl">2</span><span class="op">)</span>, <span class="st">"seconds\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Processing time: 0.21 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 0.13 seconds</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Success rate:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">results</span><span class="op">$</span><span class="va">quality_metrics</span><span class="op">$</span><span class="va">success_rate</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span>, <span class="st">"%\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Success rate: 33.3 %</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Alternative sites found:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/dimensions.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">results</span><span class="op">$</span><span class="va">alternative_sites</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
@@ -330,7 +330,7 @@ alternative sites (blue triangles)
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 6 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-28 04:07:18 </span></span>
+<span><span class="co">#&gt; Start time: 2026-12-28 04:48:02 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 6 inaccessible sites</span></span>
@@ -352,12 +352,12 @@ alternative sites (blue triangles)
 <span><span class="co">#&gt; Failed: 2 </span></span>
 <span><span class="co">#&gt; Success rate: 66.7% </span></span>
 <span><span class="co">#&gt; Total time: 00:00 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.013 seconds </span></span>
+<span><span class="co">#&gt; Avg time per site: 0.008 seconds </span></span>
 <span><span class="co">#&gt; Status: COMPLETED</span></span>
 <span><span class="co">#&gt; ========================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 0.09 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 0.06 seconds</span></span>
 <span><span class="co">#&gt; Success rate: 66.7 %</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Custom optimization completed!\n"</span><span class="op">)</span></span>
@@ -435,7 +435,7 @@ alternative sites (blue triangles)
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 3 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-28 04:07:18 </span></span>
+<span><span class="co">#&gt; Start time: 2026-12-28 04:48:02 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 3 inaccessible sites</span></span>
@@ -457,12 +457,12 @@ alternative sites (blue triangles)
 <span><span class="co">#&gt; Failed: 2 </span></span>
 <span><span class="co">#&gt; Success rate: 33.3% </span></span>
 <span><span class="co">#&gt; Total time: 00:00 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.011 seconds </span></span>
+<span><span class="co">#&gt; Avg time per site: 0.006 seconds </span></span>
 <span><span class="co">#&gt; Status: COMPLETED</span></span>
 <span><span class="co">#&gt; ========================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 0.05 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 0.03 seconds</span></span>
 <span><span class="co">#&gt; Success rate: 33.3 %</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -512,7 +512,7 @@ alternative sites (blue triangles)
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 4 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-28 04:07:18 </span></span>
+<span><span class="co">#&gt; Start time: 2026-12-28 04:48:03 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 4 inaccessible sites</span></span>
@@ -534,12 +534,12 @@ alternative sites (blue triangles)
 <span><span class="co">#&gt; Failed: 3 </span></span>
 <span><span class="co">#&gt; Success rate: 25.0% </span></span>
 <span><span class="co">#&gt; Total time: 00:00 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.014 seconds </span></span>
+<span><span class="co">#&gt; Avg time per site: 0.008 seconds </span></span>
 <span><span class="co">#&gt; Status: COMPLETED</span></span>
 <span><span class="co">#&gt; ========================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 0.07 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 0.04 seconds</span></span>
 <span><span class="co">#&gt; Success rate: 25 %</span></span></code></pre></div>
 </div>
 </div>
