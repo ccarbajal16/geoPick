@@ -50,6 +50,7 @@ tests/test_data.rds
 validation_output/
 *.csv
 *.png
+!man/figures/*.png
 *.pdf
 
 # OS generated files
