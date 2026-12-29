@@ -87,7 +87,7 @@ results <- optimize_alternative_sites(
 )
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 12 
-#> Start time: 2026-12-29 20:18:40 
+#> Start time: 2026-12-29 20:24:27 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 12 inaccessible sites
@@ -99,7 +99,7 @@ results <- optimize_alternative_sites(
 #> Selection strategy: weighted_sum 
 #> Similarity threshold: 0.8 
 #> 
-#>  [==================================================]  100.0% (12/12)  | Success:  50.0%  | Elapsed: 00:00 | ETA: 00:00 | Mem: 1798575520.3 MB  | Mem: 292.4 MB
+#>  [==================================================]  100.0% (12/12)  | Success:  50.0%  | Elapsed: 00:00 | ETA: 00:00 | Mem: 1798575868.2 MB  | Mem: 292.8 MB
 #> === PROCESSING COMPLETE ===
 #> 
 #> === PROCESSING SUMMARY ===
@@ -109,19 +109,19 @@ results <- optimize_alternative_sites(
 #> Failed: 6 
 #> Success rate: 50.0% 
 #> Total time: 00:00 
-#> Avg time per site: 0.016 seconds 
-#> Peak memory usage: 292.4 MB 
+#> Avg time per site: 0.018 seconds 
+#> Peak memory usage: 292.8 MB 
 #> Status: COMPLETED
 #> ========================
 #> 
 #> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.24 seconds
+#> Processing time: 0.27 seconds
 #> Success rate: 50 %
 
 cat("Optimization completed:\n")
 #> Optimization completed:
 cat("- Processing time:", round(results$processing_info$processing_time, 2), "seconds\n")
-#> - Processing time: 0.24 seconds
+#> - Processing time: 0.27 seconds
 cat("- Success rate:", round(results$quality_metrics$success_rate * 100, 1), "%\n")
 #> - Success rate: 50 %
 cat("- Alternatives found:", nrow(results$alternative_sites), "\n")
@@ -390,7 +390,7 @@ validation_results <- validate_algorithm_improvements(
 #> Validation iteration 1 of 3 
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 5 
-#> Start time: 2026-12-29 20:18:40 
+#> Start time: 2026-12-29 20:24:28 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 5 inaccessible sites
@@ -412,17 +412,17 @@ validation_results <- validate_algorithm_improvements(
 #> Failed: 1 
 #> Success rate: 80.0% 
 #> Total time: 00:00 
-#> Avg time per site: 0.009 seconds 
+#> Avg time per site: 0.010 seconds 
 #> Status: COMPLETED
 #> ========================
 #> 
 #> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.06 seconds
+#> Processing time: 0.07 seconds
 #> Success rate: 80 %
 #> 
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 5 
-#> Start time: 2026-12-29 20:18:40 
+#> Start time: 2026-12-29 20:24:28 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 5 inaccessible sites
@@ -444,18 +444,18 @@ validation_results <- validate_algorithm_improvements(
 #> Failed: 0 
 #> Success rate: 100.0% 
 #> Total time: 00:00 
-#> Avg time per site: 0.010 seconds 
+#> Avg time per site: 0.012 seconds 
 #> Status: COMPLETED
 #> ========================
 #> 
 #> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.06 seconds
+#> Processing time: 0.07 seconds
 #> Success rate: 100 %
 #> 
 #> Validation iteration 2 of 3 
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 5 
-#> Start time: 2026-12-29 20:18:40 
+#> Start time: 2026-12-29 20:24:28 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 5 inaccessible sites
@@ -464,103 +464,6 @@ validation_results <- validate_algorithm_improvements(
 #> 
 #> Analyzing problem characteristics for adaptive optimization...
 #> Similarity method: euclidean 
-#> Selection strategy: weighted_sum 
-#> Similarity threshold: 0.8 
-#> 
-#>  [==================================================]  100.0% (5/5)  | Success: 100.0%  | Elapsed: 00:00 | ETA: 00:00
-#> === PROCESSING COMPLETE ===
-#> 
-#> === PROCESSING SUMMARY ===
-#> Total sites: 5 
-#> Completed: 5 
-#> Successful: 5 
-#> Failed: 0 
-#> Success rate: 100.0% 
-#> Total time: 00:00 
-#> Avg time per site: 0.009 seconds 
-#> Status: COMPLETED
-#> ========================
-#> 
-#> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.06 seconds
-#> Success rate: 100 %
-#> 
-#> === Progress Tracking Initialized ===
-#> Total sites to process: 5 
-#> Start time: 2026-12-29 20:18:40 
-#> 
-#> === Optimized Alternative Sites Selection ===
-#> Processing 5 inaccessible sites
-#> Buffer distance: 250 map units
-#> Environmental layers: 4 
-#> 
-#> Analyzing problem characteristics for adaptive optimization...
-#> Similarity method: mahalanobis 
-#> Selection strategy: weighted_sum 
-#> Similarity threshold: 0.8 
-#> 
-#>  [==================================================]  100.0% (5/5)  | Success:  80.0%  | Elapsed: 00:00 | ETA: 00:00
-#> === PROCESSING COMPLETE ===
-#> 
-#> === PROCESSING SUMMARY ===
-#> Total sites: 5 
-#> Completed: 5 
-#> Successful: 4 
-#> Failed: 1 
-#> Success rate: 80.0% 
-#> Total time: 00:00 
-#> Avg time per site: 0.009 seconds 
-#> Status: COMPLETED
-#> ========================
-#> 
-#> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.06 seconds
-#> Success rate: 80 %
-#> 
-#> Validation iteration 3 of 3 
-#> === Progress Tracking Initialized ===
-#> Total sites to process: 5 
-#> Start time: 2026-12-29 20:18:41 
-#> 
-#> === Optimized Alternative Sites Selection ===
-#> Processing 5 inaccessible sites
-#> Buffer distance: 250 map units
-#> Environmental layers: 4 
-#> 
-#> Analyzing problem characteristics for adaptive optimization...
-#> Similarity method: euclidean 
-#> Selection strategy: weighted_sum 
-#> Similarity threshold: 0.8 
-#> 
-#>  [==================================================]  100.0% (5/5)  | Success: 100.0%  | Elapsed: 00:00 | ETA: 00:00
-#> === PROCESSING COMPLETE ===
-#> 
-#> === PROCESSING SUMMARY ===
-#> Total sites: 5 
-#> Completed: 5 
-#> Successful: 5 
-#> Failed: 0 
-#> Success rate: 100.0% 
-#> Total time: 00:00 
-#> Avg time per site: 0.008 seconds 
-#> Status: COMPLETED
-#> ========================
-#> 
-#> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.06 seconds
-#> Success rate: 100 %
-#> 
-#> === Progress Tracking Initialized ===
-#> Total sites to process: 5 
-#> Start time: 2026-12-29 20:18:41 
-#> 
-#> === Optimized Alternative Sites Selection ===
-#> Processing 5 inaccessible sites
-#> Buffer distance: 250 map units
-#> Environmental layers: 4 
-#> 
-#> Analyzing problem characteristics for adaptive optimization...
-#> Similarity method: mahalanobis 
 #> Selection strategy: weighted_sum 
 #> Similarity threshold: 0.8 
 #> 
@@ -582,11 +485,108 @@ validation_results <- validate_algorithm_improvements(
 #> Processing time: 0.06 seconds
 #> Success rate: 100 %
 #> 
+#> === Progress Tracking Initialized ===
+#> Total sites to process: 5 
+#> Start time: 2026-12-29 20:24:28 
+#> 
+#> === Optimized Alternative Sites Selection ===
+#> Processing 5 inaccessible sites
+#> Buffer distance: 250 map units
+#> Environmental layers: 4 
+#> 
+#> Analyzing problem characteristics for adaptive optimization...
+#> Similarity method: mahalanobis 
+#> Selection strategy: weighted_sum 
+#> Similarity threshold: 0.8 
+#> 
+#>  [==================================================]  100.0% (5/5)  | Success:  80.0%  | Elapsed: 00:00 | ETA: 00:00
+#> === PROCESSING COMPLETE ===
+#> 
+#> === PROCESSING SUMMARY ===
+#> Total sites: 5 
+#> Completed: 5 
+#> Successful: 4 
+#> Failed: 1 
+#> Success rate: 80.0% 
+#> Total time: 00:00 
+#> Avg time per site: 0.011 seconds 
+#> Status: COMPLETED
+#> ========================
+#> 
+#> === OPTIMIZATION COMPLETE ===
+#> Processing time: 0.07 seconds
+#> Success rate: 80 %
+#> 
+#> Validation iteration 3 of 3 
+#> === Progress Tracking Initialized ===
+#> Total sites to process: 5 
+#> Start time: 2026-12-29 20:24:29 
+#> 
+#> === Optimized Alternative Sites Selection ===
+#> Processing 5 inaccessible sites
+#> Buffer distance: 250 map units
+#> Environmental layers: 4 
+#> 
+#> Analyzing problem characteristics for adaptive optimization...
+#> Similarity method: euclidean 
+#> Selection strategy: weighted_sum 
+#> Similarity threshold: 0.8 
+#> 
+#>  [==================================================]  100.0% (5/5)  | Success: 100.0%  | Elapsed: 00:00 | ETA: 00:00
+#> === PROCESSING COMPLETE ===
+#> 
+#> === PROCESSING SUMMARY ===
+#> Total sites: 5 
+#> Completed: 5 
+#> Successful: 5 
+#> Failed: 0 
+#> Success rate: 100.0% 
+#> Total time: 00:00 
+#> Avg time per site: 0.010 seconds 
+#> Status: COMPLETED
+#> ========================
+#> 
+#> === OPTIMIZATION COMPLETE ===
+#> Processing time: 0.07 seconds
+#> Success rate: 100 %
+#> 
+#> === Progress Tracking Initialized ===
+#> Total sites to process: 5 
+#> Start time: 2026-12-29 20:24:29 
+#> 
+#> === Optimized Alternative Sites Selection ===
+#> Processing 5 inaccessible sites
+#> Buffer distance: 250 map units
+#> Environmental layers: 4 
+#> 
+#> Analyzing problem characteristics for adaptive optimization...
+#> Similarity method: mahalanobis 
+#> Selection strategy: weighted_sum 
+#> Similarity threshold: 0.8 
+#> 
+#>  [==================================================]  100.0% (5/5)  | Success: 100.0%  | Elapsed: 00:00 | ETA: 00:00
+#> === PROCESSING COMPLETE ===
+#> 
+#> === PROCESSING SUMMARY ===
+#> Total sites: 5 
+#> Completed: 5 
+#> Successful: 5 
+#> Failed: 0 
+#> Success rate: 100.0% 
+#> Total time: 00:00 
+#> Avg time per site: 0.012 seconds 
+#> Status: COMPLETED
+#> ========================
+#> 
+#> === OPTIMIZATION COMPLETE ===
+#> Processing time: 0.07 seconds
+#> Success rate: 100 %
+#> 
 #> 
 #> === Validation Summary ===
 #> Performance Improvements:
-#>   Processing time:  -3.6 % faster
-#>   Speedup factor:  0.97 x
+#>   Processing time:  -7.7 % faster
+#>   Speedup factor:  0.93 x
 #>   Success rate:  0 % better
 #> 
 #> Quality Improvements:
@@ -605,9 +605,9 @@ cat("\nPerformance Improvements:\n")
 #> 
 #> Performance Improvements:
 cat("- Processing time improvement:", round(perf$processing_time$improvement_percent, 1), "%\n")
-#> - Processing time improvement: -3.6 %
+#> - Processing time improvement: -7.7 %
 cat("- Speedup factor:", round(perf$processing_time$speedup_factor, 2), "x\n")
-#> - Speedup factor: 0.97 x
+#> - Speedup factor: 0.93 x
 cat("- Success rate improvement:", round(perf$success_rate$improvement_percent, 1), "%\n")
 #> - Success rate improvement: 0 %
 
@@ -646,7 +646,7 @@ if (!is.null(sig_tests$processing_time)) {
     significance <- if (p_val < 0.001) "***" else if (p_val < 0.01) "**" else if (p_val < 0.05) "*" else "ns"
     cat("- Processing time improvement: p =", round(p_val, 4), significance, "\n")
 }
-#> - Processing time improvement: p = 0.8374 ns
+#> - Processing time improvement: p = 0.942 ns
 
 if (!is.null(sig_tests$similarity_scores)) {
     p_val <- sig_tests$similarity_scores$p.value
@@ -925,7 +925,7 @@ if (exists("validation_results")) {
 }
 #> PERFORMANCE METRICS TABLE:
 #>                      Metric Baseline Optimized Improvement
-#> 1 Processing Time (seconds)    0.060     0.060      -3.6 %
+#> 1 Processing Time (seconds)    0.070     0.070      -7.7 %
 #> 2          Success Rate (%)   93.300    93.300         0 %
 #> 3          Similarity Score    0.876     0.873      -0.4 %
 #> 4             Spatial Score    0.500     0.500         0 %
@@ -990,7 +990,7 @@ cv_results <- perform_cross_validation(
 #> Cross-validation fold 1 of 3 
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 3 
-#> Start time: 2026-12-29 20:18:41 
+#> Start time: 2026-12-29 20:24:29 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 3 inaccessible sites
@@ -1012,51 +1012,18 @@ cv_results <- perform_cross_validation(
 #> Failed: 2 
 #> Success rate: 33.3% 
 #> Total time: 00:00 
-#> Avg time per site: 0.009 seconds 
+#> Avg time per site: 0.011 seconds 
 #> Status: COMPLETED
 #> ========================
 #> 
 #> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.04 seconds
+#> Processing time: 0.05 seconds
 #> Success rate: 33.3 %
 #> 
 #> Cross-validation fold 2 of 3 
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 3 
-#> Start time: 2026-12-29 20:18:41 
-#> 
-#> === Optimized Alternative Sites Selection ===
-#> Processing 3 inaccessible sites
-#> Buffer distance: 80 map units
-#> Environmental layers: 6 
-#> 
-#> Analyzing problem characteristics for adaptive optimization...
-#> Similarity method: euclidean 
-#> Selection strategy: weighted_sum 
-#> Similarity threshold: 0.8 
-#> 
-#>  [==================================================]  100.0% (3/3)  | Success:  33.3%  | Elapsed: 00:00 | ETA: 00:00
-#> === PROCESSING COMPLETE ===
-#> 
-#> === PROCESSING SUMMARY ===
-#> Total sites: 3 
-#> Completed: 3 
-#> Successful: 1 
-#> Failed: 2 
-#> Success rate: 33.3% 
-#> Total time: 00:00 
-#> Avg time per site: 0.009 seconds 
-#> Status: COMPLETED
-#> ========================
-#> 
-#> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.04 seconds
-#> Success rate: 33.3 %
-#> 
-#> Cross-validation fold 3 of 3 
-#> === Progress Tracking Initialized ===
-#> Total sites to process: 3 
-#> Start time: 2026-12-29 20:18:41 
+#> Start time: 2026-12-29 20:24:29 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 3 inaccessible sites
@@ -1085,6 +1052,39 @@ cv_results <- perform_cross_validation(
 #> === OPTIMIZATION COMPLETE ===
 #> Processing time: 0.04 seconds
 #> Success rate: 33.3 %
+#> 
+#> Cross-validation fold 3 of 3 
+#> === Progress Tracking Initialized ===
+#> Total sites to process: 3 
+#> Start time: 2026-12-29 20:24:29 
+#> 
+#> === Optimized Alternative Sites Selection ===
+#> Processing 3 inaccessible sites
+#> Buffer distance: 80 map units
+#> Environmental layers: 6 
+#> 
+#> Analyzing problem characteristics for adaptive optimization...
+#> Similarity method: euclidean 
+#> Selection strategy: weighted_sum 
+#> Similarity threshold: 0.8 
+#> 
+#>  [==================================================]  100.0% (3/3)  | Success:  33.3%  | Elapsed: 00:00 | ETA: 00:00
+#> === PROCESSING COMPLETE ===
+#> 
+#> === PROCESSING SUMMARY ===
+#> Total sites: 3 
+#> Completed: 3 
+#> Successful: 1 
+#> Failed: 2 
+#> Success rate: 33.3% 
+#> Total time: 00:00 
+#> Avg time per site: 0.012 seconds 
+#> Status: COMPLETED
+#> ========================
+#> 
+#> === OPTIMIZATION COMPLETE ===
+#> Processing time: 0.05 seconds
+#> Success rate: 33.3 %
 
 # Summarize cross-validation results
 cv_summary <- do.call(rbind, lapply(cv_results, function(x) {
@@ -1101,9 +1101,9 @@ cat("CROSS-VALIDATION RESULTS:\n")
 #> CROSS-VALIDATION RESULTS:
 print(cv_summary)
 #>   Fold N_Sites Success_Rate Mean_Similarity Time_sec
-#> 1    1       3         33.3           0.805     0.04
+#> 1    1       3         33.3           0.805     0.05
 #> 2    2       3         33.3           0.803     0.04
-#> 3    3       3         33.3           0.855     0.04
+#> 3    3       3         33.3           0.855     0.05
 
 # Calculate overall statistics
 cat("\nOverall Cross-Validation Statistics:\n")
@@ -1114,7 +1114,7 @@ cat("- Mean success rate:", round(mean(cv_summary$Success_Rate), 1), "%\n")
 cat("- Mean similarity:", round(mean(cv_summary$Mean_Similarity), 3), "\n")
 #> - Mean similarity: 0.821
 cat("- Mean processing time:", round(mean(cv_summary$Time_sec), 2), "seconds\n")
-#> - Mean processing time: 0.04 seconds
+#> - Mean processing time: 0.05 seconds
 cat("- Success rate SD:", round(sd(cv_summary$Success_Rate), 1), "%\n")
 #> - Success rate SD: 0 %
 ```

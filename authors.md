@@ -7,7 +7,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/ccarbajal16/geoPick/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/ccarbajal16/geoPick/blob/v1.2.0/DESCRIPTION)
 
 Carbajal C (2026). *geoPick: Advanced Alternative Sites Optimization for
 Environmental Sampling*. R package version 1.2.0,
