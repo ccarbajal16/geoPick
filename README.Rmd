@@ -51,7 +51,7 @@ To reproduce an analysis, install a tagged
 development version:
 
 ```{r install-release, eval=FALSE}
-pak::pak("ccarbajal16/geoPick@v1.1.0")
+pak::pak("ccarbajal16/geoPick@v1.2.0")
 ```
 
 `remotes::install_github("ccarbajal16/geoPick")` also works. The articles
