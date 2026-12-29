@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">geoPick</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,14 +41,25 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="geopick-development-version">geoPick (development version)<a class="anchor" aria-label="anchor" href="#geopick-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.2.0" id="geopick-120">geoPick 1.2.0<a class="anchor" aria-label="anchor" href="#geopick-120"></a></h2>
+<div class="section level3">
+<h3 id="field-access-and-site-replacement-1-2-0">Field access and site replacement<a class="anchor" aria-label="anchor" href="#field-access-and-site-replacement-1-2-0"></a></h3>
 <ul><li>
-<code><a href="../reference/ecssr_design.html">ecssr_design()</a></code> can search nearby cell centres for lost sites or screen supplied reserves with <code><a href="../reference/assess_accessibility.html">assess_accessibility()</a></code>. Exclusions, slope limits, road distance and travel budgets are enforced before ranking. Retained locations stay fixed and unsuccessful searches remain visible.</li>
+<code><a href="../reference/ecssr_design.html">ecssr_design()</a></code> can now search nearby raster cell centres when you supply access rules instead of a candidate table. Existing pre-screened candidate tables still work. Retained sites stay fixed and no replacement is reused.</li>
 <li>
-<code><a href="../reference/assess_feature_coverage.html">assess_feature_coverage()</a></code> compares environmental gaps before and after replacement over a shared set of reference locations.</li>
-<li>
-<code><a href="../reference/calculate_accessibility_scores.html">calculate_accessibility_scores()</a></code> now uses road geometry and land-use raster values instead of random draws. Supply actual spatial data for these rules.</li>
+<code><a href="../reference/assess_accessibility.html">assess_accessibility()</a></code> screens reserves against exclusion masks, slope limits, straight-line distance to roads or access points, and accumulated travel costs. Hard limits apply before ranking, even when accessibility has zero weight. Inspect <code>screening</code> for exclusions and <code>assignments</code> for sites without a feasible replacement.</li>
 </ul></div>
+<div class="section level3">
+<h3 id="environmental-coverage-1-2-0">Environmental coverage<a class="anchor" aria-label="anchor" href="#environmental-coverage-1-2-0"></a></h3>
+<ul><li>
+<code><a href="../reference/assess_feature_coverage.html">assess_feature_coverage()</a></code> compares the original, retained and adapted designs over the same reference locations. It reports mean, 95th percentile and maximum environmental gaps, and shows where coverage improved or deteriorated. Use <code><a href="../reference/validate_ecssr.html">validate_ecssr()</a></code> separately to test predictive accuracy.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="upgrading-from-1-2-0">Upgrading from 1.1.0<a class="anchor" aria-label="anchor" href="#upgrading-from-1-2-0"></a></h3>
+<ul><li>
+<code><a href="../reference/calculate_accessibility_scores.html">calculate_accessibility_scores()</a></code> no longer simulates road distances or land-use values. For <code>distance_to_road</code>, supply projected <code>road_data</code> and a positive <code>max_distance</code> in metres. For <code>land_use_restriction</code>, supply a <code>landuse</code> column or a single-layer <code>landuse_data</code> raster. These rules now stop with an error if the required inputs are missing.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.0" id="geopick-110">geoPick 1.1.0<a class="anchor" aria-label="anchor" href="#geopick-110"></a></h2>
 <div class="section level3">

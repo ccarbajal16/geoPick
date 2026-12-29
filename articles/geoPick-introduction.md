@@ -102,7 +102,7 @@ results <- optimize_alternative_sites(
 )
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 6 
-#> Start time: 2026-12-29 18:15:46 
+#> Start time: 2026-12-29 20:17:28 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 6 inaccessible sites
@@ -124,17 +124,17 @@ results <- optimize_alternative_sites(
 #> Failed: 4 
 #> Success rate: 33.3% 
 #> Total time: 00:00 
-#> Avg time per site: 0.024 seconds 
+#> Avg time per site: 0.020 seconds 
 #> Status: COMPLETED
 #> ========================
 #> 
 #> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.19 seconds
+#> Processing time: 0.16 seconds
 #> Success rate: 33.3 %
 
 # View results summary
 cat("Processing time:", round(results$processing_info$processing_time, 2), "seconds\n")
-#> Processing time: 0.19 seconds
+#> Processing time: 0.16 seconds
 cat("Success rate:", round(results$quality_metrics$success_rate * 100, 1), "%\n")
 #> Success rate: 33.3 %
 cat("Alternative sites found:", nrow(results$alternative_sites), "\n")
@@ -260,7 +260,7 @@ results_custom <- optimize_alternative_sites(
 )
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 6 
-#> Start time: 2026-12-29 18:15:46 
+#> Start time: 2026-12-29 20:17:29 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 6 inaccessible sites
@@ -282,12 +282,12 @@ results_custom <- optimize_alternative_sites(
 #> Failed: 2 
 #> Success rate: 66.7% 
 #> Total time: 00:00 
-#> Avg time per site: 0.011 seconds 
+#> Avg time per site: 0.009 seconds 
 #> Status: COMPLETED
 #> ========================
 #> 
 #> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.08 seconds
+#> Processing time: 0.07 seconds
 #> Success rate: 66.7 %
 
 cat("Custom optimization completed!\n")
@@ -365,7 +365,7 @@ results_weighted <- optimize_alternative_sites(
 )
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 3 
-#> Start time: 2026-12-29 18:15:46 
+#> Start time: 2026-12-29 20:17:29 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 3 inaccessible sites
@@ -387,12 +387,12 @@ results_weighted <- optimize_alternative_sites(
 #> Failed: 2 
 #> Success rate: 33.3% 
 #> Total time: 00:00 
-#> Avg time per site: 0.011 seconds 
+#> Avg time per site: 0.009 seconds 
 #> Status: COMPLETED
 #> ========================
 #> 
 #> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.05 seconds
+#> Processing time: 0.04 seconds
 #> Success rate: 33.3 %
 ```
 
@@ -445,7 +445,7 @@ results_constrained <- optimize_alternative_sites(
 )
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 4 
-#> Start time: 2026-12-29 18:15:47 
+#> Start time: 2026-12-29 20:17:29 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 4 inaccessible sites
@@ -467,12 +467,12 @@ results_constrained <- optimize_alternative_sites(
 #> Failed: 3 
 #> Success rate: 25.0% 
 #> Total time: 00:00 
-#> Avg time per site: 0.013 seconds 
+#> Avg time per site: 0.011 seconds 
 #> Status: COMPLETED
 #> ========================
 #> 
 #> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.07 seconds
+#> Processing time: 0.06 seconds
 #> Success rate: 25 %
 ```
 
@@ -682,7 +682,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] terra_1.9-67       geoPick_1.1.0.9000
+#> [1] terra_1.9-67  geoPick_1.2.0
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] cli_3.6.6         knitr_1.53        rlang_1.3.0       xfun_0.64        

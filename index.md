@@ -36,7 +36,7 @@ the development version:
 
 ``` r
 
-pak::pak("ccarbajal16/geoPick@v1.1.0")
+pak::pak("ccarbajal16/geoPick@v1.2.0")
 ```
 
 `remotes::install_github("ccarbajal16/geoPick")` also works. The

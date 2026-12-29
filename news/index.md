@@ -1,20 +1,38 @@
 # Changelog
 
-## geoPick (development version)
+## geoPick 1.2.0
+
+### Field access and site replacement
 
 - [`ecssr_design()`](https://ccarbajal16.github.io/geoPick/reference/ecssr_design.md)
-  can search nearby cell centres for lost sites or screen supplied
-  reserves with
-  [`assess_accessibility()`](https://ccarbajal16.github.io/geoPick/reference/assess_accessibility.md).
-  Exclusions, slope limits, road distance and travel budgets are
-  enforced before ranking. Retained locations stay fixed and
-  unsuccessful searches remain visible.
+  can now search nearby raster cell centres when you supply access rules
+  instead of a candidate table. Existing pre-screened candidate tables
+  still work. Retained sites stay fixed and no replacement is reused.
+- [`assess_accessibility()`](https://ccarbajal16.github.io/geoPick/reference/assess_accessibility.md)
+  screens reserves against exclusion masks, slope limits, straight-line
+  distance to roads or access points, and accumulated travel costs. Hard
+  limits apply before ranking, even when accessibility has zero weight.
+  Inspect `screening` for exclusions and `assignments` for sites without
+  a feasible replacement.
+
+### Environmental coverage
+
 - [`assess_feature_coverage()`](https://ccarbajal16.github.io/geoPick/reference/assess_feature_coverage.md)
-  compares environmental gaps before and after replacement over a shared
-  set of reference locations.
+  compares the original, retained and adapted designs over the same
+  reference locations. It reports mean, 95th percentile and maximum
+  environmental gaps, and shows where coverage improved or deteriorated.
+  Use
+  [`validate_ecssr()`](https://ccarbajal16.github.io/geoPick/reference/validate_ecssr.md)
+  separately to test predictive accuracy.
+
+### Upgrading from 1.1.0
+
 - [`calculate_accessibility_scores()`](https://ccarbajal16.github.io/geoPick/reference/calculate_accessibility_scores.md)
-  now uses road geometry and land-use raster values instead of random
-  draws. Supply actual spatial data for these rules.
+  no longer simulates road distances or land-use values. For
+  `distance_to_road`, supply projected `road_data` and a positive
+  `max_distance` in metres. For `land_use_restriction`, supply a
+  `landuse` column or a single-layer `landuse_data` raster. These rules
+  now stop with an error if the required inputs are missing.
 
 ## geoPick 1.1.0
 
