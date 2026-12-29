@@ -21,11 +21,11 @@ calculate_distance_constraint_score(
 
 - road_data:
 
-  Spatial data for roads or access points
+  Projected SpatVector of roads or access points
 
 - max_distance:
 
-  Maximum acceptable distance
+  Maximum acceptable straight-line distance in metres
 
 - penalty_function:
 

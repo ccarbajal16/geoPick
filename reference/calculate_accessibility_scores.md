@@ -20,7 +20,14 @@ calculate_accessibility_scores(
 
 - accessibility_constraints:
 
-  List of accessibility constraint specifications
+  List of soft scoring specifications. For `distance_to_road` supply
+  `road_data` (projected `SpatVector` of lines or points in the
+  candidates' CRS) and `max_distance` in metres. For
+  `land_use_restriction` supply a `landuse` column or a single-layer
+  `landuse_data` raster matching the coordinate system of the
+  candidates. Use
+  [`assess_accessibility()`](https://ccarbajal16.github.io/geoPick/reference/assess_accessibility.md)
+  for mandatory exclusions.
 
 - constraint_weights:
 

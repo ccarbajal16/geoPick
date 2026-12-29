@@ -81,11 +81,94 @@ observations.</p>
 <p>Use <code><a href="../reference/ecssr_design.html">ecssr_design()</a></code> after choosing your original
 locations, whether by cLHS, GRTS or another method. Give each physical
 location a distinct <code>site_id</code>, including reserves. Supply
-only accessible candidates. The function never reads the response. It
-returns the sites to visit in <code>adapted</code>, including the
-unchanged sites, and the mapping in <code>assignments</code>. Check for
-unresolved IDs before fieldwork. This does not reconstruct inclusion
-probabilities.</p>
+accessible candidates or field access rules. The function never reads
+the response. It returns the sites to visit in <code>adapted</code>,
+including the unchanged sites, and the mapping in
+<code>assignments</code>. Check for unresolved IDs before fieldwork.
+This does not reconstruct inclusion probabilities.</p>
+<div class="section level2">
+<h2 id="search-near-lost-sites-without-redesigning-the-network">Search near lost sites without redesigning the network<a class="anchor" aria-label="anchor" href="#search-near-lost-sites-without-redesigning-the-network"></a>
+</h2>
+<p>Suppose B and C can no longer be visited. Keep the environmental
+raster intact: even a prohibited site needs predictor values for
+comparison. Put restrictions in separate, aligned layers. Here all
+layers and the road are illustrative; a real mask must reflect actual
+access restrictions.</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ccarbajal16.github.io/geoPick">geoPick</a></span><span class="op">)</span></span>
+<span><span class="va">terrain</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span>nrows <span class="op">=</span> <span class="fl">20</span>, ncols <span class="op">=</span> <span class="fl">20</span>, xmin <span class="op">=</span> <span class="fl">0</span>, xmax <span class="op">=</span> <span class="fl">400</span>,</span>
+<span>                       ymin <span class="op">=</span> <span class="fl">0</span>, ymax <span class="op">=</span> <span class="fl">400</span>, crs <span class="op">=</span> <span class="st">"EPSG:32618"</span><span class="op">)</span></span>
+<span><span class="va">east</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/init.html" class="external-link">init</a></span><span class="op">(</span><span class="va">terrain</span>, <span class="st">"x"</span><span class="op">)</span></span>
+<span><span class="va">north</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/init.html" class="external-link">init</a></span><span class="op">(</span><span class="va">terrain</span>, <span class="st">"y"</span><span class="op">)</span></span>
+<span><span class="va">elevation</span> <span class="op">&lt;-</span> <span class="va">east</span> <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="va">north</span></span>
+<span><span class="va">route</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/vect.html" class="external-link">vect</a></span><span class="op">(</span><span class="st">"LINESTRING (0 180, 400 180)"</span>, crs <span class="op">=</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/crs.html" class="external-link">crs</a></span><span class="op">(</span><span class="va">terrain</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">original</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>site_id <span class="op">=</span> <span class="va">LETTERS</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">50</span>, <span class="fl">150</span>, <span class="fl">230</span>, <span class="fl">330</span><span class="op">)</span>,</span>
+<span>                       y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">70</span>, <span class="fl">150</span>, <span class="fl">190</span>, <span class="fl">330</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">rules</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  exclusion_mask <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">east</span> <span class="op">-</span> <span class="fl">190</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="fl">40</span>,</span>
+<span>  slope <span class="op">=</span> <span class="va">north</span> <span class="op">/</span> <span class="fl">10</span>, max_slope <span class="op">=</span> <span class="fl">24</span>,                  <span class="co"># degrees</span></span>
+<span>  roads <span class="op">=</span> <span class="va">route</span>, max_road_distance <span class="op">=</span> <span class="fl">70</span>,                <span class="co"># metres</span></span>
+<span>  travel_cost <span class="op">=</span> <span class="fl">5</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">north</span> <span class="op">-</span> <span class="fl">180</span><span class="op">)</span> <span class="op">/</span> <span class="fl">4</span>, max_cost <span class="op">=</span> <span class="fl">18</span> <span class="co"># minutes</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">field</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ecssr_design.html">ecssr_design</a></span><span class="op">(</span></span>
+<span>  <span class="va">original</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B"</span>, <span class="st">"C"</span><span class="op">)</span>, raster_data <span class="op">=</span> <span class="va">elevation</span>,</span>
+<span>  buffer_distance <span class="op">=</span> <span class="fl">100</span>, min_distance <span class="op">=</span> <span class="fl">40</span>, min_similarity <span class="op">=</span> <span class="fl">0.7</span>,</span>
+<span>  accessibility <span class="op">=</span> <span class="va">rules</span>,</span>
+<span>  weights <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>similarity <span class="op">=</span> <span class="fl">0.4</span>, spatial <span class="op">=</span> <span class="fl">0.1</span>, accessibility <span class="op">=</span> <span class="fl">0.2</span>,</span>
+<span>              representativeness <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">field</span><span class="op">$</span><span class="va">screening</span><span class="op">$</span><span class="va">reason</span>, useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## </span></span>
+<span><span class="co">##       Exceeded slope limit Exceeded travel_cost limit </span></span>
+<span><span class="co">##                          7                         14 </span></span>
+<span><span class="co">##           Excluded by mask                       &lt;NA&gt; </span></span>
+<span><span class="co">##                         53                         49</span></span></code></pre>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">field</span><span class="op">$</span><span class="va">assignments</span></span></code></pre></div>
+<pre><code><span><span class="co">##   original_id step replacement_id eligible similarity   spatial accessibility</span></span>
+<span><span class="co">## 1           B    1       cell_207       25  1.0000000 0.5905366     0.5833333</span></span>
+<span><span class="co">## 2           C    2       cell_233       25  0.9756098 0.5488489     0.5833333</span></span>
+<span><span class="co">##   representativeness     score   status reason</span></span>
+<span><span class="co">## 1          1.0000000 0.8757203 replaced   &lt;NA&gt;</span></span>
+<span><span class="co">## 2          0.9939024 0.8599662 replaced   &lt;NA&gt;</span></span></code></pre>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">field</span><span class="op">$</span><span class="va">adapted</span></span></code></pre></div>
+<pre><code><span><span class="co">##     site_id   x   y</span></span>
+<span><span class="co">## 1         A  50  70</span></span>
+<span><span class="co">## 23 cell_207 130 190</span></span>
+<span><span class="co">## 33 cell_233 250 170</span></span>
+<span><span class="co">## 4         D 330 330</span></span></code></pre>
+<p>The search uses cell centres inside the radius, skips all original
+cells and shares candidates across overlapping searches. The number of
+cells depends on resolution and radius. If a radius is too small or
+every candidate is excluded, the site is reported as
+<code>unresolved</code>. No rule is silently relaxed. A score of zero at
+the travel budget is feasible; exceeding the budget is not. A road
+distance is a straight-line proxy, not a route. Use an accumulated
+travel-cost surface for barriers and paths.</p>
+<p>Compare environmental gaps on the same domain, including places that
+cannot be visited but still need predictions. A positive
+<code>change</code> means the nearest sampled environment moved farther
+away; a negative value means coverage improved. This check does not
+affect candidate selection.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">reference</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">390</span>, <span class="fl">20</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">390</span>, <span class="fl">20</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">gaps</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/assess_feature_coverage.html">assess_feature_coverage</a></span><span class="op">(</span><span class="va">field</span>, <span class="va">elevation</span>, <span class="va">reference</span><span class="op">)</span></span>
+<span><span class="va">gaps</span><span class="op">$</span><span class="va">summary</span></span></code></pre></div>
+<pre><code><span><span class="co">##     design n   mean_loss   max_gap   p95_gap   mean_gap</span></span>
+<span><span class="co">## 1 original 4 0.000000000 0.1578947 0.1403509 0.06245614</span></span>
+<span><span class="co">## 2 retained 2 0.119561404 0.3508772 0.3342105 0.18201754</span></span>
+<span><span class="co">## 3  adapted 4 0.002192982 0.1578947 0.1228070 0.06114035</span></span></code></pre>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rspatial.github.io/terra/reference/headtail.html" class="external-link">head</a></span><span class="op">(</span><span class="va">gaps</span><span class="op">$</span><span class="va">locations</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">gaps</span><span class="op">$</span><span class="va">locations</span><span class="op">$</span><span class="va">change</span><span class="op">)</span>, <span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##      x  y   original  retained    adapted     change</span></span>
+<span><span class="co">## 15 290 10 0.05263158 0.3508772 0.07017544 0.01754386</span></span>
+<span><span class="co">## 16 310 10 0.01754386 0.3157895 0.03508772 0.01754386</span></span>
+<span><span class="co">## 34 270 30 0.07017544 0.3508772 0.08771930 0.01754386</span></span>
+<span><span class="co">## 35 290 30 0.03508772 0.3333333 0.05263158 0.01754386</span></span>
+<span><span class="co">## 36 310 30 0.00000000 0.2982456 0.01754386 0.01754386</span></span>
+<span><span class="co">## 54 270 50 0.05263158 0.3508772 0.07017544 0.01754386</span></span></code></pre>
+</div>
 <div class="section level2">
 <h2 id="prepare-a-retrospective-test">Prepare a retrospective test<a class="anchor" aria-label="anchor" href="#prepare-a-retrospective-test"></a>
 </h2>
@@ -94,9 +177,8 @@ location</strong>. The simulator generates it from elevation plus noise.
 It is deliberately absent from the predictor raster. This synthetic grid
 uses local metre coordinates; for field data, transform coordinates
 rather than relabelling their CRS.</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ccarbajal16.github.io/geoPick">geoPick</a></span><span class="op">)</span></span>
-<span><span class="va">grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">environmental_data</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">environmental_data</span><span class="op">)</span></span>
 <span><span class="va">variables</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"temperature"</span>, <span class="st">"precipitation"</span>, <span class="st">"elevation"</span>, <span class="st">"slope"</span><span class="op">)</span></span>
 <span><span class="va">env</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">rast</a></span><span class="op">(</span><span class="va">grid</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x"</span>, <span class="st">"y"</span>, <span class="va">variables</span><span class="op">)</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"xyz"</span>, crs <span class="op">=</span> <span class="st">"EPSG:3857"</span><span class="op">)</span></span>
 <span></span>
@@ -115,7 +197,7 @@ or the pool. Simulate restricted access by excluding the steepest fifth
 of planned sites in the training region and applying the same slope
 cutoff to reserves. The gap is illustrative, not an estimate of spatial
 dependence.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">split_region</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">block</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">left</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">block</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">*</span> <span class="fl">120</span></span>
 <span>  <span class="va">right</span> <span class="op">&lt;-</span> <span class="va">block</span> <span class="op">*</span> <span class="fl">120</span></span>
@@ -156,11 +238,11 @@ dependence.</p>
 <span><span class="co">## 4          0.9558223 0.7916665 replaced   &lt;NA&gt;</span></span>
 <span><span class="co">## 5          0.9581961 0.7890289 replaced   &lt;NA&gt;</span></span>
 <span><span class="co">## 6          0.9495356 0.7819904 replaced   &lt;NA&gt;</span></span></code></pre>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rspatial.github.io/terra/reference/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">design</span><span class="op">$</span><span class="va">assignments</span>, <span class="va">status</span> <span class="op">==</span> <span class="st">"unresolved"</span>, select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">original_id</span>, <span class="va">reason</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] original_id reason     </span></span>
 <span><span class="co">## &lt;0 rows&gt; (or 0-length row.names)</span></span></code></pre>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">design</span><span class="op">$</span><span class="va">diagnostics</span></span></code></pre></div>
 <pre><code><span><span class="co">##     design  n      energy</span></span>
 <span><span class="co">## 1 original 70 0.000000000</span></span>
@@ -184,7 +266,7 @@ original design then has status <code>missing_observations</code>, not
 an invented benchmark. The retained and adapted designs can still be
 evaluated. A missing replacement measurement prevents evaluation of the
 adapted design.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">evaluate</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">s</span>, <span class="va">design</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/validate_ecssr.html">validate_ecssr</a></span><span class="op">(</span></span>
 <span>    <span class="va">design</span>, observations <span class="op">=</span> <span class="fu">measured</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">original</span>, <span class="va">s</span><span class="op">$</span><span class="va">pool</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -202,7 +284,7 @@ observation. <code>local</code> is the matched comparison without the
 distribution term, not a different optimizer. Compare energy within each
 block because the range used for scaling comes from that training
 frame.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">compare_block</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">block</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">s</span> <span class="op">&lt;-</span> <span class="fu">split_region</span><span class="op">(</span><span class="va">block</span><span class="op">)</span></span>
 <span>  <span class="va">local</span> <span class="op">&lt;-</span> <span class="fu">evaluate</span><span class="op">(</span><span class="va">s</span>, <span class="fu">plan</span><span class="op">(</span><span class="va">s</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span>
@@ -228,7 +310,7 @@ frame.</p>
 <span><span class="co">## local               72.0     0.00358 0.31083 0.24884</span></span>
 <span><span class="co">## original            72.0     0.00000 0.30640 0.24392</span></span>
 <span><span class="co">## retained            57.6     0.00927 0.31084 0.24885</span></span></code></pre>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">paired</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/merge.html" class="external-link">merge</a></span><span class="op">(</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">folds</span>, <span class="va">design</span> <span class="op">==</span> <span class="st">"adapted"</span><span class="op">)</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">folds</span>, <span class="va">design</span> <span class="op">==</span> <span class="st">"local"</span><span class="op">)</span>,</span>
 <span>                by <span class="op">=</span> <span class="st">"block"</span>, suffixes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"_ecssr"</span>, <span class="st">"_local"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">paired</span>, <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>

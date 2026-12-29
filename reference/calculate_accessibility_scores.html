@@ -63,7 +63,12 @@
 
 
 <dt id="arg-accessibility-constraints">accessibility_constraints<a class="anchor" aria-label="anchor" href="#arg-accessibility-constraints"></a></dt>
-<dd><p>List of accessibility constraint specifications</p></dd>
+<dd><p>List of soft scoring specifications.
+For <code>distance_to_road</code> supply <code>road_data</code> (projected <code>SpatVector</code> of
+lines or points in the candidates' CRS) and <code>max_distance</code> in metres.
+For <code>land_use_restriction</code> supply a <code>landuse</code> column or a single-layer
+<code>landuse_data</code> raster matching the coordinate system of the candidates.
+Use <code><a href="assess_accessibility.html">assess_accessibility()</a></code> for mandatory exclusions.</p></dd>
 
 
 <dt id="arg-constraint-weights">constraint_weights<a class="anchor" aria-label="anchor" href="#arg-constraint-weights"></a></dt>

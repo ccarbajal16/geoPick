@@ -9,10 +9,114 @@ Use
 [`ecssr_design()`](https://ccarbajal16.github.io/geoPick/reference/ecssr_design.md)
 after choosing your original locations, whether by cLHS, GRTS or another
 method. Give each physical location a distinct `site_id`, including
-reserves. Supply only accessible candidates. The function never reads
-the response. It returns the sites to visit in `adapted`, including the
-unchanged sites, and the mapping in `assignments`. Check for unresolved
-IDs before fieldwork. This does not reconstruct inclusion probabilities.
+reserves. Supply accessible candidates or field access rules. The
+function never reads the response. It returns the sites to visit in
+`adapted`, including the unchanged sites, and the mapping in
+`assignments`. Check for unresolved IDs before fieldwork. This does not
+reconstruct inclusion probabilities.
+
+## Search near lost sites without redesigning the network
+
+Suppose B and C can no longer be visited. Keep the environmental raster
+intact: even a prohibited site needs predictor values for comparison.
+Put restrictions in separate, aligned layers. Here all layers and the
+road are illustrative; a real mask must reflect actual access
+restrictions.
+
+``` r
+
+library(geoPick)
+terrain <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 400,
+                       ymin = 0, ymax = 400, crs = "EPSG:32618")
+east <- terra::init(terrain, "x")
+north <- terra::init(terrain, "y")
+elevation <- east + 0.5 * north
+route <- terra::vect("LINESTRING (0 180, 400 180)", crs = terra::crs(terrain))
+original <- data.frame(site_id = LETTERS[1:4], x = c(50, 150, 230, 330),
+                       y = c(70, 150, 190, 330))
+rules <- list(
+  exclusion_mask = abs(east - 190) <= 40,
+  slope = north / 10, max_slope = 24,                  # degrees
+  roads = route, max_road_distance = 70,                # metres
+  travel_cost = 5 + abs(north - 180) / 4, max_cost = 18 # minutes
+)
+field <- ecssr_design(
+  original, c("B", "C"), raster_data = elevation,
+  buffer_distance = 100, min_distance = 40, min_similarity = 0.7,
+  accessibility = rules,
+  weights = c(similarity = 0.4, spatial = 0.1, accessibility = 0.2,
+              representativeness = 0.3)
+)
+table(field$screening$reason, useNA = "ifany")
+```
+
+    ## 
+    ##       Exceeded slope limit Exceeded travel_cost limit 
+    ##                          7                         14 
+    ##           Excluded by mask                       <NA> 
+    ##                         53                         49
+
+``` r
+
+field$assignments
+```
+
+    ##   original_id step replacement_id eligible similarity   spatial accessibility
+    ## 1           B    1       cell_207       25  1.0000000 0.5905366     0.5833333
+    ## 2           C    2       cell_233       25  0.9756098 0.5488489     0.5833333
+    ##   representativeness     score   status reason
+    ## 1          1.0000000 0.8757203 replaced   <NA>
+    ## 2          0.9939024 0.8599662 replaced   <NA>
+
+``` r
+
+field$adapted
+```
+
+    ##     site_id   x   y
+    ## 1         A  50  70
+    ## 23 cell_207 130 190
+    ## 33 cell_233 250 170
+    ## 4         D 330 330
+
+The search uses cell centres inside the radius, skips all original cells
+and shares candidates across overlapping searches. The number of cells
+depends on resolution and radius. If a radius is too small or every
+candidate is excluded, the site is reported as `unresolved`. No rule is
+silently relaxed. A score of zero at the travel budget is feasible;
+exceeding the budget is not. A road distance is a straight-line proxy,
+not a route. Use an accumulated travel-cost surface for barriers and
+paths.
+
+Compare environmental gaps on the same domain, including places that
+cannot be visited but still need predictions. A positive `change` means
+the nearest sampled environment moved farther away; a negative value
+means coverage improved. This check does not affect candidate selection.
+
+``` r
+
+reference <- expand.grid(x = seq(10, 390, 20), y = seq(10, 390, 20))
+gaps <- assess_feature_coverage(field, elevation, reference)
+gaps$summary
+```
+
+    ##     design n   mean_loss   max_gap   p95_gap   mean_gap
+    ## 1 original 4 0.000000000 0.1578947 0.1403509 0.06245614
+    ## 2 retained 2 0.119561404 0.3508772 0.3342105 0.18201754
+    ## 3  adapted 4 0.002192982 0.1578947 0.1228070 0.06114035
+
+``` r
+
+head(gaps$locations[order(-gaps$locations$change), ])
+```
+
+    ##      x  y   original  retained    adapted     change
+    ## 15 290 10 0.05263158 0.3508772 0.07017544 0.01754386
+    ## 16 310 10 0.01754386 0.3157895 0.03508772 0.01754386
+    ## 34 270 30 0.07017544 0.3508772 0.08771930 0.01754386
+    ## 35 290 30 0.03508772 0.3333333 0.05263158 0.01754386
+    ## 36 310 30 0.00000000 0.2982456 0.01754386 0.01754386
+    ## 54 270 50 0.05263158 0.3508772 0.07017544 0.01754386
 
 ## Prepare a retrospective test
 
@@ -24,7 +128,6 @@ relabelling their CRS.
 
 ``` r
 
-library(geoPick)
 grid <- as.data.frame(environmental_data)
 variables <- c("temperature", "precipitation", "elevation", "slope")
 env <- terra::rast(grid[c("x", "y", variables)], type = "xyz", crs = "EPSG:3857")

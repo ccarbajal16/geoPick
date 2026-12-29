@@ -6,6 +6,10 @@ Core optimization functions
 
 - [`optimize_alternative_sites()`](https://ccarbajal16.github.io/geoPick/reference/optimize_alternative_sites.md)
   : Optimize Alternative Site Selection
+- [`assess_accessibility()`](https://ccarbajal16.github.io/geoPick/reference/assess_accessibility.md)
+  : Screen replacement locations against field access rules
+- [`assess_feature_coverage()`](https://ccarbajal16.github.io/geoPick/reference/assess_feature_coverage.md)
+  : Measure changes in environmental coverage after site replacement
 - [`ecssr_design()`](https://ccarbajal16.github.io/geoPick/reference/ecssr_design.md)
   : Adapt a sampling design using environmental and spatial constraints
 - [`validate_ecssr()`](https://ccarbajal16.github.io/geoPick/reference/validate_ecssr.md)
@@ -48,6 +52,10 @@ All remaining help topics
   : Apply pre-calculated normalization to new data
 - [`apply_pareto_optimization()`](https://ccarbajal16.github.io/geoPick/reference/apply_pareto_optimization.md)
   : Apply Pareto optimization for conflicting objectives
+- [`assess_accessibility()`](https://ccarbajal16.github.io/geoPick/reference/assess_accessibility.md)
+  : Screen replacement locations against field access rules
+- [`assess_feature_coverage()`](https://ccarbajal16.github.io/geoPick/reference/assess_feature_coverage.md)
+  : Measure changes in environmental coverage after site replacement
 - [`assess_overall_improvements()`](https://ccarbajal16.github.io/geoPick/reference/assess_overall_improvements.md)
   : Assess overall improvements
 - [`assess_overall_quality()`](https://ccarbajal16.github.io/geoPick/reference/assess_overall_quality.md)

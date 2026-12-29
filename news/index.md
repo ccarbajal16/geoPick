@@ -2,6 +2,20 @@
 
 ## geoPick (development version)
 
+- [`ecssr_design()`](https://ccarbajal16.github.io/geoPick/reference/ecssr_design.md)
+  can search nearby cell centres for lost sites or screen supplied
+  reserves with
+  [`assess_accessibility()`](https://ccarbajal16.github.io/geoPick/reference/assess_accessibility.md).
+  Exclusions, slope limits, road distance and travel budgets are
+  enforced before ranking. Retained locations stay fixed and
+  unsuccessful searches remain visible.
+- [`assess_feature_coverage()`](https://ccarbajal16.github.io/geoPick/reference/assess_feature_coverage.md)
+  compares environmental gaps before and after replacement over a shared
+  set of reference locations.
+- [`calculate_accessibility_scores()`](https://ccarbajal16.github.io/geoPick/reference/calculate_accessibility_scores.md)
+  now uses road geometry and land-use raster values instead of random
+  draws. Supply actual spatial data for these rules.
+
 ## geoPick 1.1.0
 
 ### Breaking changes
