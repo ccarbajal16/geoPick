@@ -65,6 +65,8 @@ reference:
   desc: "Core optimization functions"
   contents:
   - optimize_alternative_sites
+  - assess_accessibility
+  - assess_feature_coverage
   - ecssr_design
   - validate_ecssr
   - create_optimization_config

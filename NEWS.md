@@ -1,5 +1,15 @@
 # geoPick (development version)
 
+* `ecssr_design()` can search nearby cell centres for lost sites or screen
+  supplied reserves with `assess_accessibility()`. Exclusions, slope limits,
+  road distance and travel budgets are enforced before ranking. Retained
+  locations stay fixed and unsuccessful searches remain visible.
+* `assess_feature_coverage()` compares environmental gaps before and after
+  replacement over a shared set of reference locations.
+* `calculate_accessibility_scores()` now uses road geometry and land-use
+  raster values instead of random draws. Supply actual spatial data for
+  these rules.
+
 # geoPick 1.1.0
 
 ## Breaking changes

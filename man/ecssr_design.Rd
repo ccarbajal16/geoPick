@@ -7,13 +7,14 @@
 ecssr_design(
   original_sites,
   inaccessible_ids,
-  candidates,
+  candidates = NULL,
   raster_data,
   buffer_distance,
   min_distance = 0,
   min_similarity = 0,
   weights = c(similarity = 0.4, spatial = 0.2, accessibility = 0, representativeness =
-    0.4)
+    0.4),
+  accessibility = NULL
 )
 }
 \arguments{
@@ -23,7 +24,10 @@ ecssr_design(
 
 \item{candidates}{Data frame of accessible alternatives with distinct
 \code{site_id}, \code{x}, \code{y} and optional \code{accessibility} scores from 0 to 1.
-Remove prohibited sites beforehand; zero is a score, not an exclusion.}
+Without access rules, remove prohibited sites beforehand. When omitted,
+search raster cell centres within \code{buffer_distance} of lost sites,
+excluding cells occupied by any original site. Overlapping searches
+share one candidate per cell. Generated IDs use the raster cell number.}
 
 \item{raster_data}{Projected \code{terra::SpatRaster} of continuous predictors.
 All coordinates must be in this CRS. Do not include the prediction target.}
@@ -36,16 +40,24 @@ All coordinates must be in this CRS. Do not include the prediction target.}
 
 \item{weights}{Named nonnegative weights, normalized to sum to one. Set
 \code{representativeness} to zero for a matched local-only comparison.}
+
+\item{accessibility}{Hard field access rules as in \code{\link[=assess_accessibility]{assess_accessibility()}}.
+Required when \code{candidates} is omitted. These restrictions apply even
+when the accessibility weight is zero. Only feasible reserves enter
+the environmental scaling and ranking.}
 }
 \value{
 An \code{ecssr_design} list with \code{original}, \code{retained} and \code{adapted}
 site tables, an \code{assignments} audit table, \code{diagnostics} with design sizes
 and energy discrepancies (smaller is closer), and the candidate frame,
 weights and raster metadata needed for comparison and validation.
+When access rules are supplied, \code{screening} records all locations
+checked and the first reason for each exclusion; \code{candidates} contains
+only those that passed. Inspect \code{assignments} before fieldwork.
 }
 \description{
 Experimental Environmentally Constrained Sampling Site Replacement (ECSSR).
-Supply a pool of feasible alternatives, not a response surface. Site IDs
+Supply feasible alternatives or search locally under access rules. Site IDs
 identify physical locations, not sampling assignments. No response or other
 site-specific attribute is copied from a displaced site.
 }
