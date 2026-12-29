@@ -561,7 +561,12 @@ select_top_candidates <- function(composite_scores, n_select = 1,
 #' Calculate accessibility scores based on user-defined constraints
 #'
 #' @param candidate_sites Data frame with candidate site coordinates and attributes
-#' @param accessibility_constraints List of accessibility constraint specifications
+#' @param accessibility_constraints List of soft scoring specifications.
+#'   For `distance_to_road` supply `road_data` (projected `SpatVector` of
+#'   lines or points in the candidates' CRS) and `max_distance` in metres.
+#'   For `land_use_restriction` supply a `landuse` column or a single-layer
+#'   `landuse_data` raster matching the coordinate system of the candidates.
+#'   Use [assess_accessibility()] for mandatory exclusions.
 #' @param constraint_weights Vector of weights for different constraint types
 #'
 #' @return Vector of accessibility scores (0-1, higher is better)
@@ -592,6 +597,13 @@ calculate_accessibility_scores <- function(candidate_sites,
   for (i in seq_len(n_constraints)) {
     constraint <- accessibility_constraints[[i]]
     constraint_type <- constraint$type
+    if (is.null(constraint$penalty_function)) {
+      constraint$penalty_function <- if (constraint_type == "land_use_restriction") {
+        "step"
+      } else {
+        "linear"
+      }
+    }
     
     constraint_scores[, i] <- switch(constraint_type,
       "distance_to_road" = {
@@ -643,28 +655,16 @@ calculate_accessibility_scores <- function(candidate_sites,
 #' Calculate distance-based constraint scores
 #'
 #' @param candidate_sites Data frame with site coordinates
-#' @param road_data Spatial data for roads or access points
-#' @param max_distance Maximum acceptable distance
+#' @param road_data Projected SpatVector of roads or access points
+#' @param max_distance Maximum acceptable straight-line distance in metres
 #' @param penalty_function Function to calculate penalty ("linear", "exponential", "step")
 #'
 #' @return Vector of constraint scores
 calculate_distance_constraint_score <- function(candidate_sites, road_data, 
                                               max_distance, 
                                               penalty_function = "linear") {
-  # This is a simplified implementation
-  # In practice, would use spatial operations to calculate actual distances
-  
-  n_sites <- nrow(candidate_sites)
-  
-  # Simulate distance calculations (replace with actual spatial operations)
-  if (is.null(road_data)) {
-    # No road data available, assume moderate accessibility
-    return(rep(0.7, n_sites))
-  }
-  
-  # Placeholder: random distances for demonstration
-  # In real implementation, calculate actual distances to nearest road
-  distances <- runif(n_sites, 0, max_distance * 1.5)
+  ecssr_distance(max_distance, "max_distance", positive = TRUE)
+  distances <- road_distances(candidate_sites, road_data)
   
   # Apply penalty function
   scores <- switch(penalty_function,
@@ -807,20 +807,14 @@ calculate_landuse_constraint_score <- function(candidate_sites,
                                              allowed_landuse,
                                              landuse_data = NULL,
                                              penalty_function = "step") {
-  n_sites <- nrow(candidate_sites)
-  
-  # Check if land use data is available
-  if (is.null(landuse_data) && !"landuse" %in% names(candidate_sites)) {
-    warning("No land use data available, assuming all sites are acceptable")
-    return(rep(1, n_sites))
-  }
-  
-  # Get land use values for each site
   if ("landuse" %in% names(candidate_sites)) {
     landuse_values <- candidate_sites$landuse
   } else {
-    # Placeholder: would extract from spatial landuse_data
-    landuse_values <- sample(allowed_landuse, n_sites, replace = TRUE)
+    if (!inherits(landuse_data, "SpatRaster") || terra::nlyr(landuse_data) != 1L) {
+      stop("Supply a landuse column or a single-layer landuse_data raster")
+    }
+    xy <- as.matrix(candidate_sites[c("x", "y")])
+    landuse_values <- terra::extract(landuse_data, xy)[[1]]
   }
   
   # Calculate scores based on land use constraints
@@ -842,6 +836,7 @@ calculate_landuse_constraint_score <- function(candidate_sites,
     }
   )
   
+  scores[is.na(landuse_values)] <- 0
   scores
 }
 

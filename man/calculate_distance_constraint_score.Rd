@@ -14,9 +14,9 @@ calculate_distance_constraint_score(
 \arguments{
 \item{candidate_sites}{Data frame with site coordinates}
 
-\item{road_data}{Spatial data for roads or access points}
+\item{road_data}{Projected SpatVector of roads or access points}
 
-\item{max_distance}{Maximum acceptable distance}
+\item{max_distance}{Maximum acceptable straight-line distance in metres}
 
 \item{penalty_function}{Function to calculate penalty ("linear", "exponential", "step")}
 }

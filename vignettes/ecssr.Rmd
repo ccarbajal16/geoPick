@@ -14,10 +14,65 @@ different objectives. This pilot measures both on the simulated
 
 Use `ecssr_design()` after choosing your original locations, whether by cLHS,
 GRTS or another method. Give each physical location a distinct `site_id`,
-including reserves. Supply only accessible candidates. The function never
+including reserves. Supply accessible candidates or field access rules. The function never
 reads the response. It returns the sites to visit in `adapted`, including
 the unchanged sites, and the mapping in `assignments`. Check for unresolved
 IDs before fieldwork. This does not reconstruct inclusion probabilities.
+
+## Search near lost sites without redesigning the network
+
+Suppose B and C can no longer be visited. Keep the environmental raster
+intact: even a prohibited site needs predictor values for comparison.
+Put restrictions in separate, aligned layers. Here all layers and the
+road are illustrative; a real mask must reflect actual access restrictions.
+
+```{r access, message=FALSE}
+library(geoPick)
+terrain <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 400,
+                       ymin = 0, ymax = 400, crs = "EPSG:32618")
+east <- terra::init(terrain, "x")
+north <- terra::init(terrain, "y")
+elevation <- east + 0.5 * north
+route <- terra::vect("LINESTRING (0 180, 400 180)", crs = terra::crs(terrain))
+original <- data.frame(site_id = LETTERS[1:4], x = c(50, 150, 230, 330),
+                       y = c(70, 150, 190, 330))
+rules <- list(
+  exclusion_mask = abs(east - 190) <= 40,
+  slope = north / 10, max_slope = 24,                  # degrees
+  roads = route, max_road_distance = 70,                # metres
+  travel_cost = 5 + abs(north - 180) / 4, max_cost = 18 # minutes
+)
+field <- ecssr_design(
+  original, c("B", "C"), raster_data = elevation,
+  buffer_distance = 100, min_distance = 40, min_similarity = 0.7,
+  accessibility = rules,
+  weights = c(similarity = 0.4, spatial = 0.1, accessibility = 0.2,
+              representativeness = 0.3)
+)
+table(field$screening$reason, useNA = "ifany")
+field$assignments
+field$adapted
+```
+
+The search uses cell centres inside the radius, skips all original cells
+and shares candidates across overlapping searches. The number of cells
+depends on resolution and radius. If a radius is too small or every
+candidate is excluded, the site is reported as `unresolved`. No rule
+is silently relaxed. A score of zero at the travel budget is feasible;
+exceeding the budget is not. A road distance is a straight-line proxy,
+not a route. Use an accumulated travel-cost surface for barriers and paths.
+
+Compare environmental gaps on the same domain, including places that
+cannot be visited but still need predictions. A positive `change` means
+the nearest sampled environment moved farther away; a negative value
+means coverage improved. This check does not affect candidate selection.
+
+```{r field-coverage}
+reference <- expand.grid(x = seq(10, 390, 20), y = seq(10, 390, 20))
+gaps <- assess_feature_coverage(field, elevation, reference)
+gaps$summary
+head(gaps$locations[order(-gaps$locations$change), ])
+```
 
 ## Prepare a retrospective test
 
@@ -28,7 +83,6 @@ coordinates; for field data, transform coordinates rather than relabelling
 their CRS.
 
 ```{r setup, message=FALSE}
-library(geoPick)
 grid <- as.data.frame(environmental_data)
 variables <- c("temperature", "precipitation", "elevation", "slope")
 env <- terra::rast(grid[c("x", "y", variables)], type = "xyz", crs = "EPSG:3857")

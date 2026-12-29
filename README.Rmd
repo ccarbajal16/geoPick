@@ -30,10 +30,10 @@ It supports two ways of working:
 
 - **Replace individual sites** with `optimize_alternative_sites()`, which
   searches the raster around each inaccessible site.
-- **Adapt a complete design and test it** with the experimental ECSSR
-  workflow: `ecssr_design()` builds a field-ready design from a pool of
-  accessible candidates, and `validate_ecssr()` checks how well it predicts
-  on an independent spatial holdout.
+- **Adapt an existing design and test it** with the experimental ECSSR
+  workflow. `ecssr_design()` keeps reachable sites fixed and searches for
+  replacements under field access rules. `validate_ecssr()` checks
+  predictions on an independent spatial holdout.
 
 ## Installation
 
@@ -155,9 +155,38 @@ Replacing sites one at a time can shift the design away from the
 environments it was meant to cover. The experimental ECSSR workflow
 (Environmentally Constrained Sampling Site Replacement) adapts the **whole
 design** instead. It then checks whether the adapted design still supports
-good predictions. It works with a **pre-screened pool of accessible
-candidates**, never reuses a replacement, and scores how closely the
-replacements match the environments that were lost.
+good predictions. Supply a pre-screened pool of reserves or ask geoPick
+to search nearby raster cells. Each replacement is used at most once.
+
+**Search under field constraints.** This example continues the quick start.
+Only B needs a replacement. The example mask prohibits visits to a strip
+through B, and the road is an illustrative line in the raster CRS.
+
+```{r field-access}
+original <- transform(sites, site_id = c("A", "B", "C"))
+road <- vect("LINESTRING (150 0, 150 400)", crs = crs(environmental))
+rules <- list(
+  exclusion_mask = abs(init(environmental, "x") - 200) < 20,
+  roads = road, max_road_distance = 50
+)
+plan <- ecssr_design(
+  original, "B", raster_data = environmental, buffer_distance = 80,
+  min_distance = 40, min_similarity = 0.7, accessibility = rules
+)
+plan$adapted
+plan$assignments[, c("original_id", "replacement_id", "status", "reason")]
+```
+
+`plan$screening` records the candidate locations and reasons for exclusions.
+Mandatory limits still apply with a zero accessibility weight. Road distance
+is **straight-line distance in metres**, not walking distance. For a time
+budget use `travel_cost` (accumulated minutes) and `max_cost`. See
+`?assess_accessibility` for slope limits, exclusions and missing data.
+Check the proposed locations and permissions before visiting them.
+
+**Use existing reserves instead.** The workflow below takes a table you
+have already screened. You can also apply `accessibility = rules` to that
+table if it uses the same grid and coordinate system.
 
 All tables need `site_id`, `x` and `y` in the CRS of the projected raster.
 Candidates can carry an `accessibility` score from 0 to 1. Observations and
@@ -192,6 +221,11 @@ design <- ecssr_design(
 design$adapted      # complete design for field work
 design$assignments  # which candidate replaces each original site
 design$diagnostics  # environmental representativeness of each design
+
+# Compare environmental coverage on the same reference grid of x, y locations.
+coverage <- assess_feature_coverage(design, environmental_raster, domain)
+coverage$summary
+coverage$locations  # positive change means worse local coverage
 ```
 
 **Step 3. Validate predictive performance**

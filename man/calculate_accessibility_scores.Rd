@@ -13,7 +13,12 @@ calculate_accessibility_scores(
 \arguments{
 \item{candidate_sites}{Data frame with candidate site coordinates and attributes}
 
-\item{accessibility_constraints}{List of accessibility constraint specifications}
+\item{accessibility_constraints}{List of soft scoring specifications.
+For \code{distance_to_road} supply \code{road_data} (projected \code{SpatVector} of
+lines or points in the candidates' CRS) and \code{max_distance} in metres.
+For \code{land_use_restriction} supply a \code{landuse} column or a single-layer
+\code{landuse_data} raster matching the coordinate system of the candidates.
+Use \code{\link[=assess_accessibility]{assess_accessibility()}} for mandatory exclusions.}
 
 \item{constraint_weights}{Vector of weights for different constraint types}
 }

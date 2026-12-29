@@ -361,23 +361,14 @@ print(comparison_df)
 ### Custom Accessibility Scoring
 
 ```{r}
-# Define custom accessibility constraints
+# Illustrative road in the same projected CRS as the candidate coordinates.
+road <- terra::vect("LINESTRING (0 250, 500 250)", crs = terra::crs(raster_data))
 accessibility_constraints <- list(
   list(
     type = "distance_to_road",
+    road_data = road,
     max_distance = 1000,
     penalty_function = "linear"
-  ),
-  list(
-    type = "elevation_range",
-    min_elevation = 100,
-    max_elevation = 2000,
-    penalty_function = "step"
-  ),
-  list(
-    type = "slope_limit",
-    max_slope = 30,  # degrees
-    penalty_function = "exponential"
   )
 )
 
@@ -393,12 +384,16 @@ if (nrow(results_advanced$alternative_sites) > 0) {
 }
 ```
 
+These scores describe sites already selected. To **exclude** unsuitable
+locations before ranking them, use `ecssr_design()` with access rules.
+See `vignette("ecssr", package = "geoPick")` for a worked example.
+
 ### Multi-Objective Optimization with Constraints
 
 ```{r}
 # Configure optimization with accessibility constraints
 config_constrained <- config_advanced
-config_constrained$selection$criteria_weights <- c(0.5, 0.3, 0.2)  # Include accessibility
+config_constrained$selection$criteria_weights <- c(0.6, 0.4, 0)
 
 # Run constrained optimization
 results_constrained <- optimize_alternative_sites(

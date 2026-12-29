@@ -1,7 +1,7 @@
 # Experimental, finite-pool replacement of an existing sampling design.
 
-ecssr_sites <- function(sites, label) {
-  if (!is.data.frame(sites) || !nrow(sites) ||
+ecssr_sites <- function(sites, label, allow_empty = FALSE) {
+  if (!is.data.frame(sites) || (!allow_empty && !nrow(sites)) ||
       !all(c("site_id", "x", "y") %in% names(sites))) {
     stop(label, " must contain site_id, x and y and at least one row")
   }
@@ -17,12 +17,16 @@ ecssr_sites <- function(sites, label) {
   data.frame(site_id = as.character(sites$site_id), x = sites$x, y = sites$y)
 }
 
-ecssr_features <- function(raster_data, sites) {
+validate_ecssr_raster <- function(raster_data) {
   if (!inherits(raster_data, "SpatRaster")) stop("Expected a SpatRaster")
   validate_projected_raster(raster_data)
   if (any(terra::is.factor(raster_data)) || anyDuplicated(names(raster_data))) {
     stop("ECSSR requires continuous layers with unique names")
   }
+}
+
+ecssr_features <- function(raster_data, sites) {
+  validate_ecssr_raster(raster_data)
   z <- terra::extract(raster_data, as.matrix(sites[c("x", "y")]))
   if (!all(vapply(z, is.numeric, logical(1))) || any(!is.finite(as.matrix(z)))) {
     stop("Every site needs complete, finite raster values")
@@ -60,7 +64,7 @@ design_energy <- function(a, b) {
 #' Adapt a sampling design using environmental and spatial constraints
 #'
 #' Experimental Environmentally Constrained Sampling Site Replacement (ECSSR).
-#' Supply a pool of feasible alternatives, not a response surface. Site IDs
+#' Supply feasible alternatives or search locally under access rules. Site IDs
 #' identify physical locations, not sampling assignments. No response or other
 #' site-specific attribute is copied from a displaced site.
 #'
@@ -68,7 +72,10 @@ design_energy <- function(a, b) {
 #' @param inaccessible_ids IDs in `original_sites` to replace.
 #' @param candidates Data frame of accessible alternatives with distinct
 #'   `site_id`, `x`, `y` and optional `accessibility` scores from 0 to 1.
-#'   Remove prohibited sites beforehand; zero is a score, not an exclusion.
+#'   Without access rules, remove prohibited sites beforehand. When omitted,
+#'   search raster cell centres within `buffer_distance` of lost sites,
+#'   excluding cells occupied by any original site. Overlapping searches
+#'   share one candidate per cell. Generated IDs use the raster cell number.
 #' @param raster_data Projected `terra::SpatRaster` of continuous predictors.
 #'   All coordinates must be in this CRS. Do not include the prediction target.
 #' @param buffer_distance Maximum distance from the original, in map units.
@@ -76,6 +83,10 @@ design_energy <- function(a, b) {
 #' @param min_similarity Minimum environmental similarity from 0 to 1.
 #' @param weights Named nonnegative weights, normalized to sum to one. Set
 #'   `representativeness` to zero for a matched local-only comparison.
+#' @param accessibility Hard field access rules as in [assess_accessibility()].
+#'   Required when `candidates` is omitted. These restrictions apply even
+#'   when the accessibility weight is zero. Only feasible reserves enter
+#'   the environmental scaling and ranking.
 #'
 #' @details
 #' Each layer is range-scaled once over the original and candidate pool.
@@ -103,19 +114,18 @@ design_energy <- function(a, b) {
 #'   site tables, an `assignments` audit table, `diagnostics` with design sizes
 #'   and energy discrepancies (smaller is closer), and the candidate frame,
 #'   weights and raster metadata needed for comparison and validation.
+#'   When access rules are supplied, `screening` records all locations
+#'   checked and the first reason for each exclusion; `candidates` contains
+#'   only those that passed. Inspect `assignments` before fieldwork.
 #' @seealso [validate_ecssr()], [optimize_alternative_sites()]
 #' @export
-ecssr_design <- function(original_sites, inaccessible_ids, candidates,
+ecssr_design <- function(original_sites, inaccessible_ids, candidates = NULL,
                          raster_data, buffer_distance, min_distance = 0,
                          min_similarity = 0,
                          weights = c(similarity = 0.4, spatial = 0.2,
-                                     accessibility = 0, representativeness = 0.4)) {
+                                     accessibility = 0, representativeness = 0.4),
+                         accessibility = NULL) {
   original <- ecssr_sites(original_sites, "original_sites")
-  pool <- ecssr_sites(candidates, "candidates")
-  frame <- rbind(original, pool)
-  if (anyDuplicated(frame$site_id) || anyDuplicated(frame[c("x", "y")])) {
-    stop("Original and candidate locations must have distinct IDs and coordinates")
-  }
   lost <- match(as.character(inaccessible_ids), original$site_id)
   if (!length(lost) || anyNA(lost) || anyDuplicated(lost)) {
     stop("inaccessible_ids must identify distinct original sites")
@@ -130,12 +140,24 @@ ecssr_design <- function(original_sites, inaccessible_ids, candidates,
     stop("Supply finite named weights for ", paste(criteria, collapse = ", "))
   }
   weights <- validate_criteria_weights(weights, length(criteria))[criteria]
-  access <- candidates[["accessibility"]]
-  if (is.null(access)) access <- rep(1, nrow(pool))
-  if (!is.numeric(access) || !is.null(dim(access)) ||
-      any(!is.finite(access) | access < 0 | access > 1)) {
-    stop("accessibility must contain finite scores between zero and one")
+  if (is.null(candidates)) {
+    if (is.null(accessibility)) {
+      stop("Supply pre-screened candidates or explicit accessibility rules")
+    }
+    validate_ecssr_raster(raster_data)
+    candidates <- replacement_cells(original, lost, raster_data, buffer_distance)
   }
+  screening <- NULL
+  if (!is.null(accessibility)) {
+    screening <- assess_accessibility(candidates, raster_data, accessibility)
+    candidates <- screening[screening$feasible, , drop = FALSE]
+  }
+  pool <- ecssr_sites(candidates, "candidates", allow_empty = !is.null(screening))
+  frame <- rbind(original, pool)
+  if (anyDuplicated(frame$site_id) || anyDuplicated(frame[c("x", "y")])) {
+    stop("Original and candidate locations must have distinct IDs and coordinates")
+  }
+  access <- candidate_preference(candidates)
 
   z <- ecssr_features(raster_data, frame)
   low <- apply(z, 2, min)
@@ -172,6 +194,16 @@ ecssr_design <- function(original_sites, inaccessible_ids, candidates,
     if (!nrow(opts)) {
       audit$reason[j] <- if (nrow(options[[j]])) {
         "Earlier replacements used or excluded all eligible reserves"
+      } else if (!is.null(screening)) {
+        nearby <- (screening$x - original$x[i])^2 +
+          (screening$y - original$y[i])^2 <= buffer_distance^2
+        if (!any(nearby)) {
+          "No candidate locations in the search radius"
+        } else if (!any(screening$feasible[nearby])) {
+          "No nearby candidate passed access and predictor checks"
+        } else {
+          "No feasible reserve met separation and similarity requirements"
+        }
       } else {
         "No reserve met the radius, separation and similarity requirements"
       }
@@ -221,10 +253,22 @@ ecssr_design <- function(original_sites, inaccessible_ids, candidates,
   structure(list(original = original, retained = retained,
                  adapted = frame[mapped, , drop = FALSE], assignments = audit,
                  diagnostics = diagnostics, candidates = pool, weights = weights,
+                 screening = screening,
                  crs = terra::crs(raster_data), layers = names(raster_data),
                  extent = as.vector(terra::ext(raster_data)),
                  resolution = terra::res(raster_data)),
             class = "ecssr_design")
+}
+
+check_design_raster <- function(design, raster_data) {
+  if (!inherits(design, "ecssr_design")) stop("Expected an ecssr_design")
+  if (!inherits(raster_data, "SpatRaster") ||
+      !identical(design$crs, terra::crs(raster_data)) ||
+      !identical(design$layers, names(raster_data)) ||
+      !identical(design$extent, as.vector(terra::ext(raster_data))) ||
+      !identical(design$resolution, terra::res(raster_data))) {
+    stop("Use the same projected predictor raster as for the design")
+  }
 }
 
 #' Compare predictive performance after ECSSR replacement
@@ -258,7 +302,7 @@ ecssr_design <- function(original_sites, inaccessible_ids, candidates,
 #' @export
 validate_ecssr <- function(design, observations, holdout, raster_data,
                            min_separation = 0, predict_fun = NULL) {
-  if (!inherits(design, "ecssr_design")) stop("Expected an ecssr_design")
+  check_design_raster(design, raster_data)
   ecssr_distance(min_separation, "min_separation")
   measured <- ecssr_sites(observations, "observations")
   test <- ecssr_sites(holdout, "holdout")
@@ -267,13 +311,6 @@ validate_ecssr <- function(design, observations, holdout, raster_data,
     if (!is.numeric(y) || !is.null(dim(y)) || any(!is.finite(y))) {
       stop("Each response must be a finite numeric measurement")
     }
-  }
-  if (!inherits(raster_data, "SpatRaster") ||
-      !identical(design$crs, terra::crs(raster_data)) ||
-      !identical(design$layers, names(raster_data)) ||
-      !identical(design$extent, as.vector(terra::ext(raster_data))) ||
-      !identical(design$resolution, terra::res(raster_data))) {
-    stop("Use the same projected predictor raster as for the design")
   }
   frame <- rbind(design$original, design$candidates)
   cells <- function(s) terra::cellFromXY(raster_data, as.matrix(s[c("x", "y")]))
