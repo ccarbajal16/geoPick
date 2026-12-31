@@ -1,15 +1,12 @@
 # Generate improvement recommendations
 
-Generate improvement recommendations
+Recommendations follow from the recorded failure reasons and the quality
+ratings, so a selection without problems receives none.
 
 ## Usage
 
 ``` r
-generate_improvement_recommendations(
-  failure_analysis,
-  quality_assessment,
-  processing_info
-)
+generate_improvement_recommendations(failure_analysis, quality_assessment)
 ```
 
 ## Arguments
@@ -22,10 +19,6 @@ generate_improvement_recommendations(
 
   Quality assessment results
 
-- processing_info:
-
-  Processing information
-
 ## Value
 
-List with recommendations
+List with character vectors `high_priority` and `medium_priority`

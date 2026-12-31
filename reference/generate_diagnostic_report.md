@@ -1,6 +1,8 @@
 # Generate comprehensive diagnostic report
 
-Generate comprehensive diagnostic report
+Summarizes a selection, its failures and its quality. Every diagnostic
+is computed from the supplied objects; a check that cannot be computed
+is reported as `"not_assessed"` or `NA`.
 
 ## Usage
 
@@ -33,4 +35,9 @@ generate_diagnostic_report(
 
 ## Value
 
-Comprehensive diagnostic report object
+A `diagnostic_report` object: a list with `summary`, `failure_analysis`,
+`performance_metrics`, `quality_assessment`, `recommendations` and
+`detailed_diagnostics`. In `detailed_diagnostics`, `data_quality_checks`
+reports missing values and invalid coordinates (`"passed"`, `"failed"`
+or `"not_assessed"`, with any `issues` found), and `statistical_tests`
+holds a Shapiro-Wilk test of the similarity scores.

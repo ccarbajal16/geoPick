@@ -333,8 +333,6 @@ All remaining help topics
   : Handle constraint violations with penalty functions
 - [`handle_missing_values()`](https://ccarbajal16.github.io/geoPick/reference/handle_missing_values.md)
   : Handle missing values in environmental data
-- [`identify_failure_patterns()`](https://ccarbajal16.github.io/geoPick/reference/identify_failure_patterns.md)
-  : Identify failure patterns
 - [`identify_outliers()`](https://ccarbajal16.github.io/geoPick/reference/identify_outliers.md)
   : Identify outliers using IQR method
 - [`implement_fallback_strategy()`](https://ccarbajal16.github.io/geoPick/reference/implement_fallback_strategy.md)
@@ -367,6 +365,9 @@ All remaining help topics
   : Optimize Spatial Distribution of Alternative Sites
 - [`optimize_spatial_selection_fast()`](https://ccarbajal16.github.io/geoPick/reference/optimize_spatial_selection_fast.md)
   : Fast spatial optimization for large candidate sets
+- [`perform_data_quality_checks()`](https://ccarbajal16.github.io/geoPick/reference/perform_data_quality_checks.md)
+  : Check the sites in a selection for missing values and invalid
+  coordinates
 - [`perform_significance_tests()`](https://ccarbajal16.github.io/geoPick/reference/perform_significance_tests.md)
   : Perform statistical significance tests
 - [`prenormalize_environmental_data()`](https://ccarbajal16.github.io/geoPick/reference/prenormalize_environmental_data.md)
@@ -417,8 +418,6 @@ All remaining help topics
   : Rate overall quality
 - [`rate_similarity_quality()`](https://ccarbajal16.github.io/geoPick/reference/rate_similarity_quality.md)
   : Rate similarity quality
-- [`rate_spatial_quality()`](https://ccarbajal16.github.io/geoPick/reference/rate_spatial_quality.md)
-  : Rate spatial quality
 - [`rate_success_rate_quality()`](https://ccarbajal16.github.io/geoPick/reference/rate_success_rate_quality.md)
   : Rate success rate quality
 - [`sample_candidates_efficiently()`](https://ccarbajal16.github.io/geoPick/reference/sample_candidates_efficiently.md)

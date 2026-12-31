@@ -2,6 +2,27 @@
 
 ## geoPick (development version)
 
+### Diagnostic reports
+
+- [`generate_diagnostic_report()`](https://ccarbajal16.github.io/geoPick/reference/generate_diagnostic_report.md)
+  no longer returns fixed values as if they were results. Missing values
+  and coordinates are now checked, normality of the similarity scores is
+  tested with Shapiro-Wilk, and recommendations depend on the recorded
+  failures and low similarity.
+- Diagnostics that were never computed have been removed from the
+  report: `algorithm_diagnostics`, `failure_patterns`,
+  `failure_hotspots`, the environmental data check, the spatial
+  randomness test, and the parameter and algorithm suggestions. For
+  spatial patterns, use
+  [`evaluate_spatial_distribution()`](https://ccarbajal16.github.io/geoPick/reference/evaluate_spatial_distribution.md).
+- The overall quality rating no longer includes a spatial score, which
+  was always 3 for results from
+  [`optimize_alternative_sites()`](https://ccarbajal16.github.io/geoPick/reference/optimize_alternative_sites.md).
+  Ratings may therefore differ from earlier versions.
+- `failure_reasons` is now named with each reason, as documented.
+- [`calculate_similarity_statistics()`](https://ccarbajal16.github.io/geoPick/reference/calculate_similarity_statistics.md)
+  no longer fails when all similarity scores are equal.
+
 ## geoPick 1.2.0
 
 ### Field access and site replacement

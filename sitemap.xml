@@ -164,7 +164,6 @@
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/get_memory_usage.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/handle_constraint_violations.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/handle_missing_values.html</loc></url>
-<url><loc>https://ccarbajal16.github.io/geoPick/reference/identify_failure_patterns.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/identify_outliers.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/implement_fallback_strategy.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/implement_performance_optimizations.html</loc></url>
@@ -182,6 +181,7 @@
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/optimize_memory_usage.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/optimize_spatial_selection.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/optimize_spatial_selection_fast.html</loc></url>
+<url><loc>https://ccarbajal16.github.io/geoPick/reference/perform_data_quality_checks.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/perform_significance_tests.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/prenormalize_environmental_data.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/print.export_status.html</loc></url>
@@ -207,7 +207,6 @@
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/rank_candidates.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/rate_overall_quality.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/rate_similarity_quality.html</loc></url>
-<url><loc>https://ccarbajal16.github.io/geoPick/reference/rate_spatial_quality.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/rate_success_rate_quality.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/sample_candidates_efficiently.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/save_config.html</loc></url>

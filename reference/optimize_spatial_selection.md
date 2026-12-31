@@ -161,7 +161,7 @@ print(result)
 #> Method: genetic 
 #> Sites selected: 5 
 #> Spatial score: 0.8385 
-#> Processing time: 63.33 seconds
+#> Processing time: 52.14 seconds
 #> 
 #> Spatial Metrics:
 #>   Mean nearest neighbor: 14.84 

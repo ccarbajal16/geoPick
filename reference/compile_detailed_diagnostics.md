@@ -28,4 +28,5 @@ compile_detailed_diagnostics(
 
 ## Value
 
-List with detailed diagnostics
+List with data quality checks, statistical tests and any supplied
+validation results

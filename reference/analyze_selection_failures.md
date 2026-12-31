@@ -5,7 +5,7 @@ Analyze selection failures in detail
 ## Usage
 
 ``` r
-analyze_selection_failures(selection_results, original_sites, processing_info)
+analyze_selection_failures(selection_results, original_sites)
 ```
 
 ## Arguments
@@ -17,10 +17,6 @@ analyze_selection_failures(selection_results, original_sites, processing_info)
 - original_sites:
 
   Original sites data
-
-- processing_info:
-
-  Processing information
 
 ## Value
 

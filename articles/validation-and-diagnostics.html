@@ -67,7 +67,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Validation and Diagnostics</h1>
                         <h4 data-toc-skip class="author">Your Name</h4>
             
-            <h4 data-toc-skip class="date">2026-12-29</h4>
+            <h4 data-toc-skip class="date">2026-12-31</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/ccarbajal16/geoPick/blob/main/vignettes/validation-and-diagnostics.Rmd" class="external-link"><code>vignettes/validation-and-diagnostics.Rmd</code></a></small>
       <div class="d-none name"><code>validation-and-diagnostics.Rmd</code></div>
@@ -170,7 +170,7 @@ significance testing</li>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 12 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-29 20:30:09 </span></span>
+<span><span class="co">#&gt; Start time: 2026-12-31 05:50:50 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 12 inaccessible sites</span></span>
@@ -182,7 +182,7 @@ significance testing</li>
 <span><span class="co">#&gt; Selection strategy: weighted_sum </span></span>
 <span><span class="co">#&gt; Similarity threshold: 0.8 </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  [==================================================]  100.0% (12/12)  | Success:  50.0%  | Elapsed: 00:00 | ETA: 00:00 | Mem: 1798576209.5 MB  | Mem: 291.1 MB</span></span>
+<span><span class="co">#&gt;  [==================================================]  100.0% (12/12)  | Success:  50.0%  | Elapsed: 00:00 | ETA: 00:00 | Mem: 1798696250.6 MB  | Mem: 291.0 MB</span></span>
 <span><span class="co">#&gt; === PROCESSING COMPLETE ===</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === PROCESSING SUMMARY ===</span></span>
@@ -192,19 +192,19 @@ significance testing</li>
 <span><span class="co">#&gt; Failed: 6 </span></span>
 <span><span class="co">#&gt; Success rate: 50.0% </span></span>
 <span><span class="co">#&gt; Total time: 00:00 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.016 seconds </span></span>
-<span><span class="co">#&gt; Peak memory usage: 291.1 MB </span></span>
+<span><span class="co">#&gt; Avg time per site: 0.015 seconds </span></span>
+<span><span class="co">#&gt; Peak memory usage: 291.0 MB </span></span>
 <span><span class="co">#&gt; Status: COMPLETED</span></span>
 <span><span class="co">#&gt; ========================</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 0.24 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 0.23 seconds</span></span>
 <span><span class="co">#&gt; Success rate: 50 %</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Optimization completed:\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Optimization completed:</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"- Processing time:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">results</span><span class="op">$</span><span class="va">processing_info</span><span class="op">$</span><span class="va">processing_time</span>, <span class="fl">2</span><span class="op">)</span>, <span class="st">"seconds\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; - Processing time: 0.24 seconds</span></span>
+<span><span class="co">#&gt; - Processing time: 0.23 seconds</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"- Success rate:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">results</span><span class="op">$</span><span class="va">quality_metrics</span><span class="op">$</span><span class="va">success_rate</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span>, <span class="st">"%\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; - Success rate: 50 %</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"- Alternatives found:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/dimensions.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">results</span><span class="op">$</span><span class="va">alternative_sites</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
@@ -472,7 +472,7 @@ significance testing</li>
 <span><span class="co">#&gt; Validation iteration 1 of 3 </span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 5 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-29 20:30:09 </span></span>
+<span><span class="co">#&gt; Start time: 2026-12-31 05:50:51 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 5 inaccessible sites</span></span>
@@ -504,7 +504,7 @@ significance testing</li>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 5 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-29 20:30:10 </span></span>
+<span><span class="co">#&gt; Start time: 2026-12-31 05:50:51 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 5 inaccessible sites</span></span>
@@ -537,7 +537,7 @@ significance testing</li>
 <span><span class="co">#&gt; Validation iteration 2 of 3 </span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 5 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-29 20:30:10 </span></span>
+<span><span class="co">#&gt; Start time: 2026-12-31 05:50:51 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 5 inaccessible sites</span></span>
@@ -559,7 +559,7 @@ significance testing</li>
 <span><span class="co">#&gt; Failed: 0 </span></span>
 <span><span class="co">#&gt; Success rate: 100.0% </span></span>
 <span><span class="co">#&gt; Total time: 00:00 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.009 seconds </span></span>
+<span><span class="co">#&gt; Avg time per site: 0.008 seconds </span></span>
 <span><span class="co">#&gt; Status: COMPLETED</span></span>
 <span><span class="co">#&gt; ========================</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -569,7 +569,7 @@ significance testing</li>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 5 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-29 20:30:10 </span></span>
+<span><span class="co">#&gt; Start time: 2026-12-31 05:50:51 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 5 inaccessible sites</span></span>
@@ -602,7 +602,7 @@ significance testing</li>
 <span><span class="co">#&gt; Validation iteration 3 of 3 </span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 5 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-29 20:30:10 </span></span>
+<span><span class="co">#&gt; Start time: 2026-12-31 05:50:51 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 5 inaccessible sites</span></span>
@@ -634,7 +634,7 @@ significance testing</li>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 5 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-29 20:30:10 </span></span>
+<span><span class="co">#&gt; Start time: 2026-12-31 05:50:51 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 5 inaccessible sites</span></span>
@@ -667,8 +667,8 @@ significance testing</li>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Validation Summary ===</span></span>
 <span><span class="co">#&gt; Performance Improvements:</span></span>
-<span><span class="co">#&gt;   Processing time:  -13.8 % faster</span></span>
-<span><span class="co">#&gt;   Speedup factor:  0.88 x</span></span>
+<span><span class="co">#&gt;   Processing time:  -11.7 % faster</span></span>
+<span><span class="co">#&gt;   Speedup factor:  0.9 x</span></span>
 <span><span class="co">#&gt;   Success rate:  0 % better</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Quality Improvements:</span></span>
@@ -687,9 +687,9 @@ significance testing</li>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Performance Improvements:</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"- Processing time improvement:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">perf</span><span class="op">$</span><span class="va">processing_time</span><span class="op">$</span><span class="va">improvement_percent</span>, <span class="fl">1</span><span class="op">)</span>, <span class="st">"%\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; - Processing time improvement: -13.8 %</span></span>
+<span><span class="co">#&gt; - Processing time improvement: -11.7 %</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"- Speedup factor:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">perf</span><span class="op">$</span><span class="va">processing_time</span><span class="op">$</span><span class="va">speedup_factor</span>, <span class="fl">2</span><span class="op">)</span>, <span class="st">"x\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; - Speedup factor: 0.88 x</span></span>
+<span><span class="co">#&gt; - Speedup factor: 0.9 x</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"- Success rate improvement:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">perf</span><span class="op">$</span><span class="va">success_rate</span><span class="op">$</span><span class="va">improvement_percent</span>, <span class="fl">1</span><span class="op">)</span>, <span class="st">"%\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; - Success rate improvement: 0 %</span></span>
 <span></span>
@@ -727,7 +727,7 @@ significance testing</li>
 <span>    <span class="va">significance</span> <span class="op">&lt;-</span> <span class="kw">if</span> <span class="op">(</span><span class="va">p_val</span> <span class="op">&lt;</span> <span class="fl">0.001</span><span class="op">)</span> <span class="st">"***"</span> <span class="kw">else</span> <span class="kw">if</span> <span class="op">(</span><span class="va">p_val</span> <span class="op">&lt;</span> <span class="fl">0.01</span><span class="op">)</span> <span class="st">"**"</span> <span class="kw">else</span> <span class="kw">if</span> <span class="op">(</span><span class="va">p_val</span> <span class="op">&lt;</span> <span class="fl">0.05</span><span class="op">)</span> <span class="st">"*"</span> <span class="kw">else</span> <span class="st">"ns"</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"- Processing time improvement: p ="</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">p_val</span>, <span class="fl">4</span><span class="op">)</span>, <span class="va">significance</span>, <span class="st">"\n"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span><span class="co">#&gt; - Processing time improvement: p = 0.9767 ns</span></span>
+<span><span class="co">#&gt; - Processing time improvement: p = 0.9478 ns</span></span>
 <span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">sig_tests</span><span class="op">$</span><span class="va">similarity_scores</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    <span class="va">p_val</span> <span class="op">&lt;-</span> <span class="va">sig_tests</span><span class="op">$</span><span class="va">similarity_scores</span><span class="op">$</span><span class="va">p.value</span></span>
@@ -1003,7 +1003,7 @@ connections
 <span><span class="op">}</span></span>
 <span><span class="co">#&gt; PERFORMANCE METRICS TABLE:</span></span>
 <span><span class="co">#&gt;                      Metric Baseline Optimized Improvement</span></span>
-<span><span class="co">#&gt; 1 Processing Time (seconds)    0.050     0.060     -13.8 %</span></span>
+<span><span class="co">#&gt; 1 Processing Time (seconds)    0.050     0.060     -11.7 %</span></span>
 <span><span class="co">#&gt; 2          Success Rate (%)   93.300    93.300         0 %</span></span>
 <span><span class="co">#&gt; 3          Similarity Score    0.876     0.873      -0.4 %</span></span>
 <span><span class="co">#&gt; 4             Spatial Score    0.500     0.500         0 %</span></span>
@@ -1069,7 +1069,7 @@ connections
 <span><span class="co">#&gt; Cross-validation fold 1 of 3 </span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 3 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-29 20:30:10 </span></span>
+<span><span class="co">#&gt; Start time: 2026-12-31 05:50:51 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 3 inaccessible sites</span></span>
@@ -1102,7 +1102,7 @@ connections
 <span><span class="co">#&gt; Cross-validation fold 2 of 3 </span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 3 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-29 20:30:10 </span></span>
+<span><span class="co">#&gt; Start time: 2026-12-31 05:50:51 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 3 inaccessible sites</span></span>
@@ -1135,7 +1135,7 @@ connections
 <span><span class="co">#&gt; Cross-validation fold 3 of 3 </span></span>
 <span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
 <span><span class="co">#&gt; Total sites to process: 3 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-29 20:30:10 </span></span>
+<span><span class="co">#&gt; Start time: 2026-12-31 05:50:51 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
 <span><span class="co">#&gt; Processing 3 inaccessible sites</span></span>

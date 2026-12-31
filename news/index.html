@@ -42,6 +42,17 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="geopick-development-version">geoPick (development version)<a class="anchor" aria-label="anchor" href="#geopick-development-version"></a></h2>
+<div class="section level3">
+<h3 id="diagnostic-reports-development-version">Diagnostic reports<a class="anchor" aria-label="anchor" href="#diagnostic-reports-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/generate_diagnostic_report.html">generate_diagnostic_report()</a></code> no longer returns fixed values as if they were results. Missing values and coordinates are now checked, normality of the similarity scores is tested with Shapiro-Wilk, and recommendations depend on the recorded failures and low similarity.</li>
+<li>Diagnostics that were never computed have been removed from the report: <code>algorithm_diagnostics</code>, <code>failure_patterns</code>, <code>failure_hotspots</code>, the environmental data check, the spatial randomness test, and the parameter and algorithm suggestions. For spatial patterns, use <code><a href="../reference/evaluate_spatial_distribution.html">evaluate_spatial_distribution()</a></code>.</li>
+<li>The overall quality rating no longer includes a spatial score, which was always 3 for results from <code><a href="../reference/optimize_alternative_sites.html">optimize_alternative_sites()</a></code>. Ratings may therefore differ from earlier versions.</li>
+<li>
+<code>failure_reasons</code> is now named with each reason, as documented.</li>
+<li>
+<code><a href="../reference/calculate_similarity_statistics.html">calculate_similarity_statistics()</a></code> no longer fails when all similarity scores are equal.</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2.0" id="geopick-120">geoPick 1.2.0<a class="anchor" aria-label="anchor" href="#geopick-120"></a></h2>

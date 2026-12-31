@@ -167,7 +167,7 @@ results_advanced <- optimize_alternative_sites(
 )
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 8 
-#> Start time: 2026-12-29 20:28:36 
+#> Start time: 2026-12-31 05:49:34 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 8 inaccessible sites
@@ -394,7 +394,7 @@ for (i in seq_along(thresholds)) {
 #> Testing threshold 0.6 ...
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 5 
-#> Start time: 2026-12-29 20:28:36 
+#> Start time: 2026-12-31 05:49:34 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 5 inaccessible sites
@@ -416,18 +416,18 @@ for (i in seq_along(thresholds)) {
 #> Failed: 0 
 #> Success rate: 100.0% 
 #> Total time: 00:00 
-#> Avg time per site: 0.031 seconds 
+#> Avg time per site: 0.026 seconds 
 #> Status: COMPLETED
 #> ========================
 #> 
 #> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.17 seconds
+#> Processing time: 0.16 seconds
 #> Success rate: 100 %
 #> 
 #> Testing threshold 0.7 ...
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 5 
-#> Start time: 2026-12-29 20:28:36 
+#> Start time: 2026-12-31 05:49:34 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 5 inaccessible sites
@@ -449,18 +449,18 @@ for (i in seq_along(thresholds)) {
 #> Failed: 0 
 #> Success rate: 100.0% 
 #> Total time: 00:00 
-#> Avg time per site: 0.018 seconds 
+#> Avg time per site: 0.017 seconds 
 #> Status: COMPLETED
 #> ========================
 #> 
 #> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.1 seconds
+#> Processing time: 0.09 seconds
 #> Success rate: 100 %
 #> 
 #> Testing threshold 0.8 ...
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 5 
-#> Start time: 2026-12-29 20:28:36 
+#> Start time: 2026-12-31 05:49:34 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 5 inaccessible sites
@@ -493,7 +493,7 @@ for (i in seq_along(thresholds)) {
 #> Testing threshold 0.9 ...
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 5 
-#> Start time: 2026-12-29 20:28:37 
+#> Start time: 2026-12-31 05:49:35 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 5 inaccessible sites
@@ -515,7 +515,7 @@ for (i in seq_along(thresholds)) {
 #> Failed: 5 
 #> Success rate: 0.0% 
 #> Total time: 00:00 
-#> Avg time per site: 0.014 seconds 
+#> Avg time per site: 0.013 seconds 
 #> Status: COMPLETED
 #> ========================
 #> 
@@ -595,7 +595,7 @@ print(comparison_df)
 #>                Method Time_sec Spatial_Score
 #> 1              random     0.00         0.057
 #> 2 simulated_annealing     0.02         0.549
-#> 3             genetic     3.81         0.777
+#> 3             genetic     3.36         0.777
 ```
 
 ## Handling Complex Constraints
@@ -654,7 +654,7 @@ results_constrained <- optimize_alternative_sites(
 )
 #> === Progress Tracking Initialized ===
 #> Total sites to process: 5 
-#> Start time: 2026-12-29 20:28:41 
+#> Start time: 2026-12-31 05:49:38 
 #> 
 #> === Optimized Alternative Sites Selection ===
 #> Processing 5 inaccessible sites
