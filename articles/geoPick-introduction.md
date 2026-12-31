@@ -103,7 +103,7 @@ results <- optimize_alternative_sites(
 
 # View results summary
 cat("Processing time:", round(results$processing_info$processing_time, 2), "seconds\n")
-#> Processing time: 0.12 seconds
+#> Processing time: 0.23 seconds
 cat("Success rate:", round(results$quality_metrics$success_rate * 100, 1), "%\n")
 #> Success rate: 33.3 %
 cat("Alternative sites found:", nrow(results$alternative_sites), "\n")

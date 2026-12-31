@@ -53,11 +53,11 @@ create_standardized_output(results)
 #> ====================================
 #> Format: standard 
 #> Version: 1.0 
-#> Created: 2026-12-31 06:52:42 
+#> Created: 2026-12-31 14:43:26 
 #> 
 #> Summary:
 #> - Alternative sites: 3 
 #> - Success rate: 100 %
-#> - Processing time: 0.09 seconds
+#> - Processing time: 0.17 seconds
 #> - Mean similarity: 0.861 
 ```

@@ -65,7 +65,7 @@ high-quality replacement sites.
 
 Useful links:
 
-- <https://ccarbajal16.github.io/geoPick>
+- <https://ccarbajal16.github.io/geoPick/>
 
 - <https://github.com/ccarbajal16/geoPick>
 

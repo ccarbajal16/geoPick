@@ -81,7 +81,7 @@ measured <- transform(sites, response = c(3, 4, 3.5, 5, 3.8, 3.5, 4.2, 3.4, 4.6)
 result <- validate_ecssr(design, measured[1:7, ], measured[8:9, ], r)
 result$metrics
 #>     design n  energy n_test status r2          mae         rmse
-#> 1 original 4 0.00000      2     ok  1 6.661338e-16 7.021667e-16
+#> 1 original 4 0.00000      2     ok  1 0.000000e+00 0.000000e+00
 #> 2 retained 2 0.11250      2     ok  1 0.000000e+00 0.000000e+00
-#> 3  adapted 4 0.03125      2     ok  1 0.000000e+00 0.000000e+00
+#> 3  adapted 4 0.03125      2     ok  1 2.220446e-16 3.140185e-16
 ```

@@ -169,7 +169,7 @@ results_advanced <- optimize_alternative_sites(
 cat("Advanced optimization completed!\n")
 #> Advanced optimization completed!
 cat("Processing time:", round(results_advanced$processing_info$processing_time, 2), "seconds\n")
-#> Processing time: 0.18 seconds
+#> Processing time: 0.32 seconds
 cat("Success rate:", round(results_advanced$quality_metrics$success_rate * 100, 1), "%\n")
 #> Success rate: 12.5 %
 cat("Alternative sites found:", nrow(results_advanced$alternative_sites), "\n")
@@ -436,8 +436,8 @@ cat("Algorithm Comparison:\n")
 print(comparison_df)
 #>                Method Time_sec Spatial_Score
 #> 1              random     0.00         0.057
-#> 2 simulated_annealing     0.01         0.549
-#> 3             genetic     0.73         0.777
+#> 2 simulated_annealing     0.03         0.549
+#> 3             genetic     1.33         0.777
 ```
 
 ## Handling Complex Constraints

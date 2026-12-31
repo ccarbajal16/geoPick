@@ -63,5 +63,5 @@ generate_diagnostic_report(results, sites)
 #> 
 #> Overall Quality: excellent 
 #> 
-#> Generated: 2026-12-31 06:52:46 
+#> Generated: 2026-12-31 14:43:32 
 ```

@@ -75,25 +75,25 @@ profiling_results <- profile_optimization_performance(
 cat("Performance Profiling Results:\n")
 #> Performance Profiling Results:
 cat("- Main function time:", round(profiling_results$main_function$mean_time, 2), "seconds\n")
-#> - Main function time: 0.06 seconds
+#> - Main function time: 0.11 seconds
 
 if (!is.null(profiling_results$candidate_extraction$mean_time) &&
     !is.na(profiling_results$candidate_extraction$mean_time)) {
   cat("- Candidate extraction:", round(profiling_results$candidate_extraction$mean_time, 3), "seconds\n")
 }
-#> - Candidate extraction: 0.003 seconds
+#> - Candidate extraction: 0.006 seconds
 
 if (!is.null(profiling_results$similarity_calculation$mean_time) &&
     !is.na(profiling_results$similarity_calculation$mean_time)) {
   cat("- Similarity calculation:", round(profiling_results$similarity_calculation$mean_time, 3), "seconds\n")
 }
-#> - Similarity calculation: 0.002 seconds
+#> - Similarity calculation: 0.003 seconds
 
 if (!is.null(profiling_results$spatial_optimization$mean_time) &&
     !is.na(profiling_results$spatial_optimization$mean_time)) {
   cat("- Spatial optimization:", round(profiling_results$spatial_optimization$mean_time, 3), "seconds\n")
 }
-#> - Spatial optimization: 0.006 seconds
+#> - Spatial optimization: 0.011 seconds
 ```
 
 ### Analyzing Performance Recommendations
@@ -334,7 +334,7 @@ system.time({
   )
 })
 #>    user  system elapsed 
-#>   0.002   0.001   0.001
+#>   0.001   0.000   0.002
 
 # Fast method timing
 system.time({
@@ -345,7 +345,7 @@ system.time({
   )
 })
 #>    user  system elapsed 
-#>   0.000   0.000   0.001
+#>   0.001   0.000   0.000
 
 # Check correlation between methods
 correlation <- cor(standard_scores, fast_scores)
@@ -403,7 +403,7 @@ system.time({
   )
 })
 #>    user  system elapsed 
-#>   9.539   0.013   9.553
+#>  18.204   0.040  18.246
 
 cat("Fast spatial optimization completed\n")
 #> Fast spatial optimization completed
@@ -567,8 +567,8 @@ memory_result <- monitor_memory_usage(
   raster_data = raster_data,
   config = optimized_config
 )
-#> Initial memory usage: 312.4 MB
-#> Final memory usage: 312.4 MB
+#> Initial memory usage: 312.3 MB
+#> Final memory usage: 312.3 MB
 #> Memory increase: 0 MB
 ```
 
