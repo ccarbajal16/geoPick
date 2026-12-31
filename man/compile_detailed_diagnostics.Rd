@@ -18,7 +18,8 @@ compile_detailed_diagnostics(
 \item{processing_info}{Processing information}
 }
 \value{
-List with detailed diagnostics
+List with data quality checks, statistical tests and any supplied
+validation results
 }
 \description{
 Compile detailed diagnostics information

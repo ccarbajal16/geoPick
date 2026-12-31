@@ -21,8 +21,15 @@ generate_diagnostic_report(
 \item{include_visualizations}{Logical, whether to include visualization functions}
 }
 \value{
-Comprehensive diagnostic report object
+A \code{diagnostic_report} object: a list with \code{summary},
+\code{failure_analysis}, \code{performance_metrics}, \code{quality_assessment},
+\code{recommendations} and \code{detailed_diagnostics}. In \code{detailed_diagnostics},
+\code{data_quality_checks} reports missing values and invalid coordinates
+(\code{"passed"}, \code{"failed"} or \code{"not_assessed"}, with any \code{issues} found), and
+\code{statistical_tests} holds a Shapiro-Wilk test of the similarity scores.
 }
 \description{
-Generate comprehensive diagnostic report
+Summarizes a selection, its failures and its quality. Every diagnostic is
+computed from the supplied objects; a check that cannot be computed is
+reported as \code{"not_assessed"} or \code{NA}.
 }

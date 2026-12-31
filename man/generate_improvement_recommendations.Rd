@@ -4,22 +4,17 @@
 \alias{generate_improvement_recommendations}
 \title{Generate improvement recommendations}
 \usage{
-generate_improvement_recommendations(
-  failure_analysis,
-  quality_assessment,
-  processing_info
-)
+generate_improvement_recommendations(failure_analysis, quality_assessment)
 }
 \arguments{
 \item{failure_analysis}{Failure analysis results}
 
 \item{quality_assessment}{Quality assessment results}
-
-\item{processing_info}{Processing information}
 }
 \value{
-List with recommendations
+List with character vectors \code{high_priority} and \code{medium_priority}
 }
 \description{
-Generate improvement recommendations
+Recommendations follow from the recorded failure reasons and the quality
+ratings, so a selection without problems receives none.
 }

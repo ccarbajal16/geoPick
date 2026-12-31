@@ -114,7 +114,7 @@ calculate_distribution_metrics <- function(scores) {
   # Calculate kurtosis (measure of tail heaviness)
   kurtosis <- calculate_kurtosis(scores)
   
-  # Test for normality (Shapiro-Wilk if n <= 5000, otherwise Anderson-Darling)
+  # Test for normality (Shapiro-Wilk, up to 5000 scores)
   normality_test <- test_normality(scores)
   
   # Identify outliers using IQR method
@@ -467,9 +467,12 @@ calculate_kurtosis <- function(x) {
 #'
 #' @return List with test results
 test_normality <- function(x) {
-  if (length(x) < 3) {
+  x <- x[is.finite(x)]
+  # Shapiro-Wilk is undefined for fewer than 3 values or constant scores.
+  if (length(x) < 3 || diff(range(x)) == 0) {
     return(list(
       test = "insufficient_data",
+      statistic = NA,
       p_value = NA,
       is_normal = NA
     ))
@@ -480,15 +483,13 @@ test_normality <- function(x) {
     test_result <- shapiro.test(x)
     test_name <- "shapiro_wilk"
   } else {
-    # Use Anderson-Darling test for larger samples
-    # Note: This would require the nortest package
-    # For now, use a simple approach
+    # shapiro.test() accepts at most 5000 values
     test_result <- list(
       statistic = NA,
       p.value = NA
     )
-    test_name <- "large_sample_approximation"
-    warning("Large sample size: normality test approximated")
+    test_name <- "not_computed"
+    warning("Normality test not computed: Shapiro-Wilk accepts at most 5000 values")
   }
   
   list(
@@ -1254,12 +1255,21 @@ print.spatial_evaluation <- function(x, ...) {
 
 #' Generate comprehensive diagnostic report
 #'
+#' Summarizes a selection, its failures and its quality. Every diagnostic is
+#' computed from the supplied objects; a check that cannot be computed is
+#' reported as `"not_assessed"` or `NA`.
+#'
 #' @param selection_results Selection results object
 #' @param original_sites Original inaccessible sites data
 #' @param processing_info Processing information and parameters
 #' @param include_visualizations Logical, whether to include visualization functions
 #'
-#' @return Comprehensive diagnostic report object
+#' @return A `diagnostic_report` object: a list with `summary`,
+#'   `failure_analysis`, `performance_metrics`, `quality_assessment`,
+#'   `recommendations` and `detailed_diagnostics`. In `detailed_diagnostics`,
+#'   `data_quality_checks` reports missing values and invalid coordinates
+#'   (`"passed"`, `"failed"` or `"not_assessed"`, with any `issues` found), and
+#'   `statistical_tests` holds a Shapiro-Wilk test of the similarity scores.
 #' @export
 generate_diagnostic_report <- function(selection_results,
                                      original_sites = NULL,
@@ -1286,8 +1296,7 @@ generate_diagnostic_report <- function(selection_results,
   # Analyze failures
   report$failure_analysis <- analyze_selection_failures(
     selection_results, 
-    original_sites,
-    processing_info
+    original_sites
   )
   
   # Calculate performance metrics
@@ -1302,8 +1311,7 @@ generate_diagnostic_report <- function(selection_results,
   # Generate recommendations
   report$recommendations <- generate_improvement_recommendations(
     report$failure_analysis,
-    report$quality_assessment,
-    processing_info
+    report$quality_assessment
   )
   
   # Add detailed diagnostics
@@ -1358,16 +1366,13 @@ generate_summary_section <- function(selection_results, original_sites) {
 #'
 #' @param selection_results Selection results object
 #' @param original_sites Original sites data
-#' @param processing_info Processing information
 #'
 #' @return List with failure analysis
-analyze_selection_failures <- function(selection_results, original_sites, 
-                                      processing_info) {
+analyze_selection_failures <- function(selection_results, original_sites) {
   # Initialize failure analysis
   failure_analysis <- list(
     failed_sites = data.frame(),
-    failure_reasons = character(0),
-    failure_patterns = list(),
+    failure_reasons = integer(0),
     spatial_failure_analysis = list()
   )
   
@@ -1385,16 +1390,9 @@ analyze_selection_failures <- function(selection_results, original_sites,
         original_sites
       )
       
-      # Identify failure patterns
-      failure_patterns <- identify_failure_patterns(
-        failed_sites,
-        processing_info
-      )
-      
       failure_analysis <- list(
         failed_sites = failed_sites,
         failure_reasons = failure_reasons,
-        failure_patterns = failure_patterns,
         spatial_failure_analysis = spatial_failure_analysis,
         failure_rate = nrow(failed_sites) / 
           (nrow(failed_sites) + nrow(selection_results$alternative_sites))
@@ -1462,12 +1460,6 @@ assess_overall_quality <- function(selection_results) {
     quality_scores$similarity_quality <- rate_similarity_quality(similarity_mean)
   }
   
-  # Spatial quality
-  if (!is.null(selection_results$quality_metrics$spatial_metrics)) {
-    spatial_metrics <- selection_results$quality_metrics$spatial_metrics
-    quality_scores$spatial_quality <- rate_spatial_quality(spatial_metrics)
-  }
-  
   # Success rate quality
   if (!is.null(selection_results$quality_metrics$success_rate)) {
     success_rate <- selection_results$quality_metrics$success_rate
@@ -1493,69 +1485,51 @@ assess_overall_quality <- function(selection_results) {
 
 #' Generate improvement recommendations
 #'
+#' Recommendations follow from the recorded failure reasons and the quality
+#' ratings, so a selection without problems receives none.
+#'
 #' @param failure_analysis Failure analysis results
 #' @param quality_assessment Quality assessment results
-#' @param processing_info Processing information
 #'
-#' @return List with recommendations
-generate_improvement_recommendations <- function(failure_analysis, 
-                                               quality_assessment,
-                                               processing_info) {
-  recommendations <- list(
-    high_priority = character(0),
-    medium_priority = character(0),
-    low_priority = character(0),
-    parameter_adjustments = list(),
-    algorithm_suggestions = character(0)
+#' @return List with character vectors `high_priority` and `medium_priority`
+generate_improvement_recommendations <- function(failure_analysis,
+                                               quality_assessment) {
+  high_priority <- character(0)
+  medium_priority <- character(0)
+
+  # Advice for each reason recorded by process_single_site_optimized()
+  advice <- c(
+    "No candidate sites found in buffer" =
+      "Increase buffer_distance or check that the raster covers these sites",
+    "No environmental data at the original site" =
+      "Check raster coverage and missing values at these sites",
+    "No candidates meet similarity threshold" =
+      "Increase buffer_distance or lower the similarity threshold",
+    "No candidates meet the minimum distance to existing sites" =
+      "Increase buffer_distance or reduce the minimum distance"
   )
-  
-  # Analyze failure patterns for recommendations
-  if (length(failure_analysis$failure_reasons) > 0) {
-    failure_recommendations <- generate_failure_based_recommendations(
-      failure_analysis
-    )
-    recommendations$high_priority <- c(
-      recommendations$high_priority,
-      failure_recommendations$high_priority
-    )
-    recommendations$medium_priority <- c(
-      recommendations$medium_priority,
-      failure_recommendations$medium_priority
+  reasons <- failure_analysis$failure_reasons
+  for (reason in names(reasons)) {
+    action <- if (reason %in% names(advice)) {
+      advice[[reason]]
+    } else {
+      "Review the recorded failure reasons and processing errors"
+    }
+    high_priority <- c(high_priority, sprintf(
+      "%s (%d failed: %s)", action, as.integer(reasons[[reason]]), reason
+    ))
+  }
+
+  # Ratings of 1 and 2 are "very poor" and "poor"
+  similarity_rating <- quality_assessment$individual_scores$similarity_quality
+  if (isTRUE(similarity_rating <= 2)) {
+    medium_priority <- c(
+      medium_priority,
+      "Mean similarity is low: widen the search or review the covariates used"
     )
   }
-  
-  # Analyze quality issues for recommendations
-  if (!is.null(quality_assessment$individual_scores)) {
-    quality_recommendations <- generate_quality_based_recommendations(
-      quality_assessment
-    )
-    recommendations$medium_priority <- c(
-      recommendations$medium_priority,
-      quality_recommendations$medium_priority
-    )
-    recommendations$low_priority <- c(
-      recommendations$low_priority,
-      quality_recommendations$low_priority
-    )
-  }
-  
-  # Generate parameter adjustment suggestions
-  if (!is.null(processing_info$algorithm_parameters)) {
-    recommendations$parameter_adjustments <- suggest_parameter_adjustments(
-      processing_info$algorithm_parameters,
-      failure_analysis,
-      quality_assessment
-    )
-  }
-  
-  # Generate algorithm suggestions
-  recommendations$algorithm_suggestions <- suggest_algorithm_improvements(
-    failure_analysis,
-    quality_assessment,
-    processing_info
-  )
-  
-  recommendations
+
+  list(high_priority = high_priority, medium_priority = medium_priority)
 }
 
 #' Compile detailed diagnostics information
@@ -1564,12 +1538,12 @@ generate_improvement_recommendations <- function(failure_analysis,
 #' @param original_sites Original sites data
 #' @param processing_info Processing information
 #'
-#' @return List with detailed diagnostics
+#' @return List with data quality checks, statistical tests and any supplied
+#'   validation results
 compile_detailed_diagnostics <- function(selection_results, original_sites, 
                                         processing_info) {
   detailed_diagnostics <- list(
     data_quality_checks = list(),
-    algorithm_diagnostics = list(),
     statistical_tests = list(),
     validation_results = list()
   )
@@ -1580,18 +1554,11 @@ compile_detailed_diagnostics <- function(selection_results, original_sites,
     original_sites
   )
   
-  # Algorithm-specific diagnostics
-  if (!is.null(processing_info$algorithm_parameters)) {
-    detailed_diagnostics$algorithm_diagnostics <- perform_algorithm_diagnostics(
-      processing_info$algorithm_parameters,
-      selection_results
-    )
-  }
-  
   # Statistical validation tests
-  detailed_diagnostics$statistical_tests <- perform_statistical_tests(
-    selection_results,
-    original_sites
+  detailed_diagnostics$statistical_tests <- list(
+    normality_test = test_normality(
+      selection_results$alternative_sites$similarity_score
+    )
   )
   
   # Cross-validation results if available
@@ -1616,7 +1583,7 @@ categorize_failure_reasons <- function(failed_sites) {
   }
   
   failure_counts <- table(failed_sites$failure_reason)
-  as.vector(failure_counts)
+  stats::setNames(as.vector(failure_counts), names(failure_counts))
 }
 
 #' Analyze spatial patterns of failures
@@ -1627,7 +1594,7 @@ categorize_failure_reasons <- function(failed_sites) {
 #' @return List with spatial failure analysis
 analyze_spatial_failure_patterns <- function(failed_sites, original_sites) {
   if (nrow(failed_sites) == 0 || is.null(original_sites)) {
-    return(list(spatial_clustering = NA, failure_hotspots = data.frame()))
+    return(list(spatial_clustering = NA))
   }
   
   # Check if failures are spatially clustered
@@ -1640,57 +1607,11 @@ analyze_spatial_failure_patterns <- function(failed_sites, original_sites) {
     } else {
       spatial_clustering <- "insufficient_data"
     }
-    
-    # Identify failure hotspots (areas with high failure density)
-    failure_hotspots <- identify_failure_hotspots(failure_coords)
   } else {
     spatial_clustering <- "no_coordinates"
-    failure_hotspots <- data.frame()
   }
   
-  list(
-    spatial_clustering = spatial_clustering,
-    failure_hotspots = failure_hotspots
-  )
-}
-
-#' Identify failure patterns
-#'
-#' @param failed_sites Data frame with failed sites
-#' @param processing_info Processing information
-#'
-#' @return List with identified patterns
-identify_failure_patterns <- function(failed_sites, processing_info) {
-  patterns <- list(
-    temporal_patterns = list(),
-    parameter_correlations = list(),
-    environmental_correlations = list()
-  )
-  
-  # Look for temporal patterns if timestamp available
-  if ("timestamp" %in% names(failed_sites)) {
-    patterns$temporal_patterns <- analyze_temporal_failure_patterns(
-      failed_sites$timestamp
-    )
-  }
-  
-  # Look for correlations with processing parameters
-  if (!is.null(processing_info$algorithm_parameters)) {
-    patterns$parameter_correlations <- analyze_parameter_failure_correlations(
-      failed_sites,
-      processing_info$algorithm_parameters
-    )
-  }
-  
-  # Look for environmental correlations
-  if (any(grepl("env_", names(failed_sites)))) {
-    env_cols <- names(failed_sites)[grepl("env_", names(failed_sites))]
-    patterns$environmental_correlations <- analyze_environmental_failure_correlations(
-      failed_sites[env_cols]
-    )
-  }
-  
-  patterns
+  list(spatial_clustering = spatial_clustering)
 }
 
 #' Calculate algorithm efficiency metrics
@@ -1748,30 +1669,6 @@ rate_similarity_quality <- function(similarity_mean) {
   }
 }
 
-#' Rate spatial quality
-#'
-#' @param spatial_metrics Spatial quality metrics
-#'
-#' @return Numeric quality rating (1-5)
-rate_spatial_quality <- function(spatial_metrics) {
-  if (is.null(spatial_metrics) || length(spatial_metrics) == 0) return(NA)
-  
-  # Simple rating based on available metrics
-  # This would be more sophisticated in practice
-  if (!is.null(spatial_metrics$mean_distance) && 
-      !is.na(spatial_metrics$mean_distance)) {
-    if (spatial_metrics$mean_distance > 1000) {
-      4  # Good distribution
-    } else if (spatial_metrics$mean_distance > 500) {
-      3  # Acceptable
-    } else {
-      2  # Poor (too clustered)
-    }
-  } else {
-    3  # Default acceptable rating
-  }
-}
-
 #' Rate success rate quality
 #'
 #' @param success_rate Success rate value
@@ -1826,11 +1723,6 @@ summarize_quality_assessment <- function(quality_scores, overall_rating) {
   if (!is.null(quality_scores$similarity_quality)) {
     sim_rating <- rate_overall_quality(quality_scores$similarity_quality)
     summary_parts <- c(summary_parts, paste("Similarity:", sim_rating))
-  }
-  
-  if (!is.null(quality_scores$spatial_quality)) {
-    spatial_rating <- rate_overall_quality(quality_scores$spatial_quality)
-    summary_parts <- c(summary_parts, paste("Spatial:", spatial_rating))
   }
   
   if (!is.null(quality_scores$success_rate_quality)) {
@@ -1918,85 +1810,64 @@ create_visualization_functions <- function() {
   )
 }
 
-# Placeholder functions for complex analyses
-# ============================================================================
-
-identify_failure_hotspots <- function(failure_coords) {
-  # Simplified implementation - would use more sophisticated clustering
-  data.frame(
-    hotspot_id = integer(0),
-    center_x = numeric(0),
-    center_y = numeric(0),
-    failure_count = integer(0)
-  )
-}
-
-analyze_temporal_failure_patterns <- function(timestamps) {
-  list(
-    pattern_detected = FALSE,
-    pattern_type = "none"
-  )
-}
-
-analyze_parameter_failure_correlations <- function(failed_sites, parameters) {
-  list(
-    correlations = list(),
-    significant_factors = character(0)
-  )
-}
-
-analyze_environmental_failure_correlations <- function(env_data) {
-  list(
-    correlations = list(),
-    problematic_variables = character(0)
-  )
-}
-
-generate_failure_based_recommendations <- function(failure_analysis) {
-  list(
-    high_priority = c("Review algorithm parameters", "Check data quality"),
-    medium_priority = c("Consider alternative algorithms")
-  )
-}
-
-generate_quality_based_recommendations <- function(quality_assessment) {
-  list(
-    medium_priority = c("Optimize similarity thresholds"),
-    low_priority = c("Fine-tune spatial parameters")
-  )
-}
-
-suggest_parameter_adjustments <- function(parameters, failure_analysis, quality_assessment) {
-  list(
-    buffer_distance = "Consider increasing buffer distance",
-    similarity_threshold = "Consider lowering similarity threshold"
-  )
-}
-
-suggest_algorithm_improvements <- function(failure_analysis, quality_assessment, processing_info) {
-  c("Consider using ensemble methods", "Implement adaptive parameter tuning")
-}
-
+#' Check the sites in a selection for missing values and invalid coordinates
+#'
+#' @param selection_results Selection results object
+#' @param original_sites Original sites data (optional)
+#'
+#' @return List with `missing_values_check` and `coordinate_validity_check`
+#'   (`"passed"`, `"failed"` or `"not_assessed"`) and a character vector of
+#'   `issues`
 perform_data_quality_checks <- function(selection_results, original_sites) {
-  list(
-    missing_values_check = "passed",
-    coordinate_validity_check = "passed",
-    environmental_data_check = "passed"
+  tables <- list(
+    "alternative sites" = selection_results$alternative_sites,
+    "original sites" = original_sites
   )
-}
+  tables <- Filter(function(sites) !is.null(sites) && nrow(sites) > 0, tables)
+  if (length(tables) == 0) {
+    return(list(
+      missing_values_check = "not_assessed",
+      coordinate_validity_check = "not_assessed",
+      issues = character(0)
+    ))
+  }
 
-perform_algorithm_diagnostics <- function(parameters, selection_results) {
-  list(
-    parameter_validity = "valid",
-    convergence_status = "converged",
-    optimization_efficiency = "acceptable"
-  )
-}
+  missing_issues <- character(0)
+  coordinate_issues <- character(0)
+  for (label in names(tables)) {
+    sites <- tables[[label]]
 
-perform_statistical_tests <- function(selection_results, original_sites) {
+    columns <- intersect(
+      c("x", "y", "similarity_score", "composite_score"), names(sites)
+    )
+    n_missing <- sum(!stats::complete.cases(sites[columns]))
+    if (n_missing > 0) {
+      missing_issues <- c(missing_issues, sprintf(
+        "%d of %d %s have missing values", n_missing, nrow(sites), label
+      ))
+    }
+
+    if (!all(c("x", "y") %in% names(sites)) ||
+        !is.numeric(sites$x) || !is.numeric(sites$y)) {
+      coordinate_issues <- c(coordinate_issues, sprintf(
+        "%s need numeric 'x' and 'y' columns", label
+      ))
+    } else {
+      n_invalid <- sum(!is.finite(sites$x) | !is.finite(sites$y))
+      if (n_invalid > 0) {
+        coordinate_issues <- c(coordinate_issues, sprintf(
+          "%d of %d %s have non-finite coordinates",
+          n_invalid, nrow(sites), label
+        ))
+      }
+    }
+  }
+
+  status <- function(issues) if (length(issues) > 0) "failed" else "passed"
   list(
-    normality_test = list(test = "shapiro", p_value = 0.05, result = "normal"),
-    spatial_randomness_test = list(test = "clark_evans", p_value = 0.1, result = "random")
+    missing_values_check = status(missing_issues),
+    coordinate_validity_check = status(coordinate_issues),
+    issues = c(missing_issues, coordinate_issues)
   )
 }
 
@@ -2018,12 +1889,16 @@ print.diagnostic_report <- function(x, ...) {
     cat("\nFailures detected:", sum(x$failure_analysis$failure_reasons), "\n")
   }
   
-  cat("\nRecommendations:\n")
-  if (length(x$recommendations$high_priority) > 0) {
-    cat("  High priority:", length(x$recommendations$high_priority), "items\n")
+  if (length(x$detailed_diagnostics$data_quality_checks$issues) > 0) {
+    cat("\nData issues:\n")
+    cat(paste0("  - ", x$detailed_diagnostics$data_quality_checks$issues, "\n"),
+        sep = "")
   }
-  if (length(x$recommendations$medium_priority) > 0) {
-    cat("  Medium priority:", length(x$recommendations$medium_priority), "items\n")
+  
+  recommendations <- unlist(x$recommendations, use.names = FALSE)
+  if (length(recommendations) > 0) {
+    cat("\nRecommendations:\n")
+    cat(paste0("  - ", recommendations, "\n"), sep = "")
   }
   
   cat("\nGenerated:", format(x$summary$processing_timestamp), "\n")
