@@ -1,4 +1,4 @@
-# geoPick (development version)
+# geoPick 1.3.0
 
 ## Documentation
 
