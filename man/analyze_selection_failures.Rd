@@ -4,14 +4,12 @@
 \alias{analyze_selection_failures}
 \title{Analyze selection failures in detail}
 \usage{
-analyze_selection_failures(selection_results, original_sites, processing_info)
+analyze_selection_failures(selection_results, original_sites)
 }
 \arguments{
 \item{selection_results}{Selection results object}
 
 \item{original_sites}{Original sites data}
-
-\item{processing_info}{Processing information}
 }
 \value{
 List with failure analysis
