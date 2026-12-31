@@ -4,19 +4,22 @@
 \alias{load_example_datasets}
 \title{Load Example Datasets}
 \usage{
-load_example_datasets(env = .GlobalEnv)
+load_example_datasets(env = new.env(parent = emptyenv()))
 }
 \arguments{
-\item{env}{Environment to load datasets into (default: global environment)}
+\item{env}{Environment to load the datasets into. By default, a new
+environment, so nothing in your workspace changes.}
+}
+\value{
+The environment holding the datasets, invisibly
 }
 \description{
-Convenience function to load all example datasets at once.
-This creates the datasets in the global environment.
+Convenience function to create all example datasets at once. After
+\code{library(geoPick)}, the same datasets are also available by name.
 }
 \examples{
 # Load all example datasets
-load_example_datasets()
-
-# Check what was loaded
-ls(pattern = "sites|environmental|config")
+datasets <- load_example_datasets()
+ls(datasets)
+head(datasets$test_sites)
 }

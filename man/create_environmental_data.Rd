@@ -7,7 +7,8 @@
 create_environmental_data(seed = 12345)
 }
 \arguments{
-\item{seed}{Random seed for reproducible data generation}
+\item{seed}{Random seed for reproducible data generation, or \code{NULL} to use
+the current random number state}
 }
 \value{
 A list with environmental variables and coordinates

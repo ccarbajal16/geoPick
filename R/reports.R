@@ -11,7 +11,7 @@
 generate_performance_comparison_report <- function(validation_results, 
                                                  output_file = NULL) {
   
-  cat("=== Generating Performance Comparison Report ===\n")
+  inform("=== Generating Performance Comparison Report ===\n")
   
   # Initialize report
   report_lines <- character(0)
@@ -199,10 +199,10 @@ generate_performance_comparison_report <- function(validation_results,
   # Save report if output file specified
   if (!is.null(output_file)) {
     writeLines(report_lines, output_file)
-    cat("Report saved to:", output_file, "\n")
+    inform("Report saved to:", output_file, "\n")
   }
   
-  cat("Performance comparison report generated successfully!\n")
+  inform("Performance comparison report generated successfully!\n")
   
   # Return report as character vector
   report_lines
@@ -411,9 +411,11 @@ print_performance_summary <- function(validation_results) {
 #' Export validation results to CSV
 #'
 #' @param validation_results Validation results
-#' @param output_dir Directory to save CSV files
+#' @param output_dir Directory to save CSV files, created if needed
+#'
+#' @return No return value, called to write the CSV files
 #' @export
-export_validation_results_csv <- function(validation_results, output_dir = ".") {
+export_validation_results_csv <- function(validation_results, output_dir) {
   
   if (!dir.exists(output_dir)) {
     dir.create(output_dir, recursive = TRUE)
@@ -456,5 +458,5 @@ export_validation_results_csv <- function(validation_results, output_dir = ".") 
            file.path(output_dir, "improvement_data.csv"),
            row.names = FALSE)
   
-  cat("Validation results exported to CSV files in:", output_dir, "\n")
+  inform("Validation results exported to CSV files in:", output_dir, "\n")
 }

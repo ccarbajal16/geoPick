@@ -73,7 +73,7 @@ test_that("recommendations and ratings follow from the results", {
 test_that("reports advise on failures recorded by the optimizer", {
   # A site outside the raster exercises the optimizer's own failure strings.
   sites <- data.frame(x = c(200, 5000), y = c(200, 5000))
-  capture.output(
+  suppressMessages(
     result <- optimize_alternative_sites(sites, example_raster(),
                                          buffer_distance = 60)
   )

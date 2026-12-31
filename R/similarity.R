@@ -468,13 +468,13 @@ compute_mahalanobis_distance <- function(target_values, candidate_values,
   }
   
   # Handle singular covariance matrix by adding small regularization
-  tryCatch({
-    inv_cov <- solve(covariance_matrix)
+  inv_cov <- tryCatch({
+    solve(covariance_matrix)
   }, error = function(e) {
     # Add regularization to diagonal
     reg_cov <- covariance_matrix + diag(1e-6, nrow(covariance_matrix))
-    inv_cov <<- solve(reg_cov)
     warning("Singular covariance matrix detected, added regularization")
+    solve(reg_cov)
   })
   
   # Calculate Mahalanobis distance for each candidate
