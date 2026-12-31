@@ -23,3 +23,5 @@
 ^\.github$
 ^CODE_OF_CONDUCT\.md$
 ^CONTRIBUTING\.md$
+^blog$
+^data-raw$
