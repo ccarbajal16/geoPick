@@ -75,25 +75,25 @@ profiling_results <- profile_optimization_performance(
 cat("Performance Profiling Results:\n")
 #> Performance Profiling Results:
 cat("- Main function time:", round(profiling_results$main_function$mean_time, 2), "seconds\n")
-#> - Main function time: 0.1 seconds
+#> - Main function time: 0.06 seconds
 
 if (!is.null(profiling_results$candidate_extraction$mean_time) &&
     !is.na(profiling_results$candidate_extraction$mean_time)) {
   cat("- Candidate extraction:", round(profiling_results$candidate_extraction$mean_time, 3), "seconds\n")
 }
-#> - Candidate extraction: 0.005 seconds
+#> - Candidate extraction: 0.003 seconds
 
 if (!is.null(profiling_results$similarity_calculation$mean_time) &&
     !is.na(profiling_results$similarity_calculation$mean_time)) {
   cat("- Similarity calculation:", round(profiling_results$similarity_calculation$mean_time, 3), "seconds\n")
 }
-#> - Similarity calculation: 0.003 seconds
+#> - Similarity calculation: 0.002 seconds
 
 if (!is.null(profiling_results$spatial_optimization$mean_time) &&
     !is.na(profiling_results$spatial_optimization$mean_time)) {
   cat("- Spatial optimization:", round(profiling_results$spatial_optimization$mean_time, 3), "seconds\n")
 }
-#> - Spatial optimization: 0.01 seconds
+#> - Spatial optimization: 0.006 seconds
 ```
 
 ### Analyzing Performance Recommendations
@@ -334,7 +334,7 @@ system.time({
   )
 })
 #>    user  system elapsed 
-#>   0.002   0.000   0.001
+#>   0.002   0.001   0.001
 
 # Fast method timing
 system.time({
@@ -403,7 +403,7 @@ system.time({
   )
 })
 #>    user  system elapsed 
-#>  17.789   0.039  17.830
+#>   9.539   0.013   9.553
 
 cat("Fast spatial optimization completed\n")
 #> Fast spatial optimization completed
@@ -833,7 +833,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] terra_1.9-67       geoPick_1.2.0.9000
+#> [1] terra_1.9-67  geoPick_1.3.0
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] cli_3.6.6         knitr_1.53        rlang_1.3.0       xfun_0.64        

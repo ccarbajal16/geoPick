@@ -84,5 +84,5 @@ print(results)
 #> Alternative sites found: 5 
 #> Success rate: 100 %
 #> Mean similarity score: 0.89 
-#> Processing time: 0.08 seconds
+#> Processing time: 0.05 seconds
 ```

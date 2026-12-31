@@ -50,7 +50,7 @@ results <- suppressMessages(
 status <- export_results_for_integration(
   results, file.path(tempdir(), "geoPick_sites"), export_formats = "csv"
 )
-#> Exporting results to: /tmp/Rtmpkjp5UI/geoPick_sites
+#> Exporting results to: /tmp/RtmpgWeNqF/geoPick_sites
 #> Export formats: csv
 #> Exported csv format successfully
 #> Export complete. Files created: 2

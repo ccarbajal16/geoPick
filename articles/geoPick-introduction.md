@@ -103,7 +103,7 @@ results <- optimize_alternative_sites(
 
 # View results summary
 cat("Processing time:", round(results$processing_info$processing_time, 2), "seconds\n")
-#> Processing time: 0.22 seconds
+#> Processing time: 0.12 seconds
 cat("Success rate:", round(results$quality_metrics$success_rate * 100, 1), "%\n")
 #> Success rate: 33.3 %
 cat("Alternative sites found:", nrow(results$alternative_sites), "\n")
@@ -558,7 +558,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] terra_1.9-67       geoPick_1.2.0.9000
+#> [1] terra_1.9-67  geoPick_1.3.0
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] cli_3.6.6         knitr_1.53        rlang_1.3.0       xfun_0.64        

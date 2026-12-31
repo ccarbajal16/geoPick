@@ -120,7 +120,7 @@ print_performance_summary(validation_results)
 #> Overall Assessment: SUCCESSFUL 
 #> 
 #> Key Improvements:
-#>   Processing Speed: 11.9 % faster
+#>   Processing Speed: 18 % faster
 #>   Success Rate: 0 % better
 #>   Similarity Quality: 0.3 % better
 #>   Overall Quality: 0.2 % better

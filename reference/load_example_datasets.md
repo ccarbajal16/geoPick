@@ -1,7 +1,7 @@
 # Load Example Datasets
 
 Convenience function to create all example datasets at once. After
-[`library(geoPick)`](https://ccarbajal16.github.io/geoPick), the same
+[`library(geoPick)`](https://ccarbajal16.github.io/geoPick/), the same
 datasets are also available by name.
 
 ## Usage

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">geoPick</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,15 +41,15 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="geopick-development-version">geoPick (development version)<a class="anchor" aria-label="anchor" href="#geopick-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.3.0" id="geopick-130">geoPick 1.3.0<a class="anchor" aria-label="anchor" href="#geopick-130"></a></h2>
 <div class="section level3">
-<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<h3 id="documentation-1-3-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-3-0"></a></h3>
 <ul><li>Most main functions now have runnable examples, and every exported function documents its return value.</li>
 <li>
 <code><a href="../reference/optimize_spatial_selection.html">optimize_spatial_selection()</a></code> with the genetic algorithm runs faster, with the same results.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="workspace-files-and-console-output-development-version">Workspace, files and console output<a class="anchor" aria-label="anchor" href="#workspace-files-and-console-output-development-version"></a></h3>
+<h3 id="workspace-files-and-console-output-1-3-0">Workspace, files and console output<a class="anchor" aria-label="anchor" href="#workspace-files-and-console-output-1-3-0"></a></h3>
 <ul><li>geoPick no longer writes to the global environment. <code><a href="../reference/load_example_datasets.html">load_example_datasets()</a></code> now returns a new environment with the datasets; use <code>load_example_datasets(env = globalenv())</code> for the previous behaviour. <code><a href="../reference/compute_mahalanobis_distance.html">compute_mahalanobis_distance()</a></code> no longer creates <code>inv_cov</code> in the workspace when the covariance matrix is singular.</li>
 <li>Removed <code>enable_early_termination()</code>, <code>disable_early_termination()</code> and <code>check_user_interrupt()</code>, which never stopped a run. Interrupt R as usual, with Esc or Ctrl+C.</li>
 <li>
@@ -61,7 +61,7 @@
 <code><a href="../reference/monitor_memory_usage.html">monitor_memory_usage()</a></code> and <code><a href="../reference/get_memory_usage.html">get_memory_usage()</a></code> report the memory of the R process on Windows, where the former always gave 100 MB. Memory is <code>NA</code> when the system does not report it.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="diagnostic-reports-development-version">Diagnostic reports<a class="anchor" aria-label="anchor" href="#diagnostic-reports-development-version"></a></h3>
+<h3 id="diagnostic-reports-1-3-0">Diagnostic reports<a class="anchor" aria-label="anchor" href="#diagnostic-reports-1-3-0"></a></h3>
 <ul><li>
 <code><a href="../reference/generate_diagnostic_report.html">generate_diagnostic_report()</a></code> no longer returns fixed values as if they were results. Missing values and coordinates are now checked, normality of the similarity scores is tested with Shapiro-Wilk, and recommendations depend on the recorded failures and low similarity.</li>
 <li>Diagnostics that were never computed have been removed from the report: <code>algorithm_diagnostics</code>, <code>failure_patterns</code>, <code>failure_hotspots</code>, the environmental data check, the spatial randomness test, and the parameter and algorithm suggestions. For spatial patterns, use <code><a href="../reference/evaluate_spatial_distribution.html">evaluate_spatial_distribution()</a></code>.</li>

@@ -169,7 +169,7 @@ results_advanced <- optimize_alternative_sites(
 cat("Advanced optimization completed!\n")
 #> Advanced optimization completed!
 cat("Processing time:", round(results_advanced$processing_info$processing_time, 2), "seconds\n")
-#> Processing time: 0.3 seconds
+#> Processing time: 0.18 seconds
 cat("Success rate:", round(results_advanced$quality_metrics$success_rate * 100, 1), "%\n")
 #> Success rate: 12.5 %
 cat("Alternative sites found:", nrow(results_advanced$alternative_sites), "\n")
@@ -436,8 +436,8 @@ cat("Algorithm Comparison:\n")
 print(comparison_df)
 #>                Method Time_sec Spatial_Score
 #> 1              random     0.00         0.057
-#> 2 simulated_annealing     0.02         0.549
-#> 3             genetic     1.30         0.777
+#> 2 simulated_annealing     0.01         0.549
+#> 3             genetic     0.73         0.777
 ```
 
 ## Handling Complex Constraints
@@ -701,7 +701,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] terra_1.9-67       geoPick_1.2.0.9000
+#> [1] terra_1.9-67  geoPick_1.3.0
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] cli_3.6.6         knitr_1.53        rlang_1.3.0       xfun_0.64        
