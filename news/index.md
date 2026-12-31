@@ -2,6 +2,37 @@
 
 ## geoPick (development version)
 
+### Workspace, files and console output
+
+- geoPick no longer writes to the global environment.
+  [`load_example_datasets()`](https://ccarbajal16.github.io/geoPick/reference/load_example_datasets.md)
+  now returns a new environment with the datasets; use
+  `load_example_datasets(env = globalenv())` for the previous behaviour.
+  [`compute_mahalanobis_distance()`](https://ccarbajal16.github.io/geoPick/reference/compute_mahalanobis_distance.md)
+  no longer creates `inv_cov` in the workspace when the covariance
+  matrix is singular.
+- Removed `enable_early_termination()`, `disable_early_termination()`
+  and `check_user_interrupt()`, which never stopped a run. Interrupt R
+  as usual, with Esc or Ctrl+C.
+- [`export_results_for_integration()`](https://ccarbajal16.github.io/geoPick/reference/export_results_for_integration.md)
+  and
+  [`export_validation_results_csv()`](https://ccarbajal16.github.io/geoPick/reference/export_validation_results_csv.md)
+  now require a path instead of writing to the working directory. Failed
+  exports give a warning and are listed in `export_errors`. The
+  “shapefile” format, which never worked, is no longer documented.
+- Progress output uses messages, so
+  [`suppressMessages()`](https://rdrr.io/r/base/message.html) silences
+  it.
+- [`create_environmental_data()`](https://ccarbajal16.github.io/geoPick/reference/create_environmental_data.md)
+  and
+  [`create_test_environmental_data()`](https://ccarbajal16.github.io/geoPick/reference/create_test_environmental_data.md)
+  accept `seed = NULL` to leave the random number state alone.
+- [`monitor_memory_usage()`](https://ccarbajal16.github.io/geoPick/reference/monitor_memory_usage.md)
+  and
+  [`get_memory_usage()`](https://ccarbajal16.github.io/geoPick/reference/get_memory_usage.md)
+  report the memory of the R process on Windows, where the former always
+  gave 100 MB. Memory is `NA` when the system does not report it.
+
 ### Diagnostic reports
 
 - [`generate_diagnostic_report()`](https://ccarbajal16.github.io/geoPick/reference/generate_diagnostic_report.md)

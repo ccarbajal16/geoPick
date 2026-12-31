@@ -147,39 +147,37 @@ sites. Used for spatial optimization to maintain good distribution patterns.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">results</span> <span class="op">&lt;-</span> <span class="fu">optimize_alternative_sites</span><span class="op">(</span><span class="va">sites</span>, <span class="va">r</span>, <span class="va">config</span>, buffer_distance <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> === Progress Tracking Initialized ===</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Total sites to process: 3 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Start time: 2026-12-31 05:48:30 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> === Optimized Alternative Sites Selection ===</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Processing 3 inaccessible sites</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Buffer distance: 50 map units</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Environmental layers: 1 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Analyzing problem characteristics for adaptive optimization...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Similarity method: mahalanobis </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Selection strategy: weighted_sum </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Similarity threshold: 0.8 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 
- [==================================================]  100.0% (3/3)  | Success: 100.0%  | Elapsed: 00:00 | ETA: 00:00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> === PROCESSING COMPLETE ===</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> === PROCESSING SUMMARY ===</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Total sites: 3 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Completed: 3 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Successful: 3 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Failed: 0 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Success rate: 100.0% </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Total time: 00:00 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Avg time per site: 0.034 seconds </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Status: COMPLETED</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ========================</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> === OPTIMIZATION COMPLETE ===</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Processing time: 0.14 seconds</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Success rate: 100 %</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> === Progress Tracking Initialized ===</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Total sites to process: 3</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Start time: 2026-12-31 06:15:05</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> === Optimized Alternative Sites Selection ===</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Processing 3 inaccessible sites</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Buffer distance: 50 map units</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Environmental layers: 1</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Analyzing problem characteristics for adaptive optimization...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Similarity method: mahalanobis</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Selection strategy: weighted_sum</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Similarity threshold: 0.8</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 
+ [==================================================]  100.0% (3/3)  | Success: 100.0%  | Elapsed: 00:00</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  | ETA: 00:00</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> === PROCESSING COMPLETE ===</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> === PROCESSING SUMMARY ===</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Total sites: 3</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Completed: 3</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Successful: 3</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Failed: 0</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Success rate: 100.0%</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Total time: 00:00</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Avg time per site: 0.034 seconds</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Status: COMPLETED</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ========================</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> === OPTIMIZATION COMPLETE ===</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Processing time: 0.15 seconds</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Success rate: 100 %</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="va">results</span><span class="op">$</span><span class="va">alternative_sites</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          x        y similarity_score spatial_score accessibility_score</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 142.7155 103.6793        0.8619872           0.5                   1</span>

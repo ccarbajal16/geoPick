@@ -177,41 +177,10 @@ practice, you would load real raster data:</p>
 <span>  raster_data <span class="op">=</span> <span class="va">raster_data</span>,</span>
 <span>  buffer_distance <span class="op">=</span> <span class="fl">75</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
-<span><span class="co">#&gt; Total sites to process: 6 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-31 05:49:48 </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
-<span><span class="co">#&gt; Processing 6 inaccessible sites</span></span>
-<span><span class="co">#&gt; Buffer distance: 75 map units</span></span>
-<span><span class="co">#&gt; Environmental layers: 5 </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Analyzing problem characteristics for adaptive optimization...</span></span>
-<span><span class="co">#&gt; Similarity method: euclidean </span></span>
-<span><span class="co">#&gt; Selection strategy: weighted_sum </span></span>
-<span><span class="co">#&gt; Similarity threshold: 0.8 </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  [==================================================]  100.0% (6/6)  | Success:  33.3%  | Elapsed: 00:00 | ETA: 00:00</span></span>
-<span><span class="co">#&gt; === PROCESSING COMPLETE ===</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; === PROCESSING SUMMARY ===</span></span>
-<span><span class="co">#&gt; Total sites: 6 </span></span>
-<span><span class="co">#&gt; Completed: 6 </span></span>
-<span><span class="co">#&gt; Successful: 2 </span></span>
-<span><span class="co">#&gt; Failed: 4 </span></span>
-<span><span class="co">#&gt; Success rate: 33.3% </span></span>
-<span><span class="co">#&gt; Total time: 00:00 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.019 seconds </span></span>
-<span><span class="co">#&gt; Status: COMPLETED</span></span>
-<span><span class="co">#&gt; ========================</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 0.16 seconds</span></span>
-<span><span class="co">#&gt; Success rate: 33.3 %</span></span>
 <span></span>
 <span><span class="co"># View results summary</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Processing time:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">results</span><span class="op">$</span><span class="va">processing_info</span><span class="op">$</span><span class="va">processing_time</span>, <span class="fl">2</span><span class="op">)</span>, <span class="st">"seconds\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Processing time: 0.16 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 0.2 seconds</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Success rate:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">results</span><span class="op">$</span><span class="va">quality_metrics</span><span class="op">$</span><span class="va">success_rate</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span>, <span class="st">"%\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Success rate: 33.3 %</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Alternative sites found:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/dimensions.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">results</span><span class="op">$</span><span class="va">alternative_sites</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
@@ -327,37 +296,6 @@ alternative sites (blue triangles)
 <span>  config <span class="op">=</span> <span class="va">config</span>,</span>
 <span>  buffer_distance <span class="op">=</span> <span class="fl">100</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
-<span><span class="co">#&gt; Total sites to process: 6 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-31 05:49:48 </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
-<span><span class="co">#&gt; Processing 6 inaccessible sites</span></span>
-<span><span class="co">#&gt; Buffer distance: 100 map units</span></span>
-<span><span class="co">#&gt; Environmental layers: 5 </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Analyzing problem characteristics for adaptive optimization...</span></span>
-<span><span class="co">#&gt; Similarity method: euclidean </span></span>
-<span><span class="co">#&gt; Selection strategy: weighted_sum </span></span>
-<span><span class="co">#&gt; Similarity threshold: 0.8 </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  [==================================================]  100.0% (6/6)  | Success:  66.7%  | Elapsed: 00:00 | ETA: 00:00</span></span>
-<span><span class="co">#&gt; === PROCESSING COMPLETE ===</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; === PROCESSING SUMMARY ===</span></span>
-<span><span class="co">#&gt; Total sites: 6 </span></span>
-<span><span class="co">#&gt; Completed: 6 </span></span>
-<span><span class="co">#&gt; Successful: 4 </span></span>
-<span><span class="co">#&gt; Failed: 2 </span></span>
-<span><span class="co">#&gt; Success rate: 66.7% </span></span>
-<span><span class="co">#&gt; Total time: 00:00 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.009 seconds </span></span>
-<span><span class="co">#&gt; Status: COMPLETED</span></span>
-<span><span class="co">#&gt; ========================</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 0.07 seconds</span></span>
-<span><span class="co">#&gt; Success rate: 66.7 %</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Custom optimization completed!\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Custom optimization completed!</span></span>
@@ -431,38 +369,7 @@ alternative sites (blue triangles)
 <span>  raster_data <span class="op">=</span> <span class="va">raster_data</span>,</span>
 <span>  config <span class="op">=</span> <span class="va">config</span>,</span>
 <span>  buffer_distance <span class="op">=</span> <span class="fl">80</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
-<span><span class="co">#&gt; Total sites to process: 3 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-31 05:49:48 </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
-<span><span class="co">#&gt; Processing 3 inaccessible sites</span></span>
-<span><span class="co">#&gt; Buffer distance: 80 map units</span></span>
-<span><span class="co">#&gt; Environmental layers: 5 </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Analyzing problem characteristics for adaptive optimization...</span></span>
-<span><span class="co">#&gt; Similarity method: euclidean </span></span>
-<span><span class="co">#&gt; Selection strategy: weighted_sum </span></span>
-<span><span class="co">#&gt; Similarity threshold: 0.8 </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  [==================================================]  100.0% (3/3)  | Success:  33.3%  | Elapsed: 00:00 | ETA: 00:00</span></span>
-<span><span class="co">#&gt; === PROCESSING COMPLETE ===</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; === PROCESSING SUMMARY ===</span></span>
-<span><span class="co">#&gt; Total sites: 3 </span></span>
-<span><span class="co">#&gt; Completed: 3 </span></span>
-<span><span class="co">#&gt; Successful: 1 </span></span>
-<span><span class="co">#&gt; Failed: 2 </span></span>
-<span><span class="co">#&gt; Success rate: 33.3% </span></span>
-<span><span class="co">#&gt; Total time: 00:00 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.010 seconds </span></span>
-<span><span class="co">#&gt; Status: COMPLETED</span></span>
-<span><span class="co">#&gt; ========================</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 0.04 seconds</span></span>
-<span><span class="co">#&gt; Success rate: 33.3 %</span></span></code></pre></div>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="spatial-optimization">Spatial Optimization<a class="anchor" aria-label="anchor" href="#spatial-optimization"></a>
@@ -508,38 +415,7 @@ alternative sites (blue triangles)
 <span>  config <span class="op">=</span> <span class="va">config_constrained</span>,</span>
 <span>  buffer_distance <span class="op">=</span> <span class="fl">90</span>,</span>
 <span>  existing_sites <span class="op">=</span> <span class="va">existing_sites</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; === Progress Tracking Initialized ===</span></span>
-<span><span class="co">#&gt; Total sites to process: 4 </span></span>
-<span><span class="co">#&gt; Start time: 2026-12-31 05:49:49 </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; === Optimized Alternative Sites Selection ===</span></span>
-<span><span class="co">#&gt; Processing 4 inaccessible sites</span></span>
-<span><span class="co">#&gt; Buffer distance: 90 map units</span></span>
-<span><span class="co">#&gt; Environmental layers: 5 </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Analyzing problem characteristics for adaptive optimization...</span></span>
-<span><span class="co">#&gt; Similarity method: euclidean </span></span>
-<span><span class="co">#&gt; Selection strategy: weighted_sum </span></span>
-<span><span class="co">#&gt; Similarity threshold: 0.8 </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  [==================================================]  100.0% (4/4)  | Success:  25.0%  | Elapsed: 00:00 | ETA: 00:00</span></span>
-<span><span class="co">#&gt; === PROCESSING COMPLETE ===</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; === PROCESSING SUMMARY ===</span></span>
-<span><span class="co">#&gt; Total sites: 4 </span></span>
-<span><span class="co">#&gt; Completed: 4 </span></span>
-<span><span class="co">#&gt; Successful: 1 </span></span>
-<span><span class="co">#&gt; Failed: 3 </span></span>
-<span><span class="co">#&gt; Success rate: 25.0% </span></span>
-<span><span class="co">#&gt; Total time: 00:00 </span></span>
-<span><span class="co">#&gt; Avg time per site: 0.012 seconds </span></span>
-<span><span class="co">#&gt; Status: COMPLETED</span></span>
-<span><span class="co">#&gt; ========================</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; === OPTIMIZATION COMPLETE ===</span></span>
-<span><span class="co">#&gt; Processing time: 0.06 seconds</span></span>
-<span><span class="co">#&gt; Success rate: 25 %</span></span></code></pre></div>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">

@@ -14,7 +14,8 @@ create_test_environmental_data(seed = 12345)
 
 - seed:
 
-  Random seed for reproducible data generation
+  Random seed for reproducible data generation, or `NULL` to use the
+  current random number state
 
 ## Value
 

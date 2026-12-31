@@ -100,41 +100,10 @@ results <- optimize_alternative_sites(
   raster_data = raster_data,
   buffer_distance = 75
 )
-#> === Progress Tracking Initialized ===
-#> Total sites to process: 6 
-#> Start time: 2026-12-31 05:49:48 
-#> 
-#> === Optimized Alternative Sites Selection ===
-#> Processing 6 inaccessible sites
-#> Buffer distance: 75 map units
-#> Environmental layers: 5 
-#> 
-#> Analyzing problem characteristics for adaptive optimization...
-#> Similarity method: euclidean 
-#> Selection strategy: weighted_sum 
-#> Similarity threshold: 0.8 
-#> 
-#>  [==================================================]  100.0% (6/6)  | Success:  33.3%  | Elapsed: 00:00 | ETA: 00:00
-#> === PROCESSING COMPLETE ===
-#> 
-#> === PROCESSING SUMMARY ===
-#> Total sites: 6 
-#> Completed: 6 
-#> Successful: 2 
-#> Failed: 4 
-#> Success rate: 33.3% 
-#> Total time: 00:00 
-#> Avg time per site: 0.019 seconds 
-#> Status: COMPLETED
-#> ========================
-#> 
-#> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.16 seconds
-#> Success rate: 33.3 %
 
 # View results summary
 cat("Processing time:", round(results$processing_info$processing_time, 2), "seconds\n")
-#> Processing time: 0.16 seconds
+#> Processing time: 0.2 seconds
 cat("Success rate:", round(results$quality_metrics$success_rate * 100, 1), "%\n")
 #> Success rate: 33.3 %
 cat("Alternative sites found:", nrow(results$alternative_sites), "\n")
@@ -258,37 +227,6 @@ results_custom <- optimize_alternative_sites(
   config = config,
   buffer_distance = 100
 )
-#> === Progress Tracking Initialized ===
-#> Total sites to process: 6 
-#> Start time: 2026-12-31 05:49:48 
-#> 
-#> === Optimized Alternative Sites Selection ===
-#> Processing 6 inaccessible sites
-#> Buffer distance: 100 map units
-#> Environmental layers: 5 
-#> 
-#> Analyzing problem characteristics for adaptive optimization...
-#> Similarity method: euclidean 
-#> Selection strategy: weighted_sum 
-#> Similarity threshold: 0.8 
-#> 
-#>  [==================================================]  100.0% (6/6)  | Success:  66.7%  | Elapsed: 00:00 | ETA: 00:00
-#> === PROCESSING COMPLETE ===
-#> 
-#> === PROCESSING SUMMARY ===
-#> Total sites: 6 
-#> Completed: 6 
-#> Successful: 4 
-#> Failed: 2 
-#> Success rate: 66.7% 
-#> Total time: 00:00 
-#> Avg time per site: 0.009 seconds 
-#> Status: COMPLETED
-#> ========================
-#> 
-#> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.07 seconds
-#> Success rate: 66.7 %
 
 cat("Custom optimization completed!\n")
 #> Custom optimization completed!
@@ -363,37 +301,6 @@ results_weighted <- optimize_alternative_sites(
   config = config,
   buffer_distance = 80
 )
-#> === Progress Tracking Initialized ===
-#> Total sites to process: 3 
-#> Start time: 2026-12-31 05:49:48 
-#> 
-#> === Optimized Alternative Sites Selection ===
-#> Processing 3 inaccessible sites
-#> Buffer distance: 80 map units
-#> Environmental layers: 5 
-#> 
-#> Analyzing problem characteristics for adaptive optimization...
-#> Similarity method: euclidean 
-#> Selection strategy: weighted_sum 
-#> Similarity threshold: 0.8 
-#> 
-#>  [==================================================]  100.0% (3/3)  | Success:  33.3%  | Elapsed: 00:00 | ETA: 00:00
-#> === PROCESSING COMPLETE ===
-#> 
-#> === PROCESSING SUMMARY ===
-#> Total sites: 3 
-#> Completed: 3 
-#> Successful: 1 
-#> Failed: 2 
-#> Success rate: 33.3% 
-#> Total time: 00:00 
-#> Avg time per site: 0.010 seconds 
-#> Status: COMPLETED
-#> ========================
-#> 
-#> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.04 seconds
-#> Success rate: 33.3 %
 ```
 
 ## Spatial Optimization
@@ -443,37 +350,6 @@ results_constrained <- optimize_alternative_sites(
   buffer_distance = 90,
   existing_sites = existing_sites
 )
-#> === Progress Tracking Initialized ===
-#> Total sites to process: 4 
-#> Start time: 2026-12-31 05:49:49 
-#> 
-#> === Optimized Alternative Sites Selection ===
-#> Processing 4 inaccessible sites
-#> Buffer distance: 90 map units
-#> Environmental layers: 5 
-#> 
-#> Analyzing problem characteristics for adaptive optimization...
-#> Similarity method: euclidean 
-#> Selection strategy: weighted_sum 
-#> Similarity threshold: 0.8 
-#> 
-#>  [==================================================]  100.0% (4/4)  | Success:  25.0%  | Elapsed: 00:00 | ETA: 00:00
-#> === PROCESSING COMPLETE ===
-#> 
-#> === PROCESSING SUMMARY ===
-#> Total sites: 4 
-#> Completed: 4 
-#> Successful: 1 
-#> Failed: 3 
-#> Success rate: 25.0% 
-#> Total time: 00:00 
-#> Avg time per site: 0.012 seconds 
-#> Status: COMPLETED
-#> ========================
-#> 
-#> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.06 seconds
-#> Success rate: 25 %
 ```
 
 ## Quality Assessment

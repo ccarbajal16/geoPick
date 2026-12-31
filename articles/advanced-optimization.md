@@ -165,42 +165,11 @@ results_advanced <- optimize_alternative_sites(
   buffer_distance = 120,
   existing_sites = existing_sites
 )
-#> === Progress Tracking Initialized ===
-#> Total sites to process: 8 
-#> Start time: 2026-12-31 05:49:34 
-#> 
-#> === Optimized Alternative Sites Selection ===
-#> Processing 8 inaccessible sites
-#> Buffer distance: 120 map units
-#> Environmental layers: 8 
-#> 
-#> Analyzing problem characteristics for adaptive optimization...
-#> Similarity method: gower 
-#> Selection strategy: pareto_optimal 
-#> Similarity threshold: 0.75 
-#> 
-#>  [==================================================]  100.0% (8/8)  | Success:  12.5%  | Elapsed: 00:00 | ETA: 00:00
-#> === PROCESSING COMPLETE ===
-#> 
-#> === PROCESSING SUMMARY ===
-#> Total sites: 8 
-#> Completed: 8 
-#> Successful: 1 
-#> Failed: 7 
-#> Success rate: 12.5% 
-#> Total time: 00:00 
-#> Avg time per site: 0.024 seconds 
-#> Status: COMPLETED
-#> ========================
-#> 
-#> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.24 seconds
-#> Success rate: 12.5 %
 
 cat("Advanced optimization completed!\n")
 #> Advanced optimization completed!
 cat("Processing time:", round(results_advanced$processing_info$processing_time, 2), "seconds\n")
-#> Processing time: 0.24 seconds
+#> Processing time: 0.27 seconds
 cat("Success rate:", round(results_advanced$quality_metrics$success_rate * 100, 1), "%\n")
 #> Success rate: 12.5 %
 cat("Alternative sites found:", nrow(results_advanced$alternative_sites), "\n")
@@ -392,136 +361,9 @@ for (i in seq_along(thresholds)) {
   }
 }
 #> Testing threshold 0.6 ...
-#> === Progress Tracking Initialized ===
-#> Total sites to process: 5 
-#> Start time: 2026-12-31 05:49:34 
-#> 
-#> === Optimized Alternative Sites Selection ===
-#> Processing 5 inaccessible sites
-#> Buffer distance: 120 map units
-#> Environmental layers: 8 
-#> 
-#> Analyzing problem characteristics for adaptive optimization...
-#> Similarity method: gower 
-#> Selection strategy: pareto_optimal 
-#> Similarity threshold: 0.6 
-#> 
-#>  [==================================================]  100.0% (5/5)  | Success: 100.0%  | Elapsed: 00:00 | ETA: 00:00
-#> === PROCESSING COMPLETE ===
-#> 
-#> === PROCESSING SUMMARY ===
-#> Total sites: 5 
-#> Completed: 5 
-#> Successful: 5 
-#> Failed: 0 
-#> Success rate: 100.0% 
-#> Total time: 00:00 
-#> Avg time per site: 0.026 seconds 
-#> Status: COMPLETED
-#> ========================
-#> 
-#> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.16 seconds
-#> Success rate: 100 %
-#> 
 #> Testing threshold 0.7 ...
-#> === Progress Tracking Initialized ===
-#> Total sites to process: 5 
-#> Start time: 2026-12-31 05:49:34 
-#> 
-#> === Optimized Alternative Sites Selection ===
-#> Processing 5 inaccessible sites
-#> Buffer distance: 120 map units
-#> Environmental layers: 8 
-#> 
-#> Analyzing problem characteristics for adaptive optimization...
-#> Similarity method: gower 
-#> Selection strategy: pareto_optimal 
-#> Similarity threshold: 0.7 
-#> 
-#>  [==================================================]  100.0% (5/5)  | Success: 100.0%  | Elapsed: 00:00 | ETA: 00:00
-#> === PROCESSING COMPLETE ===
-#> 
-#> === PROCESSING SUMMARY ===
-#> Total sites: 5 
-#> Completed: 5 
-#> Successful: 5 
-#> Failed: 0 
-#> Success rate: 100.0% 
-#> Total time: 00:00 
-#> Avg time per site: 0.017 seconds 
-#> Status: COMPLETED
-#> ========================
-#> 
-#> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.09 seconds
-#> Success rate: 100 %
-#> 
 #> Testing threshold 0.8 ...
-#> === Progress Tracking Initialized ===
-#> Total sites to process: 5 
-#> Start time: 2026-12-31 05:49:34 
-#> 
-#> === Optimized Alternative Sites Selection ===
-#> Processing 5 inaccessible sites
-#> Buffer distance: 120 map units
-#> Environmental layers: 8 
-#> 
-#> Analyzing problem characteristics for adaptive optimization...
-#> Similarity method: gower 
-#> Selection strategy: pareto_optimal 
-#> Similarity threshold: 0.8 
-#> 
-#>  [==================================================]  100.0% (5/5)  | Success:   0.0%  | Elapsed: 00:00 | ETA: 00:00
-#> === PROCESSING COMPLETE ===
-#> 
-#> === PROCESSING SUMMARY ===
-#> Total sites: 5 
-#> Completed: 5 
-#> Successful: 0 
-#> Failed: 5 
-#> Success rate: 0.0% 
-#> Total time: 00:00 
-#> Avg time per site: 0.012 seconds 
-#> Status: COMPLETED
-#> ========================
-#> 
-#> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.08 seconds
-#> Success rate: 0 %
-#> 
 #> Testing threshold 0.9 ...
-#> === Progress Tracking Initialized ===
-#> Total sites to process: 5 
-#> Start time: 2026-12-31 05:49:35 
-#> 
-#> === Optimized Alternative Sites Selection ===
-#> Processing 5 inaccessible sites
-#> Buffer distance: 120 map units
-#> Environmental layers: 8 
-#> 
-#> Analyzing problem characteristics for adaptive optimization...
-#> Similarity method: gower 
-#> Selection strategy: pareto_optimal 
-#> Similarity threshold: 0.9 
-#> 
-#>  [==================================================]  100.0% (5/5)  | Success:   0.0%  | Elapsed: 00:00 | ETA: 00:00
-#> === PROCESSING COMPLETE ===
-#> 
-#> === PROCESSING SUMMARY ===
-#> Total sites: 5 
-#> Completed: 5 
-#> Successful: 0 
-#> Failed: 5 
-#> Success rate: 0.0% 
-#> Total time: 00:00 
-#> Avg time per site: 0.013 seconds 
-#> Status: COMPLETED
-#> ========================
-#> 
-#> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.08 seconds
-#> Success rate: 0 %
 
 # Create sensitivity summary
 sensitivity_df <- do.call(rbind, lapply(sensitivity_results, function(x) {
@@ -595,7 +437,7 @@ print(comparison_df)
 #>                Method Time_sec Spatial_Score
 #> 1              random     0.00         0.057
 #> 2 simulated_annealing     0.02         0.549
-#> 3             genetic     3.36         0.777
+#> 3             genetic     3.75         0.777
 ```
 
 ## Handling Complex Constraints
@@ -652,37 +494,6 @@ results_constrained <- optimize_alternative_sites(
   buffer_distance = 100,
   existing_sites = existing_sites
 )
-#> === Progress Tracking Initialized ===
-#> Total sites to process: 5 
-#> Start time: 2026-12-31 05:49:38 
-#> 
-#> === Optimized Alternative Sites Selection ===
-#> Processing 5 inaccessible sites
-#> Buffer distance: 100 map units
-#> Environmental layers: 8 
-#> 
-#> Analyzing problem characteristics for adaptive optimization...
-#> Similarity method: gower 
-#> Selection strategy: pareto_optimal 
-#> Similarity threshold: 0.75 
-#> 
-#>  [==================================================]  100.0% (5/5)  | Success:   0.0%  | Elapsed: 00:00 | ETA: 00:00
-#> === PROCESSING COMPLETE ===
-#> 
-#> === PROCESSING SUMMARY ===
-#> Total sites: 5 
-#> Completed: 5 
-#> Successful: 0 
-#> Failed: 5 
-#> Success rate: 0.0% 
-#> Total time: 00:00 
-#> Avg time per site: 0.012 seconds 
-#> Status: COMPLETED
-#> ========================
-#> 
-#> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.07 seconds
-#> Success rate: 0 %
 
 cat("Constrained optimization completed!\n")
 #> Constrained optimization completed!

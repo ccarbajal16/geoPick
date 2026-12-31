@@ -43,6 +43,18 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="geopick-development-version">geoPick (development version)<a class="anchor" aria-label="anchor" href="#geopick-development-version"></a></h2>
 <div class="section level3">
+<h3 id="workspace-files-and-console-output-development-version">Workspace, files and console output<a class="anchor" aria-label="anchor" href="#workspace-files-and-console-output-development-version"></a></h3>
+<ul><li>geoPick no longer writes to the global environment. <code><a href="../reference/load_example_datasets.html">load_example_datasets()</a></code> now returns a new environment with the datasets; use <code>load_example_datasets(env = globalenv())</code> for the previous behaviour. <code><a href="../reference/compute_mahalanobis_distance.html">compute_mahalanobis_distance()</a></code> no longer creates <code>inv_cov</code> in the workspace when the covariance matrix is singular.</li>
+<li>Removed <code>enable_early_termination()</code>, <code>disable_early_termination()</code> and <code>check_user_interrupt()</code>, which never stopped a run. Interrupt R as usual, with Esc or Ctrl+C.</li>
+<li>
+<code><a href="../reference/export_results_for_integration.html">export_results_for_integration()</a></code> and <code><a href="../reference/export_validation_results_csv.html">export_validation_results_csv()</a></code> now require a path instead of writing to the working directory. Failed exports give a warning and are listed in <code>export_errors</code>. The “shapefile” format, which never worked, is no longer documented.</li>
+<li>Progress output uses messages, so <code><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressMessages()</a></code> silences it.</li>
+<li>
+<code><a href="../reference/create_environmental_data.html">create_environmental_data()</a></code> and <code><a href="../reference/create_test_environmental_data.html">create_test_environmental_data()</a></code> accept <code>seed = NULL</code> to leave the random number state alone.</li>
+<li>
+<code><a href="../reference/monitor_memory_usage.html">monitor_memory_usage()</a></code> and <code><a href="../reference/get_memory_usage.html">get_memory_usage()</a></code> report the memory of the R process on Windows, where the former always gave 100 MB. Memory is <code>NA</code> when the system does not report it.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="diagnostic-reports-development-version">Diagnostic reports<a class="anchor" aria-label="anchor" href="#diagnostic-reports-development-version"></a></h3>
 <ul><li>
 <code><a href="../reference/generate_diagnostic_report.html">generate_diagnostic_report()</a></code> no longer returns fixed values as if they were results. Missing values and coordinates are now checked, normality of the similarity scores is tested with Shapiro-Wilk, and recommendations depend on the recorded failures and low similarity.</li>

@@ -10,4 +10,5 @@ get_memory_usage()
 
 ## Value
 
-Memory usage in megabytes
+Memory usage of the R process in megabytes, or `NA` if the operating
+system does not report it

@@ -448,8 +448,6 @@ All remaining help topics
   : Check convergence criteria for genetic algorithm
 - [`check_sa_convergence()`](https://ccarbajal16.github.io/geoPick/reference/check_sa_convergence.md)
   : Check convergence criteria for simulated annealing
-- [`check_user_interrupt()`](https://ccarbajal16.github.io/geoPick/reference/check_user_interrupt.md)
-  : Check for user interruption
 - [`cleanup_parallel_processing()`](https://ccarbajal16.github.io/geoPick/reference/cleanup_parallel_processing.md)
   : Clean up parallel processing resources
 - [`compare_performance_metrics()`](https://ccarbajal16.github.io/geoPick/reference/compare_performance_metrics.md)
@@ -542,14 +540,10 @@ All remaining help topics
   : Detect spatial clusters using simple density approach
 - [`detect_spatial_overlap()`](https://ccarbajal16.github.io/geoPick/reference/detect_spatial_overlap.md)
   : Detect and prevent spatial overlap between site selections
-- [`disable_early_termination()`](https://ccarbajal16.github.io/geoPick/reference/disable_early_termination.md)
-  : Disable early termination handling
 - [`display_progress()`](https://ccarbajal16.github.io/geoPick/reference/display_progress.md)
   : Display current progress
 - [`ecssr_design()`](https://ccarbajal16.github.io/geoPick/reference/ecssr_design.md)
   : Adapt a sampling design using environmental and spatial constraints
-- [`enable_early_termination()`](https://ccarbajal16.github.io/geoPick/reference/enable_early_termination.md)
-  : Enable early termination handling
 - [`encode_categorical_variables()`](https://ccarbajal16.github.io/geoPick/reference/encode_categorical_variables.md)
   : Encode categorical variables for distance calculations
 - [`enforce_minimum_distance()`](https://ccarbajal16.github.io/geoPick/reference/enforce_minimum_distance.md)

@@ -113,36 +113,34 @@ config <- create_optimization_config(
 set.seed(42)
 results <- optimize_alternative_sites(sites, r, config, buffer_distance = 50)
 #> === Progress Tracking Initialized ===
-#> Total sites to process: 3 
-#> Start time: 2026-12-31 05:48:30 
-#> 
+#> Total sites to process: 3
+#> Start time: 2026-12-31 06:15:05
 #> === Optimized Alternative Sites Selection ===
 #> Processing 3 inaccessible sites
 #> Buffer distance: 50 map units
-#> Environmental layers: 1 
-#> 
+#> Environmental layers: 1
 #> Analyzing problem characteristics for adaptive optimization...
-#> Similarity method: mahalanobis 
-#> Selection strategy: weighted_sum 
-#> Similarity threshold: 0.8 
+#> Similarity method: mahalanobis
+#> Selection strategy: weighted_sum
+#> Similarity threshold: 0.8
 #> 
+ [==================================================]  100.0% (3/3)  | Success: 100.0%  | Elapsed: 00:00
+#>  | ETA: 00:00
 #> 
- [==================================================]  100.0% (3/3)  | Success: 100.0%  | Elapsed: 00:00 | ETA: 00:00
 #> === PROCESSING COMPLETE ===
 #> 
 #> === PROCESSING SUMMARY ===
-#> Total sites: 3 
-#> Completed: 3 
-#> Successful: 3 
-#> Failed: 0 
-#> Success rate: 100.0% 
-#> Total time: 00:00 
-#> Avg time per site: 0.034 seconds 
+#> Total sites: 3
+#> Completed: 3
+#> Successful: 3
+#> Failed: 0
+#> Success rate: 100.0%
+#> Total time: 00:00
+#> Avg time per site: 0.034 seconds
 #> Status: COMPLETED
 #> ========================
-#> 
 #> === OPTIMIZATION COMPLETE ===
-#> Processing time: 0.14 seconds
+#> Processing time: 0.15 seconds
 #> Success rate: 100 %
 #> 
 results$alternative_sites

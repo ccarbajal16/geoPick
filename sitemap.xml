@@ -75,7 +75,6 @@
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/categorize_failure_reasons.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/check_ga_convergence.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/check_sa_convergence.html</loc></url>
-<url><loc>https://ccarbajal16.github.io/geoPick/reference/check_user_interrupt.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/cleanup_parallel_processing.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/compare_performance_metrics.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/compare_quality_metrics.html</loc></url>
@@ -122,10 +121,8 @@
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/detect_categorical_variables.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/detect_spatial_clusters.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/detect_spatial_overlap.html</loc></url>
-<url><loc>https://ccarbajal16.github.io/geoPick/reference/disable_early_termination.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/display_progress.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/ecssr_design.html</loc></url>
-<url><loc>https://ccarbajal16.github.io/geoPick/reference/enable_early_termination.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/encode_categorical_variables.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/enforce_minimum_distance.html</loc></url>
 <url><loc>https://ccarbajal16.github.io/geoPick/reference/environmental_data.html</loc></url>
