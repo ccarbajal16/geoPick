@@ -44,6 +44,4 @@ LazyData: true
 Roxygen: list(markdown = TRUE)
 Language: en-US
 Classification/MSC: 62P12, 62H30, 90C29
-Keywords: spatial-optimization, environmental-sampling, site-selection,
-    multi-criteria-decision-making, similarity-metrics
 Config/roxygen2/version: 8.1.2

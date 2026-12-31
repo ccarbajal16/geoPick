@@ -7,12 +7,15 @@ This is a new submission.
 * Local: Ubuntu 24.04, R 4.6.2
 * GitHub Actions: Ubuntu (R devel, release and oldrel-1), Windows (release)
   and macOS (release)
-* win-builder: pending, to be completed before submission
+* win-builder: Windows Server 2022 (R devel)
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes, apart from the note expected for a new
-submission.
+0 errors | 0 warnings | 1 note
+
+* This is a new submission.
+* The words reported as possibly misspelled in DESCRIPTION (Gelatt, Gower and
+  Vecchi) are the surnames of the authors of the cited methods.
 
 ## Comments
 

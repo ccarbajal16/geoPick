@@ -59,7 +59,7 @@ and multi-criteria decision making to ensure high-quality replacement sites.
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://ccarbajal16.github.io/geoPick}
+  \item \url{https://ccarbajal16.github.io/geoPick/}
   \item \url{https://github.com/ccarbajal16/geoPick}
   \item Report bugs at \url{https://github.com/ccarbajal16/geoPick/issues}
 }
