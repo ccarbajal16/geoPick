@@ -89,7 +89,7 @@ results <- optimize_alternative_sites(
 cat("Optimization completed:\n")
 #> Optimization completed:
 cat("- Processing time:", round(results$processing_info$processing_time, 2), "seconds\n")
-#> - Processing time: 0.27 seconds
+#> - Processing time: 0.31 seconds
 cat("- Success rate:", round(results$quality_metrics$success_rate * 100, 1), "%\n")
 #> - Success rate: 50 %
 cat("- Alternatives found:", nrow(results$alternative_sites), "\n")
@@ -344,9 +344,9 @@ cat("\nPerformance Improvements:\n")
 #> 
 #> Performance Improvements:
 cat("- Processing time improvement:", round(perf$processing_time$improvement_percent, 1), "%\n")
-#> - Processing time improvement: -15.5 %
+#> - Processing time improvement: -11.6 %
 cat("- Speedup factor:", round(perf$processing_time$speedup_factor, 2), "x\n")
-#> - Speedup factor: 0.87 x
+#> - Speedup factor: 0.9 x
 cat("- Success rate improvement:", round(perf$success_rate$improvement_percent, 1), "%\n")
 #> - Success rate improvement: 0 %
 
@@ -385,7 +385,7 @@ if (!is.null(sig_tests$processing_time)) {
     significance <- if (p_val < 0.001) "***" else if (p_val < 0.01) "**" else if (p_val < 0.05) "*" else "ns"
     cat("- Processing time improvement: p =", round(p_val, 4), significance, "\n")
 }
-#> - Processing time improvement: p = 0.9911 ns
+#> - Processing time improvement: p = 0.9753 ns
 
 if (!is.null(sig_tests$similarity_scores)) {
     p_val <- sig_tests$similarity_scores$p.value
@@ -662,7 +662,7 @@ if (exists("validation_results")) {
 }
 #> PERFORMANCE METRICS TABLE:
 #>                      Metric Baseline Optimized Improvement
-#> 1 Processing Time (seconds)    0.070     0.080     -15.5 %
+#> 1 Processing Time (seconds)    0.070     0.080     -11.6 %
 #> 2          Success Rate (%)   93.300    93.300         0 %
 #> 3          Similarity Score    0.876     0.873      -0.4 %
 #> 4             Spatial Score    0.500     0.500         0 %
@@ -744,7 +744,7 @@ cat("CROSS-VALIDATION RESULTS:\n")
 print(cv_summary)
 #>   Fold N_Sites Success_Rate Mean_Similarity Time_sec
 #> 1    1       3         33.3           0.805     0.05
-#> 2    2       3         33.3           0.803     0.05
+#> 2    2       3         33.3           0.803     0.08
 #> 3    3       3         33.3           0.855     0.05
 
 # Calculate overall statistics
@@ -756,7 +756,7 @@ cat("- Mean success rate:", round(mean(cv_summary$Success_Rate), 1), "%\n")
 cat("- Mean similarity:", round(mean(cv_summary$Mean_Similarity), 3), "\n")
 #> - Mean similarity: 0.821
 cat("- Mean processing time:", round(mean(cv_summary$Time_sec), 2), "seconds\n")
-#> - Mean processing time: 0.05 seconds
+#> - Mean processing time: 0.06 seconds
 cat("- Success rate SD:", round(sd(cv_summary$Success_Rate), 1), "%\n")
 #> - Success rate SD: 0 %
 ```

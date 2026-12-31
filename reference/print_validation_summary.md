@@ -13,3 +13,7 @@ print_validation_summary(validation_analysis)
 - validation_analysis:
 
   Validation analysis results
+
+## Value
+
+No return value, called to report the summary as messages

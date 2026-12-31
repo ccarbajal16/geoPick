@@ -65,7 +65,8 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Performance Optimization for Large Datasets</h1>
-                        <h4 data-toc-skip class="author">Your Name</h4>
+                        <h4 data-toc-skip class="author">Carlos
+Carbajal</h4>
             
             <h4 data-toc-skip class="date">2026-12-31</h4>
       
@@ -149,7 +150,7 @@ performance concepts:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Performance Profiling Results:\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Performance Profiling Results:</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"- Main function time:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">profiling_results</span><span class="op">$</span><span class="va">main_function</span><span class="op">$</span><span class="va">mean_time</span>, <span class="fl">2</span><span class="op">)</span>, <span class="st">"seconds\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; - Main function time: 0.09 seconds</span></span>
+<span><span class="co">#&gt; - Main function time: 0.1 seconds</span></span>
 <span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NULL.html" class="external-link">is.null</a></span><span class="op">(</span><span class="va">profiling_results</span><span class="op">$</span><span class="va">candidate_extraction</span><span class="op">$</span><span class="va">mean_time</span><span class="op">)</span> <span class="op">&amp;&amp;</span></span>
 <span>    <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">profiling_results</span><span class="op">$</span><span class="va">candidate_extraction</span><span class="op">$</span><span class="va">mean_time</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
@@ -167,7 +168,7 @@ performance concepts:</p>
 <span>    <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">profiling_results</span><span class="op">$</span><span class="va">spatial_optimization</span><span class="op">$</span><span class="va">mean_time</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"- Spatial optimization:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">profiling_results</span><span class="op">$</span><span class="va">spatial_optimization</span><span class="op">$</span><span class="va">mean_time</span>, <span class="fl">3</span><span class="op">)</span>, <span class="st">"seconds\n"</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span><span class="co">#&gt; - Spatial optimization: 0.008 seconds</span></span></code></pre></div>
+<span><span class="co">#&gt; - Spatial optimization: 0.01 seconds</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="analyzing-performance-recommendations">Analyzing Performance Recommendations<a class="anchor" aria-label="anchor" href="#analyzing-performance-recommendations"></a>
@@ -407,7 +408,7 @@ performance concepts:</p>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.001   0.000   0.001</span></span>
+<span><span class="co">#&gt;   0.002   0.000   0.001</span></span>
 <span></span>
 <span><span class="co"># Fast method timing</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="op">{</span></span>
@@ -418,7 +419,7 @@ performance concepts:</p>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;       0       0       0</span></span>
+<span><span class="co">#&gt;   0.000   0.000   0.001</span></span>
 <span></span>
 <span><span class="co"># Check correlation between methods</span></span>
 <span><span class="va">correlation</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">standard_scores</span>, <span class="va">fast_scores</span><span class="op">)</span></span>
@@ -476,7 +477,7 @@ performance concepts:</p>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;  59.108   0.017  59.128</span></span>
+<span><span class="co">#&gt;  17.789   0.039  17.830</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Fast spatial optimization completed\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Fast spatial optimization completed</span></span>
@@ -638,8 +639,8 @@ performance concepts:</p>
 <span>  raster_data <span class="op">=</span> <span class="va">raster_data</span>,</span>
 <span>  config <span class="op">=</span> <span class="va">optimized_config</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Initial memory usage: 310.3 MB</span></span>
-<span><span class="co">#&gt; Final memory usage: 310.3 MB</span></span>
+<span><span class="co">#&gt; Initial memory usage: 312.4 MB</span></span>
+<span><span class="co">#&gt; Final memory usage: 312.4 MB</span></span>
 <span><span class="co">#&gt; Memory increase: 0 MB</span></span></code></pre></div>
 </div>
 <div class="section level3">

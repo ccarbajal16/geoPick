@@ -18,3 +18,7 @@ summary(object, ...)
 - ...:
 
   Additional arguments
+
+## Value
+
+No return value, called to print a summary

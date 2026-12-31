@@ -49,3 +49,18 @@ simulated_annealing_optimizer(
 ## Value
 
 List with optimized site selection and optimization details
+
+## Examples
+
+``` r
+set.seed(1)
+candidates <- data.frame(x = runif(30, 0, 100), y = runif(30, 0, 100))
+result <- simulated_annealing_optimizer(candidates, n_select = 4,
+                                        max_iterations = 100)
+result$selected_sites
+#>           x        y
+#> 6  89.83897 66.84667
+#> 28 38.23880 51.86343
+#> 7  94.46753 79.42399
+#> 2  37.21239 59.95658
+```

@@ -41,3 +41,27 @@ A `diagnostic_report` object: a list with `summary`, `failure_analysis`,
 reports missing values and invalid coordinates (`"passed"`, `"failed"`
 or `"not_assessed"`, with any `issues` found), and `statistical_tests`
 holds a Shapiro-Wilk test of the similarity scores.
+
+## Examples
+
+``` r
+sites <- data.frame(x = c(100, 200, 300), y = c(100, 200, 300))
+r <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 400,
+                 ymin = 0, ymax = 400, crs = "EPSG:32618")
+r <- terra::setValues(r, seq_len(terra::ncell(r)))
+results <- suppressMessages(
+  optimize_alternative_sites(sites, r, buffer_distance = 50)
+)
+generate_diagnostic_report(results, sites)
+#> Diagnostic Report
+#> =================
+#> Summary:
+#>   Original sites: 3 
+#>   Alternative sites found: 3 
+#>   Success rate: 100 %
+#>   Mean similarity: 0.86 
+#> 
+#> Overall Quality: excellent 
+#> 
+#> Generated: 2026-12-31 06:45:44 
+```

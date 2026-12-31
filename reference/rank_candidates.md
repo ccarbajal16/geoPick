@@ -21,3 +21,10 @@ rank_candidates(composite_scores, tie_breaking = "random")
 ## Value
 
 Vector of ranks (1 = best)
+
+## Examples
+
+``` r
+rank_candidates(c(0.7, 0.9, 0.8), tie_breaking = "first")
+#> [1] 3 1 2
+```

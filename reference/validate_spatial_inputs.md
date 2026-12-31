@@ -35,3 +35,7 @@ validate_spatial_inputs(
 - optimization_method:
 
   Optimization method
+
+## Value
+
+No return value, called to stop on invalid inputs

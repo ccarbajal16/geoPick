@@ -75,7 +75,7 @@ profiling_results <- profile_optimization_performance(
 cat("Performance Profiling Results:\n")
 #> Performance Profiling Results:
 cat("- Main function time:", round(profiling_results$main_function$mean_time, 2), "seconds\n")
-#> - Main function time: 0.09 seconds
+#> - Main function time: 0.1 seconds
 
 if (!is.null(profiling_results$candidate_extraction$mean_time) &&
     !is.na(profiling_results$candidate_extraction$mean_time)) {
@@ -93,7 +93,7 @@ if (!is.null(profiling_results$spatial_optimization$mean_time) &&
     !is.na(profiling_results$spatial_optimization$mean_time)) {
   cat("- Spatial optimization:", round(profiling_results$spatial_optimization$mean_time, 3), "seconds\n")
 }
-#> - Spatial optimization: 0.008 seconds
+#> - Spatial optimization: 0.01 seconds
 ```
 
 ### Analyzing Performance Recommendations
@@ -334,7 +334,7 @@ system.time({
   )
 })
 #>    user  system elapsed 
-#>   0.001   0.000   0.001
+#>   0.002   0.000   0.001
 
 # Fast method timing
 system.time({
@@ -345,7 +345,7 @@ system.time({
   )
 })
 #>    user  system elapsed 
-#>       0       0       0
+#>   0.000   0.000   0.001
 
 # Check correlation between methods
 correlation <- cor(standard_scores, fast_scores)
@@ -403,7 +403,7 @@ system.time({
   )
 })
 #>    user  system elapsed 
-#>  59.108   0.017  59.128
+#>  17.789   0.039  17.830
 
 cat("Fast spatial optimization completed\n")
 #> Fast spatial optimization completed
@@ -567,8 +567,8 @@ memory_result <- monitor_memory_usage(
   raster_data = raster_data,
   config = optimized_config
 )
-#> Initial memory usage: 310.3 MB
-#> Final memory usage: 310.3 MB
+#> Initial memory usage: 312.4 MB
+#> Final memory usage: 312.4 MB
 #> Memory increase: 0 MB
 ```
 

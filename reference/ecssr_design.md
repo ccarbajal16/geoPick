@@ -112,3 +112,27 @@ sensitivity to one new point can diminish as more replacements are made.
 
 [`validate_ecssr()`](https://ccarbajal16.github.io/geoPick/reference/validate_ecssr.md),
 [`optimize_alternative_sites()`](https://ccarbajal16.github.io/geoPick/reference/optimize_alternative_sites.md)
+
+## Examples
+
+``` r
+r <- terra::rast(nrows = 1, ncols = 9, xmin = 0, xmax = 90,
+                 ymin = 0, ymax = 10, crs = "EPSG:32618")
+r <- terra::setValues(r, c(0, 0.5, 0.25, 1, 0.4, 0.25, 0.6, 0.2, 0.8))
+sites <- data.frame(site_id = letters[1:9], x = seq(5, 85, 10), y = 5)
+design <- ecssr_design(sites[c(1, 2, 4, 5), ], c("b", "e"),
+                       candidates = sites[c(3, 6, 7), ],
+                       raster_data = r, buffer_distance = 22)
+design$assignments
+#>   original_id step replacement_id eligible similarity   spatial accessibility
+#> 1           b    1              c        1       0.75 0.3125000             1
+#> 2           e    2              g        2       0.80 0.5769231             1
+#>   representativeness     score   status reason
+#> 1             0.7500 0.6625000 replaced   <NA>
+#> 2             0.9375 0.8103846 replaced   <NA>
+design$diagnostics
+#>     design n  energy
+#> 1 original 4 0.00000
+#> 2 retained 2 0.11250
+#> 3  adapted 4 0.03125
+```

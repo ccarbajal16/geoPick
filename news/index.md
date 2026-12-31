@@ -2,6 +2,13 @@
 
 ## geoPick (development version)
 
+### Documentation
+
+- Most main functions now have runnable examples, and every exported
+  function documents its return value.
+- [`optimize_spatial_selection()`](https://ccarbajal16.github.io/geoPick/reference/optimize_spatial_selection.md)
+  with the genetic algorithm runs faster, with the same results.
+
 ### Workspace, files and console output
 
 - geoPick no longer writes to the global environment.

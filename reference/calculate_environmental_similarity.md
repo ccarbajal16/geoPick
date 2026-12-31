@@ -108,7 +108,7 @@ for optimized version
 
 ## Author
 
-Your Name
+Carlos Carbajal
 
 ## Examples
 

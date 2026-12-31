@@ -95,6 +95,20 @@
     <p>List with optimized site selection and optimization details</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">candidates</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">0</span>, <span class="fl">100</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">30</span>, <span class="fl">0</span>, <span class="fl">100</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu">simulated_annealing_optimizer</span><span class="op">(</span><span class="va">candidates</span>, n_select <span class="op">=</span> <span class="fl">4</span>,</span></span>
+<span class="r-in"><span>                                        max_iterations <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">result</span><span class="op">$</span><span class="va">selected_sites</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           x        y</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  89.83897 66.84667</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28 38.23880 51.86343</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  94.46753 79.42399</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  37.21239 59.95658</span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

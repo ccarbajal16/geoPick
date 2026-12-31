@@ -13,3 +13,7 @@ print_profiling_summary(profiling_results)
 - profiling_results:
 
   Profiling results
+
+## Value
+
+No return value, called to report the summary as messages

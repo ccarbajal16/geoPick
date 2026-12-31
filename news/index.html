@@ -43,6 +43,12 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="geopick-development-version">geoPick (development version)<a class="anchor" aria-label="anchor" href="#geopick-development-version"></a></h2>
 <div class="section level3">
+<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<ul><li>Most main functions now have runnable examples, and every exported function documents its return value.</li>
+<li>
+<code><a href="../reference/optimize_spatial_selection.html">optimize_spatial_selection()</a></code> with the genetic algorithm runs faster, with the same results.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="workspace-files-and-console-output-development-version">Workspace, files and console output<a class="anchor" aria-label="anchor" href="#workspace-files-and-console-output-development-version"></a></h3>
 <ul><li>geoPick no longer writes to the global environment. <code><a href="../reference/load_example_datasets.html">load_example_datasets()</a></code> now returns a new environment with the datasets; use <code>load_example_datasets(env = globalenv())</code> for the previous behaviour. <code><a href="../reference/compute_mahalanobis_distance.html">compute_mahalanobis_distance()</a></code> no longer creates <code>inv_cov</code> in the workspace when the covariance matrix is singular.</li>
 <li>Removed <code>enable_early_termination()</code>, <code>disable_early_termination()</code> and <code>check_user_interrupt()</code>, which never stopped a run. Interrupt R as usual, with Esc or Ctrl+C.</li>

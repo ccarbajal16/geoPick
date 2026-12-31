@@ -36,3 +36,28 @@ create_standardized_output(
 ## Value
 
 List with standardized output format
+
+## Examples
+
+``` r
+sites <- data.frame(x = c(100, 200, 300), y = c(100, 200, 300))
+r <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 400,
+                 ymin = 0, ymax = 400, crs = "EPSG:32618")
+r <- terra::setValues(r, seq_len(terra::ncell(r)))
+results <- suppressMessages(
+  optimize_alternative_sites(sites, r, buffer_distance = 50)
+)
+create_standardized_output(results)
+#> Creating standardized output format: standard
+#> Standardized Alternative Sites Output
+#> ====================================
+#> Format: standard 
+#> Version: 1.0 
+#> Created: 2026-12-31 06:45:39 
+#> 
+#> Summary:
+#> - Alternative sites: 3 
+#> - Success rate: 100 %
+#> - Processing time: 0.16 seconds
+#> - Mean similarity: 0.861 
+```

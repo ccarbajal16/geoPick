@@ -54,3 +54,19 @@ genetic_algorithm_optimizer(
 ## Value
 
 List with optimized site selection and optimization details
+
+## Examples
+
+``` r
+set.seed(1)
+candidates <- data.frame(x = runif(30, 0, 100), y = runif(30, 0, 100))
+result <- genetic_algorithm_optimizer(candidates, n_select = 4,
+                                      population_size = 20,
+                                      max_generations = 20)
+result$selected_sites
+#>           x         y
+#> 8  66.07978 10.794363
+#> 13 68.70228 78.293276
+#> 16 49.76992 78.935623
+#> 26 38.61141  9.946616
+```

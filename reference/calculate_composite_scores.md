@@ -25,3 +25,11 @@ calculate_composite_scores(criteria_matrix, weights, method = "weighted_sum")
 ## Value
 
 Vector of composite scores
+
+## Examples
+
+``` r
+criteria <- cbind(similarity = c(0.9, 0.7, 0.8), spatial = c(0.4, 0.8, 0.6))
+calculate_composite_scores(criteria, weights = c(0.6, 0.4))
+#> [1] 0.6 0.4 0.5
+```

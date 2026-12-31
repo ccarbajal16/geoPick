@@ -36,3 +36,23 @@ export_results_for_integration(
 ## Value
 
 List with export file paths and status
+
+## Examples
+
+``` r
+sites <- data.frame(x = c(100, 200, 300), y = c(100, 200, 300))
+r <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 400,
+                 ymin = 0, ymax = 400, crs = "EPSG:32618")
+r <- terra::setValues(r, seq_len(terra::ncell(r)))
+results <- suppressMessages(
+  optimize_alternative_sites(sites, r, buffer_distance = 50)
+)
+status <- export_results_for_integration(
+  results, file.path(tempdir(), "geoPick_sites"), export_formats = "csv"
+)
+#> Exporting results to: /tmp/Rtmpkjp5UI/geoPick_sites
+#> Export formats: csv
+#> Exported csv format successfully
+#> Export complete. Files created: 2
+unlink(unlist(status$exported_files))
+```

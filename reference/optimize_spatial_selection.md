@@ -137,12 +137,13 @@ for detailed spatial analysis
 
 ## Author
 
-Your Name
+Carlos Carbajal
 
 ## Examples
 
 ``` r
 # Create candidate sites
+set.seed(1)
 candidate_sites <- data.frame(
   x = runif(50, 0, 100),
   y = runif(50, 0, 100)
@@ -152,7 +153,8 @@ candidate_sites <- data.frame(
 result <- optimize_spatial_selection(
   candidate_sites = candidate_sites,
   n_select = 5,
-  optimization_method = "genetic"
+  optimization_method = "genetic",
+  max_iterations = 30
 )
 
 print(result)
@@ -160,13 +162,13 @@ print(result)
 #> ============================
 #> Method: genetic 
 #> Sites selected: 5 
-#> Spatial score: 0.8385 
-#> Processing time: 61.93 seconds
+#> Spatial score: 0.837 
+#> Processing time: 0.57 seconds
 #> 
 #> Spatial Metrics:
-#>   Mean nearest neighbor: 14.84 
-#>   Clustering index: 1.987 
-#>   Spatial evenness: 0.038 
+#>   Mean nearest neighbor: 14.62 
+#>   Clustering index: 1.933 
+#>   Spatial evenness: 0.043 
 plot(result$selected_sites[, c("x", "y")])
 
 
@@ -182,6 +184,6 @@ result <- optimize_spatial_selection(
   existing_sites = existing_sites,
   min_distance = 15,
   optimization_method = "simulated_annealing",
-  max_iterations = 500
+  max_iterations = 200
 )
 ```

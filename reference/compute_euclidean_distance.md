@@ -25,3 +25,11 @@ compute_euclidean_distance(target_values, candidate_values, normalized = FALSE)
 ## Value
 
 Numeric vector of Euclidean distances
+
+## Examples
+
+``` r
+candidates <- data.frame(temp = c(15.2, 16.1, 14.8), precip = c(790, 820, 780))
+compute_euclidean_distance(c(15, 800), as.matrix(candidates))
+#> [1] 0.2935450 0.9828409 0.5231335
+```

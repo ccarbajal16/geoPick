@@ -34,3 +34,10 @@ select_top_candidates(
 ## Value
 
 Indices of selected candidates
+
+## Examples
+
+``` r
+select_top_candidates(c(0.7, 0.9, 0.8), n_select = 2)
+#> [1] 2 3
+```

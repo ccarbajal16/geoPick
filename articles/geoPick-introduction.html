@@ -180,7 +180,7 @@ practice, you would load real raster data:</p>
 <span></span>
 <span><span class="co"># View results summary</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Processing time:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">results</span><span class="op">$</span><span class="va">processing_info</span><span class="op">$</span><span class="va">processing_time</span>, <span class="fl">2</span><span class="op">)</span>, <span class="st">"seconds\n"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Processing time: 0.2 seconds</span></span>
+<span><span class="co">#&gt; Processing time: 0.22 seconds</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Success rate:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/math-generics.html" class="external-link">round</a></span><span class="op">(</span><span class="va">results</span><span class="op">$</span><span class="va">quality_metrics</span><span class="op">$</span><span class="va">success_rate</span> <span class="op">*</span> <span class="fl">100</span>, <span class="fl">1</span><span class="op">)</span>, <span class="st">"%\n"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Success rate: 33.3 %</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Alternative sites found:"</span>, <span class="fu"><a href="https://rspatial.github.io/terra/reference/dimensions.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">results</span><span class="op">$</span><span class="va">alternative_sites</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
@@ -601,7 +601,7 @@ assessment and validation techniques</li>
 <li>Use <code>?function_name</code> for function documentation</li>
 <li>Check <code>vignette(package = "geoPick")</code> for all available
 vignettes</li>
-<li>Report issues at: <a href="https://github.com/yourusername/geoPick/issues" class="external-link uri">https://github.com/yourusername/geoPick/issues</a>
+<li>Report issues at: <a href="https://github.com/ccarbajal16/geoPick/issues" class="external-link uri">https://github.com/ccarbajal16/geoPick/issues</a>
 </li>
 </ul>
 <div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">

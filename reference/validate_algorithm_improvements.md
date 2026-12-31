@@ -97,35 +97,41 @@ for quick summaries
 
 ## Author
 
-Your Name
+Carlos Carbajal
 
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# Create test dataset
-test_sites <- data.frame(
-  x = runif(10, 0, 100),
-  y = runif(10, 0, 100)
-)
+# \donttest{
+set.seed(1)
+test_sites <- data.frame(x = runif(3, 200, 800), y = runif(3, 200, 800))
+raster_data <- create_synthetic_raster(c(0, 1000, 0, 1000), n_layers = 3)
 
-# Load environmental data
-raster_data <- rast("environmental_layers.tif")
-
-# Run validation
-validation_results <- validate_algorithm_improvements(
+validation_results <- suppressMessages(validate_algorithm_improvements(
   test_sites = test_sites,
   raster_data = raster_data,
-  n_iterations = 5
-)
+  buffer_distance = 100,
+  n_iterations = 3
+))
 
-# Print summary
 print_performance_summary(validation_results)
-
-# Generate detailed report
-report <- generate_performance_comparison_report(validation_results)
-
-# Export results
-export_validation_results_csv(validation_results, "validation_output")
-} # }
+#> 
+#> === PERFORMANCE COMPARISON SUMMARY ===
+#> Overall Assessment: SUCCESSFUL 
+#> 
+#> Key Improvements:
+#>   Processing Speed: 11.9 % faster
+#>   Success Rate: 0 % better
+#>   Similarity Quality: 0.3 % better
+#>   Overall Quality: 0.2 % better
+#> 
+#> Statistical Significance:
+#>    0 out of 3 tests significant (p < 0.05)
+#> 
+#> Recommendations:
+#>   - Deploy optimized algorithm with monitoring 
+#>   - Identify specific use cases where improvements are most beneficial 
+#>   - Continue validation with larger datasets 
+#> 
+# }
 ```

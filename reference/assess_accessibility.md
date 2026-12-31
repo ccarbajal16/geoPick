@@ -59,3 +59,28 @@ preference (default 1) and `1 - value / limit` for each road distance or
 travel budget. A zero limit accepts only zero, with preference 1. The
 slope and mask are hard filters only. A zero preference is not a veto.
 Screening cannot verify landowner permission or actual field conditions.
+
+## Examples
+
+``` r
+r <- terra::rast(nrows = 1, ncols = 9, xmin = 0, xmax = 90,
+                 ymin = 0, ymax = 10, crs = "EPSG:32618")
+r <- terra::setValues(r, c(0, 0.5, 0.25, 1, 0.4, 0.25, 0.6, 0.2, 0.8))
+sites <- data.frame(site_id = letters[1:9], x = seq(5, 85, 10), y = 5)
+
+# Exclude one cell and all slopes above 20 degrees
+mask <- terra::setValues(r, c(0, 1, rep(0, 7)))
+slope <- terra::setValues(r, c(5, 8, 10, 25, 12, 6, 4, 30, 9))
+assess_accessibility(sites, r, list(exclusion_mask = mask, slope = slope,
+                                    max_slope = 20))
+#>   site_id  x y exclusion_mask slope feasible               reason accessibility
+#> 1       a  5 5              0     5     TRUE                 <NA>             1
+#> 2       b 15 5              1     8    FALSE     Excluded by mask            NA
+#> 3       c 25 5              0    10     TRUE                 <NA>             1
+#> 4       d 35 5              0    25    FALSE Exceeded slope limit            NA
+#> 5       e 45 5              0    12     TRUE                 <NA>             1
+#> 6       f 55 5              0     6     TRUE                 <NA>             1
+#> 7       g 65 5              0     4     TRUE                 <NA>             1
+#> 8       h 75 5              0    30    FALSE Exceeded slope limit            NA
+#> 9       i 85 5              0     9     TRUE                 <NA>             1
+```
