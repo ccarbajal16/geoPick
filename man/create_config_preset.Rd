@@ -15,3 +15,6 @@ optimization_config object
 \description{
 Create configuration preset for different optimization scenarios
 }
+\examples{
+create_config_preset("balanced")
+}

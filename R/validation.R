@@ -510,6 +510,7 @@ generate_executive_summary <- function(validation_analysis) {
 #' Print validation summary
 #'
 #' @param validation_analysis Validation analysis results
+#' @return No return value, called to report the summary as messages
 print_validation_summary <- function(validation_analysis) {
   
   inform("\n=== Validation Summary ===\n")
@@ -593,6 +594,8 @@ create_benchmark_dataset <- function(n_sites = 20,
 #' @param n_layers Number of layers
 #'
 #' @return A synthetic SpatRaster in EPSG:3857 with metre coordinates.
+#' @examples
+#' create_synthetic_raster(c(0, 1000, 0, 1000), n_layers = 2)
 #' @export
 create_synthetic_raster <- function(extent, n_layers) {
   stopifnot(length(extent) == 4, n_layers >= 1)

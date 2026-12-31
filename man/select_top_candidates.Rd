@@ -26,3 +26,6 @@ Indices of selected candidates
 \description{
 Select top N candidates with optional diversity constraints
 }
+\examples{
+select_top_candidates(c(0.7, 0.9, 0.8), n_select = 2)
+}

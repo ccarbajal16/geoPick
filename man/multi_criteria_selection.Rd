@@ -29,3 +29,12 @@ List with ranked candidates and composite scores
 \description{
 Multi-criteria selection of alternative sites
 }
+\examples{
+selection <- multi_criteria_selection(
+  similarity_scores = c(0.9, 0.7, 0.8),
+  spatial_scores = c(0.4, 0.8, 0.6),
+  accessibility_scores = c(1, 0.5, 0.8)
+)
+selection$composite_scores
+selection$ranks
+}

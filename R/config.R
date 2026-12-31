@@ -262,6 +262,11 @@ create_progress_tracker <- function(total_sites, enable_progress = TRUE,
 #' @param file_path Path to save configuration file
 #'
 #' @return Invisible TRUE on success
+#' @examples
+#' path <- tempfile(fileext = ".json")
+#' save_config(create_optimization_config(), path)
+#' load_config(path)
+#' unlink(path)
 #' @export
 save_config <- function(config, file_path) {
   if (!inherits(config, "optimization_config")) {
@@ -294,6 +299,11 @@ save_config <- function(config, file_path) {
 #' @param file_path Path to configuration file
 #'
 #' @return optimization_config object
+#' @examples
+#' path <- tempfile(fileext = ".json")
+#' save_config(create_optimization_config(), path)
+#' load_config(path)
+#' unlink(path)
 #' @export
 load_config <- function(file_path) {
   if (!file.exists(file_path)) {
@@ -324,6 +334,8 @@ load_config <- function(file_path) {
 #' @param preset_name Name of preset configuration
 #'
 #' @return optimization_config object
+#' @examples
+#' create_config_preset("balanced")
 #' @export
 create_config_preset <- function(preset_name = "balanced") {
   presets <- list(

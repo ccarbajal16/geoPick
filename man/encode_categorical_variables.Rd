@@ -19,3 +19,7 @@ Data frame with encoded categorical variables
 \description{
 Encode categorical variables for distance calculations
 }
+\examples{
+env <- data.frame(temp = 15:17, soil = c("clay", "sand", "clay"))
+encode_categorical_variables(env, "soil")
+}

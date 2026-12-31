@@ -20,3 +20,7 @@ Pareto-optimal solution indices
 \description{
 Apply Pareto optimization for conflicting objectives
 }
+\examples{
+criteria <- cbind(similarity = c(0.9, 0.7, 0.8), spatial = c(0.4, 0.8, 0.6))
+apply_pareto_optimization(criteria)
+}

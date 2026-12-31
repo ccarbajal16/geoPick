@@ -17,3 +17,6 @@ Vector of ranks (1 = best)
 \description{
 Rank candidates by composite scores
 }
+\examples{
+rank_candidates(c(0.7, 0.9, 0.8), tie_breaking = "first")
+}

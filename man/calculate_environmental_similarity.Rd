@@ -121,7 +121,7 @@ similarity_gower <- calculate_environmental_similarity(
 \code{\link{calculate_environmental_similarity_fast}} for optimized version
 }
 \author{
-Your Name
+Carlos Carbajal
 }
 \keyword{similarity}
 \keyword{distance}

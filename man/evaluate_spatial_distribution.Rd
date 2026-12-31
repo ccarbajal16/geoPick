@@ -26,3 +26,11 @@ List with spatial distribution metrics
 \description{
 Evaluate spatial distribution quality of alternative sites
 }
+\examples{
+sites <- data.frame(x = c(10, 40, 80, 60, 20), y = c(15, 70, 30, 90, 50))
+evaluation <- evaluate_spatial_distribution(
+  sites, study_area_bounds = list(xmin = 0, xmax = 100, ymin = 0, ymax = 100)
+)
+evaluation$spatial_pattern_metrics$nearest_neighbor_index
+evaluation$coverage_assessment$coverage_proportion
+}

@@ -9,6 +9,9 @@ print_performance_summary(validation_results)
 \arguments{
 \item{validation_results}{Validation results}
 }
+\value{
+No return value, called to print the summary
+}
 \description{
 Print performance comparison summary
 }

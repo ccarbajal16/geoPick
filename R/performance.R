@@ -370,6 +370,7 @@ generate_performance_recommendations <- function(profiling_results) {
 #' Print profiling summary
 #'
 #' @param profiling_results Profiling results
+#' @return No return value, called to report the summary as messages
 print_profiling_summary <- function(profiling_results) {
   inform("\n=== Performance Profiling Summary ===\n")
   

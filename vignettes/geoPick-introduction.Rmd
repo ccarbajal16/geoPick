@@ -394,7 +394,7 @@ This introduction covered the basic functionality of the `geoPick` package. For 
 
 - Use `?function_name` for function documentation
 - Check `vignette(package = "geoPick")` for all available vignettes
-- Report issues at: https://github.com/yourusername/geoPick/issues
+- Report issues at: https://github.com/ccarbajal16/geoPick/issues
 
 ```{r}
 # Session information

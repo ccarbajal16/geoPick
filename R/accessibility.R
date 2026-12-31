@@ -75,6 +75,17 @@ road_distances <- function(sites, roads) {
 #' @return A row per candidate with coordinates, measured access variables,
 #'   `feasible`, first exclusion `reason` and `accessibility` (missing if
 #'   excluded). Use [ecssr_design()] to filter before selecting replacements.
+#' @examples
+#' r <- terra::rast(nrows = 1, ncols = 9, xmin = 0, xmax = 90,
+#'                  ymin = 0, ymax = 10, crs = "EPSG:32618")
+#' r <- terra::setValues(r, c(0, 0.5, 0.25, 1, 0.4, 0.25, 0.6, 0.2, 0.8))
+#' sites <- data.frame(site_id = letters[1:9], x = seq(5, 85, 10), y = 5)
+#'
+#' # Exclude one cell and all slopes above 20 degrees
+#' mask <- terra::setValues(r, c(0, 1, rep(0, 7)))
+#' slope <- terra::setValues(r, c(5, 8, 10, 25, 12, 6, 4, 30, 9))
+#' assess_accessibility(sites, r, list(exclusion_mask = mask, slope = slope,
+#'                                     max_slope = 20))
 #' @export
 assess_accessibility <- function(candidates, raster_data, accessibility) {
   sites <- ecssr_sites(candidates, "candidates", allow_empty = TRUE)

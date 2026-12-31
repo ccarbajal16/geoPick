@@ -19,3 +19,7 @@ Data frame with missing values handled
 \description{
 Handle missing values in environmental data
 }
+\examples{
+env <- data.frame(temp = c(15, NA, 17), precip = c(790, 820, NA))
+handle_missing_values(env, method = "mean")
+}

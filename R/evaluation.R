@@ -10,6 +10,8 @@
 #' @param confidence_level Confidence level for intervals (default 0.95)
 #'
 #' @return List with comprehensive similarity statistics
+#' @examples
+#' calculate_similarity_statistics(c(0.92, 0.85, 0.78, 0.95, 0.81))
 #' @export
 calculate_similarity_statistics <- function(similarity_scores,
                                           original_sites = NULL,
@@ -594,6 +596,13 @@ print.similarity_statistics <- function(x, ...) {
 #' @param study_area_bounds List with study area boundaries (optional)
 #'
 #' @return List with spatial distribution metrics
+#' @examples
+#' sites <- data.frame(x = c(10, 40, 80, 60, 20), y = c(15, 70, 30, 90, 50))
+#' evaluation <- evaluate_spatial_distribution(
+#'   sites, study_area_bounds = list(xmin = 0, xmax = 100, ymin = 0, ymax = 100)
+#' )
+#' evaluation$spatial_pattern_metrics$nearest_neighbor_index
+#' evaluation$coverage_assessment$coverage_proportion
 #' @export
 evaluate_spatial_distribution <- function(alternative_sites,
                                          original_sites = NULL,
@@ -1270,6 +1279,15 @@ print.spatial_evaluation <- function(x, ...) {
 #'   `data_quality_checks` reports missing values and invalid coordinates
 #'   (`"passed"`, `"failed"` or `"not_assessed"`, with any `issues` found), and
 #'   `statistical_tests` holds a Shapiro-Wilk test of the similarity scores.
+#' @examples
+#' sites <- data.frame(x = c(100, 200, 300), y = c(100, 200, 300))
+#' r <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 400,
+#'                  ymin = 0, ymax = 400, crs = "EPSG:32618")
+#' r <- terra::setValues(r, seq_len(terra::ncell(r)))
+#' results <- suppressMessages(
+#'   optimize_alternative_sites(sites, r, buffer_distance = 50)
+#' )
+#' generate_diagnostic_report(results, sites)
 #' @export
 generate_diagnostic_report <- function(selection_results,
                                      original_sites = NULL,

@@ -55,31 +55,19 @@ The validation includes multiple iterations to ensure statistical reliability
 and accounts for the stochastic nature of optimization algorithms.
 }
 \examples{
-\dontrun{
-# Create test dataset
-test_sites <- data.frame(
-  x = runif(10, 0, 100),
-  y = runif(10, 0, 100)
-)
+\donttest{
+set.seed(1)
+test_sites <- data.frame(x = runif(3, 200, 800), y = runif(3, 200, 800))
+raster_data <- create_synthetic_raster(c(0, 1000, 0, 1000), n_layers = 3)
 
-# Load environmental data
-raster_data <- rast("environmental_layers.tif")
-
-# Run validation
-validation_results <- validate_algorithm_improvements(
+validation_results <- suppressMessages(validate_algorithm_improvements(
   test_sites = test_sites,
   raster_data = raster_data,
-  n_iterations = 5
-)
+  buffer_distance = 100,
+  n_iterations = 3
+))
 
-# Print summary
 print_performance_summary(validation_results)
-
-# Generate detailed report
-report <- generate_performance_comparison_report(validation_results)
-
-# Export results
-export_validation_results_csv(validation_results, "validation_output")
 }
 }
 \seealso{
@@ -89,7 +77,7 @@ export_validation_results_csv(validation_results, "validation_output")
 \code{\link{print_performance_summary}} for quick summaries
 }
 \author{
-Your Name
+Carlos Carbajal
 }
 \keyword{validation}
 \keyword{performance}

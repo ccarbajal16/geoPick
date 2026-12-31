@@ -33,3 +33,13 @@ Summarizes a selection, its failures and its quality. Every diagnostic is
 computed from the supplied objects; a check that cannot be computed is
 reported as \code{"not_assessed"} or \code{NA}.
 }
+\examples{
+sites <- data.frame(x = c(100, 200, 300), y = c(100, 200, 300))
+r <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 400,
+                 ymin = 0, ymax = 400, crs = "EPSG:32618")
+r <- terra::setValues(r, seq_len(terra::ncell(r)))
+results <- suppressMessages(
+  optimize_alternative_sites(sites, r, buffer_distance = 50)
+)
+generate_diagnostic_report(results, sites)
+}

@@ -369,6 +369,7 @@ create_performance_metrics_table <- function(validation_results) {
 #' Print performance comparison summary
 #'
 #' @param validation_results Validation results
+#' @return No return value, called to print the summary
 #' @export
 print_performance_summary <- function(validation_results) {
   

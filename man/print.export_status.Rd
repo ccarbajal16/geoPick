@@ -11,6 +11,9 @@
 
 \item{...}{Additional arguments.}
 }
+\value{
+No return value, called to print a summary
+}
 \description{
 Print method for export_status
 }

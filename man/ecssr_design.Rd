@@ -83,6 +83,17 @@ probabilities. Use pre-screened candidates and inspect unresolved sites.
 The distribution term is a running average: its sensitivity to one new
 point can diminish as more replacements are made.
 }
+\examples{
+r <- terra::rast(nrows = 1, ncols = 9, xmin = 0, xmax = 90,
+                 ymin = 0, ymax = 10, crs = "EPSG:32618")
+r <- terra::setValues(r, c(0, 0.5, 0.25, 1, 0.4, 0.25, 0.6, 0.2, 0.8))
+sites <- data.frame(site_id = letters[1:9], x = seq(5, 85, 10), y = 5)
+design <- ecssr_design(sites[c(1, 2, 4, 5), ], c("b", "e"),
+                       candidates = sites[c(3, 6, 7), ],
+                       raster_data = r, buffer_distance = 22)
+design$assignments
+design$diagnostics
+}
 \seealso{
 \code{\link[=validate_ecssr]{validate_ecssr()}}, \code{\link[=optimize_alternative_sites]{optimize_alternative_sites()}}
 }

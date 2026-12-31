@@ -218,6 +218,9 @@ calculate_environmental_similarity <- function(target_values,
 #' @param categorical_vars Names of categorical variables to exclude
 #'
 #' @return Normalized data frame
+#' @examples
+#' candidates <- data.frame(temp = c(15.2, 16.1, 14.8), precip = c(790, 820, 780))
+#' normalize_environmental_data(candidates, method = "minmax")
 #' @export
 normalize_environmental_data <- function(data, method = "zscore", 
                                         categorical_vars = NULL) {
@@ -299,6 +302,9 @@ normalize_environmental_data <- function(data, method = "zscore",
 #' @param method Encoding method ("dummy", "ordinal", "target")
 #'
 #' @return Data frame with encoded categorical variables
+#' @examples
+#' env <- data.frame(temp = 15:17, soil = c("clay", "sand", "clay"))
+#' encode_categorical_variables(env, "soil")
 #' @export
 encode_categorical_variables <- function(data, categorical_vars, 
                                         method = "dummy") {
@@ -362,6 +368,9 @@ encode_categorical_variables <- function(data, categorical_vars,
 #' @param categorical_vars Names of categorical variables
 #'
 #' @return Data frame with missing values handled
+#' @examples
+#' env <- data.frame(temp = c(15, NA, 17), precip = c(790, 820, NA))
+#' handle_missing_values(env, method = "mean")
 #' @export
 handle_missing_values <- function(data, method = "pairwise", 
                                  categorical_vars = NULL) {
@@ -440,6 +449,10 @@ handle_missing_values <- function(data, method = "pairwise",
 #' @param covariance_matrix Covariance matrix for distance calculation
 #'
 #' @return Numeric vector of Mahalanobis distances
+#' @examples
+#' candidates <- data.frame(temp = c(15.2, 16.1, 14.8), precip = c(790, 820, 780))
+#' compute_mahalanobis_distance(c(15, 800), candidates,
+#'                              covariance_matrix = diag(c(0.5, 400)))
 #' @export
 compute_mahalanobis_distance <- function(target_values, candidate_values, 
                                         covariance_matrix) {
@@ -495,6 +508,9 @@ compute_mahalanobis_distance <- function(target_values, candidate_values,
 #' @param normalized Logical, whether data is already normalized
 #'
 #' @return Numeric vector of Euclidean distances
+#' @examples
+#' candidates <- data.frame(temp = c(15.2, 16.1, 14.8), precip = c(790, 820, 780))
+#' compute_euclidean_distance(c(15, 800), as.matrix(candidates))
 #' @export
 compute_euclidean_distance <- function(target_values, candidate_values, 
                                       normalized = FALSE) {
@@ -553,6 +569,11 @@ compute_euclidean_distance <- function(target_values, candidate_values,
 #' @param weights Optional nonnegative variable weights.
 #'
 #' @return Numeric vector of Gower distances
+#' @examples
+#' candidates <- data.frame(temp = c(15.2, 16.1, 14.8),
+#'                          soil = c("clay", "sand", "clay"))
+#' compute_gower_distance(data.frame(temp = 15, soil = "clay"), candidates,
+#'                        categorical_vars = "soil")
 #' @export
 compute_gower_distance <- function(target_values, candidate_values,
                                    categorical_vars = NULL, weights = NULL) {

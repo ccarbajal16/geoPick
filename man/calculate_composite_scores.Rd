@@ -19,3 +19,7 @@ Vector of composite scores
 \description{
 Calculate composite scores combining multiple criteria
 }
+\examples{
+criteria <- cbind(similarity = c(0.9, 0.7, 0.8), spatial = c(0.4, 0.8, 0.6))
+calculate_composite_scores(criteria, weights = c(0.6, 0.4))
+}

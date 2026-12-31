@@ -26,3 +26,9 @@ Numeric vector of Gower distances
 \description{
 Calculate Gower distance for mixed data types
 }
+\examples{
+candidates <- data.frame(temp = c(15.2, 16.1, 14.8),
+                         soil = c("clay", "sand", "clay"))
+compute_gower_distance(data.frame(temp = 15, soil = "clay"), candidates,
+                       categorical_vars = "soil")
+}

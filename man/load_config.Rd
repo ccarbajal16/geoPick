@@ -15,3 +15,9 @@ optimization_config object
 \description{
 Load configuration from file
 }
+\examples{
+path <- tempfile(fileext = ".json")
+save_config(create_optimization_config(), path)
+load_config(path)
+unlink(path)
+}

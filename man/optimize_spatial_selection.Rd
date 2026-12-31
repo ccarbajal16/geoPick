@@ -77,6 +77,7 @@ ensure selected sites maintain minimum separation from each other and existing s
 }
 \examples{
 # Create candidate sites
+set.seed(1)
 candidate_sites <- data.frame(
   x = runif(50, 0, 100),
   y = runif(50, 0, 100)
@@ -86,7 +87,8 @@ candidate_sites <- data.frame(
 result <- optimize_spatial_selection(
   candidate_sites = candidate_sites,
   n_select = 5,
-  optimization_method = "genetic"
+  optimization_method = "genetic",
+  max_iterations = 30
 )
 
 print(result)
@@ -104,7 +106,7 @@ result <- optimize_spatial_selection(
   existing_sites = existing_sites,
   min_distance = 15,
   optimization_method = "simulated_annealing",
-  max_iterations = 500
+  max_iterations = 200
 )
 }
 \seealso{
@@ -114,7 +116,7 @@ for specific algorithms,
 \code{\link{evaluate_spatial_distribution}} for detailed spatial analysis
 }
 \author{
-Your Name
+Carlos Carbajal
 }
 \keyword{spatial}
 \keyword{optimization}
