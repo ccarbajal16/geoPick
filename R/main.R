@@ -1182,6 +1182,18 @@ implement_fallback_strategy <- function(error_info, config, site_coords,
 #' @param validation_level Character: "basic", "standard", or "comprehensive"
 #'
 #' @return List with validation results and quality assessment
+#' @examples
+#' sites <- data.frame(x = c(100, 200, 300), y = c(100, 200, 300))
+#' r <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 400,
+#'                  ymin = 0, ymax = 400, crs = "EPSG:32618")
+#' r <- terra::setValues(r, seq_len(terra::ncell(r)))
+#' results <- suppressMessages(
+#'   optimize_alternative_sites(sites, r, buffer_distance = 50)
+#' )
+#' validation <- suppressMessages(validate_optimization_results(
+#'   results, sites, r, create_optimization_config()
+#' ))
+#' validation
 #' @export
 validate_optimization_results <- function(results,
                                         original_sites,
@@ -1301,6 +1313,15 @@ validate_optimization_results <- function(results,
 #' @param include_metadata Logical: include processing metadata
 #'
 #' @return List with standardized output format
+#' @examples
+#' sites <- data.frame(x = c(100, 200, 300), y = c(100, 200, 300))
+#' r <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 400,
+#'                  ymin = 0, ymax = 400, crs = "EPSG:32618")
+#' r <- terra::setValues(r, seq_len(terra::ncell(r)))
+#' results <- suppressMessages(
+#'   optimize_alternative_sites(sites, r, buffer_distance = 50)
+#' )
+#' create_standardized_output(results)
 #' @export
 create_standardized_output <- function(results,
                                      validation_results = NULL,
@@ -1365,6 +1386,18 @@ create_standardized_output <- function(results,
 #' @param include_diagnostics Logical: include diagnostic files
 #'
 #' @return List with export file paths and status
+#' @examples
+#' sites <- data.frame(x = c(100, 200, 300), y = c(100, 200, 300))
+#' r <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 400,
+#'                  ymin = 0, ymax = 400, crs = "EPSG:32618")
+#' r <- terra::setValues(r, seq_len(terra::ncell(r)))
+#' results <- suppressMessages(
+#'   optimize_alternative_sites(sites, r, buffer_distance = 50)
+#' )
+#' status <- export_results_for_integration(
+#'   results, file.path(tempdir(), "geoPick_sites"), export_formats = "csv"
+#' )
+#' unlink(unlist(status$exported_files))
 #' @export
 export_results_for_integration <- function(results,
                                          export_path,
@@ -2256,6 +2289,7 @@ create_export_summary_report <- function(results, export_path, export_status) {
 #' Print method for validation_results
 #' @param x Validation results to print.
 #' @param ... Additional arguments.
+#' @return No return value, called to print a summary
 #' @export
 print.validation_results <- function(x, ...) {
   cat("Result Validation Summary\n")
@@ -2285,6 +2319,7 @@ print.validation_results <- function(x, ...) {
 #' Print method for standardized_output
 #' @param x Standardized output to print.
 #' @param ... Additional arguments.
+#' @return No return value, called to print a summary
 #' @export
 print.standardized_output <- function(x, ...) {
   cat("Standardized Alternative Sites Output\n")
@@ -2310,6 +2345,7 @@ print.standardized_output <- function(x, ...) {
 #' Print method for export_status
 #' @param x Export status to print.
 #' @param ... Additional arguments.
+#' @return No return value, called to print a summary
 #' @export
 print.export_status <- function(x, ...) {
   cat("Export Status Summary\n")

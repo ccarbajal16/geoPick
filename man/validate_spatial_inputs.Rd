@@ -23,6 +23,9 @@ validate_spatial_inputs(
 
 \item{optimization_method}{Optimization method}
 }
+\value{
+No return value, called to stop on invalid inputs
+}
 \description{
 Validate inputs for spatial optimization
 }

@@ -23,3 +23,8 @@ Numeric vector of Mahalanobis distances
 \description{
 Calculate Mahalanobis distance
 }
+\examples{
+candidates <- data.frame(temp = c(15.2, 16.1, 14.8), precip = c(790, 820, 780))
+compute_mahalanobis_distance(c(15, 800), candidates,
+                             covariance_matrix = diag(c(0.5, 400)))
+}

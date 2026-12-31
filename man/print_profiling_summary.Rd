@@ -9,6 +9,9 @@ print_profiling_summary(profiling_results)
 \arguments{
 \item{profiling_results}{Profiling results}
 }
+\value{
+No return value, called to report the summary as messages
+}
 \description{
 Print profiling summary
 }

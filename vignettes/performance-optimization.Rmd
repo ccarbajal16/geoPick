@@ -1,6 +1,6 @@
 ---
 title: "Performance Optimization for Large Datasets"
-author: "Your Name"
+author: "Carlos Carbajal"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >

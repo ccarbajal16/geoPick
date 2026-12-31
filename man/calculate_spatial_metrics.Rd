@@ -17,3 +17,7 @@ List of spatial quality metrics
 \description{
 Calculate spatial distribution quality metrics
 }
+\examples{
+sites <- data.frame(x = c(10, 40, 80, 60, 20), y = c(15, 70, 30, 90, 50))
+calculate_spatial_metrics(sites)
+}

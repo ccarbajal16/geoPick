@@ -17,3 +17,9 @@ Invisible TRUE on success
 \description{
 Save configuration to file
 }
+\examples{
+path <- tempfile(fileext = ".json")
+save_config(create_optimization_config(), path)
+load_config(path)
+unlink(path)
+}

@@ -9,6 +9,9 @@ print_validation_summary(validation_analysis)
 \arguments{
 \item{validation_analysis}{Validation analysis results}
 }
+\value{
+No return value, called to report the summary as messages
+}
 \description{
 Print validation summary
 }

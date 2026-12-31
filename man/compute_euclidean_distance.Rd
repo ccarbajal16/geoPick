@@ -19,3 +19,7 @@ Numeric vector of Euclidean distances
 \description{
 Calculate Euclidean distance with normalization
 }
+\examples{
+candidates <- data.frame(temp = c(15.2, 16.1, 14.8), precip = c(790, 820, 780))
+compute_euclidean_distance(c(15, 800), as.matrix(candidates))
+}

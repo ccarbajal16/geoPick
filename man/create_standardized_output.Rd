@@ -28,3 +28,13 @@ This function creates a comprehensive, standardized output format that
 includes all quality metrics, diagnostics, and metadata required for
 integration with existing workflows.
 }
+\examples{
+sites <- data.frame(x = c(100, 200, 300), y = c(100, 200, 300))
+r <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 400,
+                 ymin = 0, ymax = 400, crs = "EPSG:32618")
+r <- terra::setValues(r, seq_len(terra::ncell(r)))
+results <- suppressMessages(
+  optimize_alternative_sites(sites, r, buffer_distance = 50)
+)
+create_standardized_output(results)
+}

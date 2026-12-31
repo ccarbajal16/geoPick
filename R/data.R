@@ -251,15 +251,16 @@
 #' data(test_sites)
 #' data(test_environmental_data)
 #' 
-#' # Quick optimization example
-#' \dontrun{
-#' results <- optimize_alternative_sites(
-#'   inaccessible_sites = test_sites,
-#'   raster_data = test_environmental_data,
-#'   buffer_distance = 50
+#' # Build a raster from the gridded variables. The coordinates are synthetic,
+#' # so any projected coordinate system serves.
+#' grid <- as.data.frame(test_environmental_data)
+#' grid <- grid[c("x", "y", "temperature", "precipitation", "elevation")]
+#' r <- terra::rast(grid, type = "xyz", crs = "EPSG:32618")
+#'
+#' results <- suppressMessages(
+#'   optimize_alternative_sites(test_sites, r, buffer_distance = 50)
 #' )
 #' print(results)
-#' }
 "test_sites"
 
 #' Test Environmental Data

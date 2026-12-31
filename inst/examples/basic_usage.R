@@ -25,10 +25,16 @@ str(environmental_data)
 cat("\n=== Basic Optimization ===\n")
 cat("Running optimization with default settings...\n")
 
+# Build a raster from the gridded variables. The coordinates are synthetic,
+# so any projected coordinate system serves.
+grid <- as.data.frame(test_environmental_data)
+grid <- grid[c("x", "y", "temperature", "precipitation", "elevation")]
+test_raster <- terra::rast(grid, type = "xyz", crs = "EPSG:32618")
+
 # Use test sites for faster execution
 results_basic <- optimize_alternative_sites(
   inaccessible_sites = test_sites,
-  raster_data = test_environmental_data,
+  raster_data = test_raster,
   buffer_distance = 75
 )
 
@@ -63,7 +69,7 @@ cat("- Spatial method:", config_custom$spatial$optimization_method, "\n")
 # Run with custom configuration
 results_custom <- optimize_alternative_sites(
   inaccessible_sites = test_sites,
-  raster_data = test_environmental_data,
+  raster_data = test_raster,
   config = config_custom,
   buffer_distance = 100
 )

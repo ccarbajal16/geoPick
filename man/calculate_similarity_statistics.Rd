@@ -29,3 +29,6 @@ List with comprehensive similarity statistics
 \description{
 Calculate comprehensive similarity statistics
 }
+\examples{
+calculate_similarity_statistics(c(0.92, 0.85, 0.78, 0.95, 0.81))
+}

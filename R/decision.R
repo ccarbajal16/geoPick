@@ -7,6 +7,9 @@
 #' @param method Normalization method ("min_max", "z_score", "robust")
 #'
 #' @return Normalized criteria matrix
+#' @examples
+#' criteria <- cbind(similarity = c(0.9, 0.7, 0.8), spatial = c(0.4, 0.8, 0.6))
+#' normalize_criteria_matrix(criteria)
 #' @export
 normalize_criteria_matrix <- function(criteria_matrix, method = "min_max") {
   if (!is.matrix(criteria_matrix)) {
@@ -152,6 +155,14 @@ validate_criteria_weights <- function(weights, n_criteria, normalize = TRUE) {
 #' @param method Decision making method ("weighted_sum", "pareto")
 #'
 #' @return List with ranked candidates and composite scores
+#' @examples
+#' selection <- multi_criteria_selection(
+#'   similarity_scores = c(0.9, 0.7, 0.8),
+#'   spatial_scores = c(0.4, 0.8, 0.6),
+#'   accessibility_scores = c(1, 0.5, 0.8)
+#' )
+#' selection$composite_scores
+#' selection$ranks
 #' @export
 multi_criteria_selection <- function(similarity_scores,
                                    spatial_scores,
@@ -247,6 +258,9 @@ multi_criteria_selection <- function(similarity_scores,
 #' @param method Combination method
 #'
 #' @return Vector of composite scores
+#' @examples
+#' criteria <- cbind(similarity = c(0.9, 0.7, 0.8), spatial = c(0.4, 0.8, 0.6))
+#' calculate_composite_scores(criteria, weights = c(0.6, 0.4))
 #' @export
 calculate_composite_scores <- function(criteria_matrix, weights, 
                                      method = "weighted_sum") {
@@ -288,6 +302,9 @@ calculate_composite_scores <- function(criteria_matrix, weights,
 #' @param maximize Vector indicating which criteria to maximize
 #'
 #' @return Pareto-optimal solution indices
+#' @examples
+#' criteria <- cbind(similarity = c(0.9, 0.7, 0.8), spatial = c(0.4, 0.8, 0.6))
+#' apply_pareto_optimization(criteria)
 #' @export
 apply_pareto_optimization <- function(criteria_matrix, 
                                     maximize = rep(TRUE, ncol(criteria_matrix))) {
@@ -342,6 +359,8 @@ apply_pareto_optimization <- function(criteria_matrix,
 #' @param tie_breaking Method for handling ties ("random", "first", "average")
 #'
 #' @return Vector of ranks (1 = best)
+#' @examples
+#' rank_candidates(c(0.7, 0.9, 0.8), tie_breaking = "first")
 #' @export
 rank_candidates <- function(composite_scores, tie_breaking = "random") {
   if (length(composite_scores) == 0) {
@@ -498,6 +517,8 @@ explain_site_selection <- function(breakdown_df, site_id,
 #' @param diversity_matrix Optional matrix of diversity scores between candidates
 #'
 #' @return Indices of selected candidates
+#' @examples
+#' select_top_candidates(c(0.7, 0.9, 0.8), n_select = 2)
 #' @export
 select_top_candidates <- function(composite_scores, n_select = 1, 
                                 diversity_threshold = NULL, 

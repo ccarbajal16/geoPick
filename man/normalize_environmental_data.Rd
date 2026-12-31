@@ -19,3 +19,7 @@ Normalized data frame
 \description{
 Normalize environmental data
 }
+\examples{
+candidates <- data.frame(temp = c(15.2, 16.1, 14.8), precip = c(790, 820, 780))
+normalize_environmental_data(candidates, method = "minmax")
+}

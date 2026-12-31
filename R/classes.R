@@ -11,6 +11,11 @@
 #' @param metadata List with additional metadata (crs, buffer_distance, etc.)
 #'
 #' @return site_data object
+#' @examples
+#' create_site_data(
+#'   coordinates = data.frame(x = c(100, 200), y = c(150, 250)),
+#'   environmental_values = data.frame(temp = c(15, 18), precip = c(790, 820))
+#' )
 #' @export
 create_site_data <- function(coordinates, environmental_values, metadata = list()) {
   # Validate inputs
@@ -42,6 +47,7 @@ create_site_data <- function(coordinates, environmental_values, metadata = list(
 #' @param x site_data object
 #' @param ... Additional arguments
 #'
+#' @return No return value, called to print a summary
 #' @export
 print.site_data <- function(x, ...) {
   cat("Site Data Object\n")
@@ -63,6 +69,7 @@ print.site_data <- function(x, ...) {
 #' @param object site_data object
 #' @param ... Additional arguments
 #'
+#' @return No return value, called to print a summary
 #' @export
 summary.site_data <- function(object, ...) {
   cat("Site Data Summary\n")
@@ -113,6 +120,7 @@ create_selection_results <- function(alternative_sites, quality_metrics, diagnos
 #' @param x selection_results object
 #' @param ... Additional arguments
 #'
+#' @return No return value, called to print a summary
 #' @export
 print.selection_results <- function(x, ...) {
   cat("Alternative Sites Selection Results\n")
@@ -137,6 +145,7 @@ print.selection_results <- function(x, ...) {
 #' @param object selection_results object
 #' @param ... Additional arguments
 #'
+#' @return No return value, called to print a summary
 #' @export
 summary.selection_results <- function(object, ...) {
   cat("Selection Results Summary\n")
@@ -166,6 +175,7 @@ summary.selection_results <- function(object, ...) {
 #' @param x optimization_config object
 #' @param ... Additional arguments
 #'
+#' @return No return value, called to print a summary
 #' @export
 print.optimization_config <- function(x, ...) {
   cat("Optimization Configuration\n")

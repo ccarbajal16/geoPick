@@ -17,3 +17,6 @@ A synthetic SpatRaster in EPSG:3857 with metre coordinates.
 \description{
 Create synthetic raster data for testing
 }
+\examples{
+create_synthetic_raster(c(0, 1000, 0, 1000), n_layers = 2)
+}

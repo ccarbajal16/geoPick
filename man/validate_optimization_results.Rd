@@ -31,3 +31,16 @@ This function performs comprehensive validation of optimization results
 against requirements 4.1, 4.2, 4.3, 4.4, and 4.5 to ensure quality
 and completeness of alternative site selections.
 }
+\examples{
+sites <- data.frame(x = c(100, 200, 300), y = c(100, 200, 300))
+r <- terra::rast(nrows = 20, ncols = 20, xmin = 0, xmax = 400,
+                 ymin = 0, ymax = 400, crs = "EPSG:32618")
+r <- terra::setValues(r, seq_len(terra::ncell(r)))
+results <- suppressMessages(
+  optimize_alternative_sites(sites, r, buffer_distance = 50)
+)
+validation <- suppressMessages(validate_optimization_results(
+  results, sites, r, create_optimization_config()
+))
+validation
+}

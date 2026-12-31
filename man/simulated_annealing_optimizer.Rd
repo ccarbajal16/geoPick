@@ -35,3 +35,10 @@ List with optimized site selection and optimization details
 \description{
 Simulated annealing optimizer for spatial site selection
 }
+\examples{
+set.seed(1)
+candidates <- data.frame(x = runif(30, 0, 100), y = runif(30, 0, 100))
+result <- simulated_annealing_optimizer(candidates, n_select = 4,
+                                        max_iterations = 100)
+result$selected_sites
+}

@@ -38,3 +38,11 @@ List with optimized site selection and optimization details
 \description{
 Genetic algorithm optimizer for spatial site selection
 }
+\examples{
+set.seed(1)
+candidates <- data.frame(x = runif(30, 0, 100), y = runif(30, 0, 100))
+result <- genetic_algorithm_optimizer(candidates, n_select = 4,
+                                      population_size = 20,
+                                      max_generations = 20)
+result$selected_sites
+}

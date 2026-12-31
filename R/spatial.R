@@ -120,6 +120,7 @@ optimize_spatial_selection <- function(candidate_sites,
 #' @param existing_sites Existing sites (optional)
 #' @param min_distance Minimum distance constraint
 #' @param optimization_method Optimization method
+#' @return No return value, called to stop on invalid inputs
 validate_spatial_inputs <- function(candidate_sites, n_select, existing_sites,
                                   min_distance, optimization_method) {
   # Check candidate sites
@@ -280,6 +281,7 @@ random_spatial_selection <- function(candidate_sites, n_select,
 #' @param x spatial_optimization_result object
 #' @param ... Additional arguments
 #'
+#' @return No return value, called to print a summary
 #' @export
 print.spatial_optimization_result <- function(x, ...) {
   cat("Spatial Optimization Results\n")
@@ -316,6 +318,12 @@ print.spatial_optimization_result <- function(x, ...) {
 #' @param min_temp Minimum temperature threshold
 #'
 #' @return List with optimized site selection and optimization details
+#' @examples
+#' set.seed(1)
+#' candidates <- data.frame(x = runif(30, 0, 100), y = runif(30, 0, 100))
+#' result <- simulated_annealing_optimizer(candidates, n_select = 4,
+#'                                         max_iterations = 100)
+#' result$selected_sites
 #' @export
 simulated_annealing_optimizer <- function(candidate_sites, n_select,
                                         objective_function = NULL,
@@ -506,6 +514,13 @@ check_sa_convergence <- function(scores_history, temperature, min_temp,
 #' @param elitism_rate Fraction of population to preserve as elite (0 to 1)
 #'
 #' @return List with optimized site selection and optimization details
+#' @examples
+#' set.seed(1)
+#' candidates <- data.frame(x = runif(30, 0, 100), y = runif(30, 0, 100))
+#' result <- genetic_algorithm_optimizer(candidates, n_select = 4,
+#'                                       population_size = 20,
+#'                                       max_generations = 20)
+#' result$selected_sites
 #' @export
 genetic_algorithm_optimizer <- function(candidate_sites, n_select,
                                       objective_function = NULL,
@@ -750,22 +765,21 @@ mutate_individual <- function(individual, n_candidates) {
 calculate_population_diversity <- function(population) {
   if (length(population) <= 1) return(0)
   
-  # Calculate pairwise Jaccard distances between individuals
-  n_pop <- length(population)
-  distances <- numeric(n_pop * (n_pop - 1) / 2)
-  idx <- 1
+  # Mark the sites each individual selects, so that shared sites are counted
+  # for all pairs at once
+  sites <- sort(unique(unlist(population)))
+  membership <- vapply(population, function(individual) {
+    as.numeric(sites %in% individual)
+  }, numeric(length(sites)))
+  membership <- matrix(membership, nrow = length(sites))
   
-  for (i in seq_len(n_pop - 1)) {
-    for (j in (i + 1):n_pop) {
-      # Jaccard distance = 1 - (intersection / union)
-      intersection <- length(intersect(population[[i]], population[[j]]))
-      union <- length(union(population[[i]], population[[j]]))
-      distances[idx] <- 1 - (intersection / union)
-      idx <- idx + 1
-    }
-  }
+  shared <- crossprod(membership)
+  size <- diag(shared)
+  pairs <- upper.tri(shared)
+  union_size <- outer(size, size, "+") - shared
   
-  mean(distances)
+  # Jaccard distance = 1 - (intersection / union)
+  mean(1 - shared[pairs] / union_size[pairs])
 }
 
 #' Check convergence criteria for genetic algorithm
@@ -798,6 +812,9 @@ check_ga_convergence <- function(fitness_history, generation,
 #' @param existing_sites Existing accessible sites (optional)
 #'
 #' @return List of spatial quality metrics
+#' @examples
+#' sites <- data.frame(x = c(10, 40, 80, 60, 20), y = c(15, 70, 30, 90, 50))
+#' calculate_spatial_metrics(sites)
 #' @export
 calculate_spatial_metrics <- function(sites, existing_sites = NULL) {
   if (!is.data.frame(sites) || !all(c("x", "y") %in% names(sites))) {
@@ -934,6 +951,10 @@ nearest_existing_distances <- function(sites, existing_sites) {
 #' @param min_distance Minimum allowed distance between sites
 #'
 #' @return Logical vector indicating which candidates satisfy constraints
+#' @examples
+#' sites <- data.frame(x = c(10, 40, 80, 60, 20), y = c(15, 70, 30, 90, 50))
+#' selected <- data.frame(x = 15, y = 20)
+#' enforce_minimum_distance(sites, selected, min_distance = 30)
 #' @export
 enforce_minimum_distance <- function(candidate_sites, selected_sites = NULL, 
                                    min_distance) {

@@ -17,3 +17,7 @@ Normalized criteria matrix
 \description{
 Normalize criteria matrix to 0-1 scale
 }
+\examples{
+criteria <- cbind(similarity = c(0.9, 0.7, 0.8), spatial = c(0.4, 0.8, 0.6))
+normalize_criteria_matrix(criteria)
+}

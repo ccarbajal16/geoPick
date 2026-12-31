@@ -50,3 +50,17 @@ This function evaluates one fixed spatial split. For blocked
 cross-validation, rebuild the design inside each training split before
 calling this function. Do not tune weights on the evaluation blocks.
 }
+\examples{
+r <- terra::rast(nrows = 1, ncols = 9, xmin = 0, xmax = 90,
+                 ymin = 0, ymax = 10, crs = "EPSG:32618")
+r <- terra::setValues(r, c(0, 0.5, 0.25, 1, 0.4, 0.25, 0.6, 0.2, 0.8))
+sites <- data.frame(site_id = letters[1:9], x = seq(5, 85, 10), y = 5)
+design <- ecssr_design(sites[c(1, 2, 4, 5), ], c("b", "e"),
+                       candidates = sites[c(3, 6, 7), ],
+                       raster_data = r, buffer_distance = 22)
+
+# Measurements at the visited sites and in a separate holdout area
+measured <- transform(sites, response = c(3, 4, 3.5, 5, 3.8, 3.5, 4.2, 3.4, 4.6))
+result <- validate_ecssr(design, measured[1:7, ], measured[8:9, ], r)
+result$metrics
+}
