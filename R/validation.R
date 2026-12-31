@@ -15,10 +15,10 @@ validate_algorithm_improvements <- function(test_sites,
                                           buffer_distance = 250,
                                           n_iterations = 5) {
   
-  cat("=== Algorithm Validation ===\n")
-  cat("Test sites:", nrow(test_sites), "\n")
-  cat("Validation iterations:", n_iterations, "\n")
-  cat("Buffer distance:", buffer_distance, "map units\n\n")
+  inform("=== Algorithm Validation ===\n")
+  inform("Test sites:", nrow(test_sites), "\n")
+  inform("Validation iterations:", n_iterations, "\n")
+  inform("Buffer distance:", buffer_distance, "map units\n\n")
   
   # Initialize validation results
   validation_results <- list()
@@ -33,16 +33,16 @@ validate_algorithm_improvements <- function(test_sites,
   optimized_config$similarity$method <- "mahalanobis"
   optimized_config$spatial$optimization_method <- "simulated_annealing"
   
-  cat("Comparing configurations:\n")
-  cat("Baseline: euclidean similarity, weighted candidate ranking\n")
-  cat("Optimized: mahalanobis similarity, weighted candidate ranking\n\n")
+  inform("Comparing configurations:\n")
+  inform("Baseline: euclidean similarity, weighted candidate ranking\n")
+  inform("Optimized: mahalanobis similarity, weighted candidate ranking\n\n")
   
   # Run validation iterations
   baseline_results <- list()
   optimized_results <- list()
   
   for (i in seq_len(n_iterations)) {
-    cat("Validation iteration", i, "of", n_iterations, "\n")
+    inform("Validation iteration", i, "of", n_iterations, "\n")
     
     # Test subset of sites for each iteration
     test_subset <- test_sites[sample(nrow(test_sites), 
@@ -512,33 +512,33 @@ generate_executive_summary <- function(validation_analysis) {
 #' @param validation_analysis Validation analysis results
 print_validation_summary <- function(validation_analysis) {
   
-  cat("\n=== Validation Summary ===\n")
+  inform("\n=== Validation Summary ===\n")
   
   # Performance improvements
   perf <- validation_analysis$performance_comparison
-  cat("Performance Improvements:\n")
-  cat("  Processing time: ", 
-      round(perf$processing_time$improvement_percent, 1), "% faster\n")
-  cat("  Speedup factor: ", 
-      round(perf$processing_time$speedup_factor, 2), "x\n")
-  cat("  Success rate: ", 
-      round(perf$success_rate$improvement_percent, 1), "% better\n")
+  inform("Performance Improvements:\n")
+  inform("  Processing time: ", 
+         round(perf$processing_time$improvement_percent, 1), "% faster\n")
+  inform("  Speedup factor: ", 
+         round(perf$processing_time$speedup_factor, 2), "x\n")
+  inform("  Success rate: ", 
+         round(perf$success_rate$improvement_percent, 1), "% better\n")
   
   # Quality improvements
   qual <- validation_analysis$quality_comparison
-  cat("\nQuality Improvements:\n")
-  cat("  Similarity scores: ", 
-      round(qual$similarity_scores$improvement_percent, 1), "% better\n")
-  cat("  Spatial scores: ", 
-      round(qual$spatial_scores$improvement_percent, 1), "% better\n")
-  cat("  Composite scores: ", 
-      round(qual$composite_scores$improvement_percent, 1), "% better\n")
+  inform("\nQuality Improvements:\n")
+  inform("  Similarity scores: ", 
+         round(qual$similarity_scores$improvement_percent, 1), "% better\n")
+  inform("  Spatial scores: ", 
+         round(qual$spatial_scores$improvement_percent, 1), "% better\n")
+  inform("  Composite scores: ", 
+         round(qual$composite_scores$improvement_percent, 1), "% better\n")
   
   # Overall assessment
   assessment <- validation_analysis$improvement_assessment
-  cat("\nOverall Assessment: ", assessment$overall_assessment, "\n")
+  inform("\nOverall Assessment: ", assessment$overall_assessment, "\n")
   
-  cat("\n")
+  inform("\n")
 }
 
 #' Create benchmark datasets for testing
@@ -553,9 +553,9 @@ create_benchmark_dataset <- function(n_sites = 20,
                                    raster_extent = c(0, 100, 0, 100),
                                    n_layers = 5) {
   
-  cat("Creating benchmark dataset...\n")
-  cat("Sites:", n_sites, "\n")
-  cat("Environmental layers:", n_layers, "\n")
+  inform("Creating benchmark dataset...\n")
+  inform("Sites:", n_sites, "\n")
+  inform("Environmental layers:", n_layers, "\n")
   
   # Create test sites
   test_sites <- data.frame(
@@ -582,7 +582,7 @@ create_benchmark_dataset <- function(n_sites = 20,
     )
   )
   
-  cat("Benchmark dataset created successfully!\n")
+  inform("Benchmark dataset created successfully!\n")
   
   benchmark_dataset
 }

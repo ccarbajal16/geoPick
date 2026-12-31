@@ -39,12 +39,12 @@ optimize_alternative_sites <- function(inaccessible_sites,
   )
   
   # Apply adaptive algorithm selection
-  cat("=== Optimized Alternative Sites Selection ===\n")
-  cat("Processing", n_sites, "inaccessible sites\n")
-  cat("Buffer distance:", buffer_distance, "map units\n")
-  cat("Environmental layers:", terra::nlyr(raster_data), "\n\n")
+  inform("=== Optimized Alternative Sites Selection ===\n")
+  inform("Processing", n_sites, "inaccessible sites\n")
+  inform("Buffer distance:", buffer_distance, "map units\n")
+  inform("Environmental layers:", terra::nlyr(raster_data), "\n\n")
   
-  cat("Analyzing problem characteristics for adaptive optimization...\n")
+  inform("Analyzing problem characteristics for adaptive optimization...\n")
   # Only adapt the similarity metric. Set optimizers and iteration tuning
   # belong to joint selection, not an exact ranking of individual candidates.
   analysis <- analyze_problem_characteristics(inaccessible_sites, raster_data,
@@ -57,9 +57,9 @@ optimize_alternative_sites <- function(inaccessible_sites,
     adaptive_config$similarity$method <- "gower"
   }
   
-  cat("Similarity method:", adaptive_config$similarity$method, "\n")
-  cat("Selection strategy:", adaptive_config$selection$selection_strategy, "\n")
-  cat("Similarity threshold:", adaptive_config$similarity$threshold, "\n\n")
+  inform("Similarity method:", adaptive_config$similarity$method, "\n")
+  inform("Selection strategy:", adaptive_config$selection$selection_strategy, "\n")
+  inform("Similarity threshold:", adaptive_config$similarity$threshold, "\n\n")
   
   # Candidate scoring is vectorized within each site; the site loop is serial.
   adaptive_config$performance$parallel_processing <- FALSE
@@ -69,12 +69,6 @@ optimize_alternative_sites <- function(inaccessible_sites,
   tryCatch({
     # Process each inaccessible site
     for (i in seq_len(n_sites)) {
-      # Check for user interruption
-      progress_tracker <- check_user_interrupt(progress_tracker)
-      if (progress_tracker$interrupted) {
-        break
-      }
-      
       site_start_time <- Sys.time()
       
       # Extract site coordinates
@@ -148,7 +142,7 @@ optimize_alternative_sites <- function(inaccessible_sites,
     
   }, error = function(e) {
     # Handle critical processing errors
-    cat("\nCritical error during processing:", e$message, "\n")
+    inform("\nCritical error during processing:", e$message, "\n")
     stop("Processing terminated due to critical error: ", e$message,
          call. = FALSE)
     
@@ -168,15 +162,15 @@ optimize_alternative_sites <- function(inaccessible_sites,
   )
   
   # Display completion summary
-  cat("=== OPTIMIZATION COMPLETE ===\n")
-  cat("Processing time:", round(compiled_results$processing_info$processing_time, 2),
-      "seconds\n")
-  cat("Success rate:", round(compiled_results$quality_metrics$success_rate * 100, 1),
-      "%\n")
+  inform("=== OPTIMIZATION COMPLETE ===\n")
+  inform("Processing time:", round(compiled_results$processing_info$processing_time, 2),
+         "seconds\n")
+  inform("Success rate:", round(compiled_results$quality_metrics$success_rate * 100, 1),
+         "%\n")
   if (length(processing_errors) > 0) {
-    cat("Errors encountered:", length(processing_errors), "\n")
+    inform("Errors encountered:", length(processing_errors), "\n")
   }
-  cat("\n")
+  inform("\n")
   
   compiled_results
 }
@@ -662,8 +656,8 @@ select_optimal_algorithms <- function(inaccessible_sites, raster_data, config,
   
   if (optimal_similarity_method != config$similarity$method) {
     adaptive_config$similarity$method <- optimal_similarity_method
-    cat("Adaptive selection: Changed similarity method to",
-        optimal_similarity_method, "\n")
+    inform("Adaptive selection: Changed similarity method to",
+           optimal_similarity_method, "\n")
   }
   
   # Select spatial optimization method based on problem size
@@ -675,8 +669,8 @@ select_optimal_algorithms <- function(inaccessible_sites, raster_data, config,
   
   if (optimal_spatial_method != config$spatial$optimization_method) {
     adaptive_config$spatial$optimization_method <- optimal_spatial_method
-    cat("Adaptive selection: Changed spatial method to",
-        optimal_spatial_method, "\n")
+    inform("Adaptive selection: Changed spatial method to",
+           optimal_spatial_method, "\n")
   }
   
   # Adjust parameters based on problem complexity
@@ -1004,15 +998,15 @@ tune_similarity_parameters <- function(config, problem_analysis) {
   # Set categorical variables if detected
   if (data_chars$has_categorical && length(config$similarity$categorical_vars) == 0) {
     config$similarity$categorical_vars <- data_chars$categorical_vars
-    cat("Adaptive tuning: Set categorical variables:",
-        paste(data_chars$categorical_vars, collapse = ", "), "\n")
+    inform("Adaptive tuning: Set categorical variables:",
+           paste(data_chars$categorical_vars, collapse = ", "), "\n")
   }
   
   # Adjust normalization method based on correlation structure
   if (data_chars$correlation_structure == "high" &&
       config$similarity$normalization_method != "robust") {
     config$similarity$normalization_method <- "robust"
-    cat("Adaptive tuning: Changed to robust normalization for high correlation\n")
+    inform("Adaptive tuning: Changed to robust normalization for high correlation\n")
   }
   
   config
@@ -1030,13 +1024,13 @@ tune_spatial_parameters <- function(config, problem_analysis) {
   if (problem_analysis$problem_size == "large") {
     # Reduce iterations for large problems
     config$spatial$max_iterations <- min(config$spatial$max_iterations, 500)
-    cat("Adaptive tuning: Reduced max iterations to",
-        config$spatial$max_iterations, "for large problem\n")
+    inform("Adaptive tuning: Reduced max iterations to",
+           config$spatial$max_iterations, "for large problem\n")
   } else if (problem_analysis$problem_size == "small") {
     # Increase iterations for small problems if resources allow
     config$spatial$max_iterations <- max(config$spatial$max_iterations, 1000)
-    cat("Adaptive tuning: Increased max iterations to",
-        config$spatial$max_iterations, "for small problem\n")
+    inform("Adaptive tuning: Increased max iterations to",
+           config$spatial$max_iterations, "for small problem\n")
   }
   
   # Tune simulated annealing parameters if selected
@@ -1069,21 +1063,21 @@ tune_performance_parameters <- function(config, problem_analysis) {
     config$performance$memory_efficient <- TRUE
     config$performance$max_memory_gb <- max(config$performance$max_memory_gb,
                                           estimated_memory * 1.2)
-    cat("Adaptive tuning: Enabled memory efficient processing\n")
-    cat("Adaptive tuning: Increased memory limit to",
-        config$performance$max_memory_gb, "GB\n")
+    inform("Adaptive tuning: Enabled memory efficient processing\n")
+    inform("Adaptive tuning: Increased memory limit to",
+           config$performance$max_memory_gb, "GB\n")
   }
   
   # Disable parallel processing for small problems
   if (problem_analysis$problem_size == "small" && problem_analysis$n_sites < 5) {
     config$performance$parallel_processing <- FALSE
-    cat("Adaptive tuning: Disabled parallel processing for small problem\n")
+    inform("Adaptive tuning: Disabled parallel processing for small problem\n")
   }
   
   # Adjust progress tracking frequency
   if (problem_analysis$problem_size == "large") {
     config$performance$progress_tracking <- TRUE
-    cat("Adaptive tuning: Enabled progress tracking for large problem\n")
+    inform("Adaptive tuning: Enabled progress tracking for large problem\n")
   }
   
   config
@@ -1106,7 +1100,7 @@ implement_fallback_strategy <- function(error_info, config, site_coords,
     "No candidate sites found in buffer" = function() {
       # Strategy 1: Increase buffer distance
       expanded_buffer <- buffer_distance * 1.5
-      cat("Fallback: Expanding buffer to", expanded_buffer, "m\n")
+      inform("Fallback: Expanding buffer to", expanded_buffer, "m\n")
       
       tryCatch({
         extract_candidate_sites_from_buffer(
@@ -1122,8 +1116,8 @@ implement_fallback_strategy <- function(error_info, config, site_coords,
       # Strategy 2: Lower similarity threshold
       relaxed_config <- config
       relaxed_config$similarity$threshold <- max(0.5, config$similarity$threshold - 0.2)
-      cat("Fallback: Lowering similarity threshold to",
-          relaxed_config$similarity$threshold, "\n")
+      inform("Fallback: Lowering similarity threshold to",
+             relaxed_config$similarity$threshold, "\n")
       
       # Return modified config for retry
       relaxed_config
@@ -1134,7 +1128,7 @@ implement_fallback_strategy <- function(error_info, config, site_coords,
       memory_config <- config
       memory_config$performance$memory_efficient <- TRUE
       memory_config$performance$parallel_processing <- FALSE
-      cat("Fallback: Enabling memory efficient processing\n")
+      inform("Fallback: Enabling memory efficient processing\n")
       
       memory_config
     },
@@ -1143,7 +1137,7 @@ implement_fallback_strategy <- function(error_info, config, site_coords,
       # Strategy 4: Fall back to random selection
       fallback_config <- config
       fallback_config$spatial$optimization_method <- "random"
-      cat("Fallback: Using random spatial selection\n")
+      inform("Fallback: Using random spatial selection\n")
       
       fallback_config
     }
@@ -1161,13 +1155,13 @@ implement_fallback_strategy <- function(error_info, config, site_coords,
   # Find matching fallback strategy
   for (pattern in names(fallback_strategies)) {
     if (grepl(pattern, error_message, ignore.case = TRUE)) {
-      cat("Applying fallback strategy for:", pattern, "\n")
+      inform("Applying fallback strategy for:", pattern, "\n")
       return(fallback_strategies[[pattern]]())
     }
   }
   
   # Retry with a simpler metric without changing eligibility or priorities.
-  cat("Applying generic fallback strategy\n")
+  inform("Applying generic fallback strategy\n")
   config$similarity$method <- "euclidean"
   config
 }
@@ -1206,9 +1200,9 @@ validate_optimization_results <- function(results,
   
   validation_start_time <- Sys.time()
   
-  cat("=== RESULT VALIDATION ===\n")
-  cat("Validation level:", validation_level, "\n")
-  cat("Validating", nrow(results$alternative_sites), "alternative sites\n\n")
+  inform("=== RESULT VALIDATION ===\n")
+  inform("Validation level:", validation_level, "\n")
+  inform("Validating", nrow(results$alternative_sites), "alternative sites\n\n")
   
   # Initialize validation results
   validation_results <- list(
@@ -1222,49 +1216,49 @@ validate_optimization_results <- function(results,
   )
   
   # Requirement 4.1: Detailed similarity statistics
-  cat("Validating Requirement 4.1: Similarity statistics...\n")
+  inform("Validating Requirement 4.1: Similarity statistics...\n")
   req_4_1_validation <- validate_similarity_statistics_requirement(
     results, original_sites, environmental_data
   )
   validation_results$requirement_compliance$req_4_1 <- req_4_1_validation
   
   # Requirement 4.2: Spatial distribution metrics
-  cat("Validating Requirement 4.2: Spatial distribution metrics...\n")
+  inform("Validating Requirement 4.2: Spatial distribution metrics...\n")
   req_4_2_validation <- validate_spatial_distribution_requirement(
     results, original_sites
   )
   validation_results$requirement_compliance$req_4_2 <- req_4_2_validation
   
   # Requirement 4.3: Variable-specific similarity breakdowns
-  cat("Validating Requirement 4.3: Variable-specific breakdowns...\n")
+  inform("Validating Requirement 4.3: Variable-specific breakdowns...\n")
   req_4_3_validation <- validate_variable_breakdown_requirement(
     results, original_sites, environmental_data
   )
   validation_results$requirement_compliance$req_4_3 <- req_4_3_validation
   
   # Requirement 4.4: Diagnostic information for failures
-  cat("Validating Requirement 4.4: Diagnostic information...\n")
+  inform("Validating Requirement 4.4: Diagnostic information...\n")
   req_4_4_validation <- validate_diagnostic_information_requirement(
     results, original_sites
   )
   validation_results$requirement_compliance$req_4_4 <- req_4_4_validation
   
   # Requirement 4.5: Confidence intervals and uncertainty measures
-  cat("Validating Requirement 4.5: Confidence intervals...\n")
+  inform("Validating Requirement 4.5: Confidence intervals...\n")
   req_4_5_validation <- validate_confidence_intervals_requirement(
     results
   )
   validation_results$requirement_compliance$req_4_5 <- req_4_5_validation
   
   # Overall data integrity validation
-  cat("Validating data integrity...\n")
+  inform("Validating data integrity...\n")
   validation_results$data_integrity <- validate_data_integrity(
     results, original_sites, environmental_data
   )
   
   # Performance validation (if comprehensive level)
   if (validation_level == "comprehensive") {
-    cat("Performing comprehensive performance validation...\n")
+    inform("Performing comprehensive performance validation...\n")
     validation_results$performance_validation <- calculate_performance_metrics(
       results, results$processing_info
     )
@@ -1287,9 +1281,9 @@ validate_optimization_results <- function(results,
     difftime(validation_end_time, validation_start_time, units = "secs")
   )
   
-  cat("\n=== VALIDATION COMPLETE ===\n")
-  cat("Overall quality score:", validation_results$quality_assessment$overall_score, "/100\n")
-  cat("Validation time:", round(validation_results$validation_time, 2), "seconds\n\n")
+  inform("\n=== VALIDATION COMPLETE ===\n")
+  inform("Overall quality score:", validation_results$quality_assessment$overall_score, "/100\n")
+  inform("Validation time:", round(validation_results$validation_time, 2), "seconds\n\n")
   
   class(validation_results) <- "validation_results"
   validation_results
@@ -1317,7 +1311,7 @@ create_standardized_output <- function(results,
     stop("results must be a selection_results object")
   }
   
-  cat("Creating standardized output format:", output_format, "\n")
+  inform("Creating standardized output format:", output_format, "\n")
   
   # Base output structure
   standardized_output <- list(
@@ -1365,14 +1359,15 @@ create_standardized_output <- function(results,
 #' existing R workflows, GIS software, and reporting systems.
 #'
 #' @param results selection_results or standardized_output object
-#' @param export_path Base path for exported files
-#' @param export_formats Vector of export formats: "csv", "shapefile", "rds", "json"
+#' @param export_path Base path for exported files, such as
+#'   `file.path(tempdir(), "sites")`. Suffixes and extensions are added to it.
+#' @param export_formats Vector of export formats: "csv", "rds", "json"
 #' @param include_diagnostics Logical: include diagnostic files
 #'
 #' @return List with export file paths and status
 #' @export
 export_results_for_integration <- function(results,
-                                         export_path = "alternative_sites_results",
+                                         export_path,
                                          export_formats = c("csv", "rds"),
                                          include_diagnostics = TRUE) {
   
@@ -1392,8 +1387,8 @@ export_results_for_integration <- function(results,
     diagnostics <- results$diagnostics
   }
   
-  cat("Exporting results to:", export_path, "\n")
-  cat("Export formats:", paste(export_formats, collapse = ", "), "\n")
+  inform("Exporting results to:", export_path, "\n")
+  inform("Export formats:", paste(export_formats, collapse = ", "), "\n")
   
   export_status <- list(
     export_timestamp = Sys.time(),
@@ -1410,34 +1405,41 @@ export_results_for_integration <- function(results,
   
   # Export alternative sites in requested formats
   for (format in export_formats) {
-    tryCatch({
-      exported_file <- export_single_format(
+    exported_file <- tryCatch(
+      export_single_format(
         alternative_sites, quality_metrics, diagnostics,
         export_path, format, include_diagnostics
-      )
+      ),
+      error = function(e) e
+    )
+    if (inherits(exported_file, "error")) {
+      export_status$export_errors[[format]] <- conditionMessage(exported_file)
+      warning("Could not export ", format, " format: ",
+              conditionMessage(exported_file), call. = FALSE)
+    } else {
       export_status$exported_files[[format]] <- exported_file
-      cat("Exported", format, "format successfully\n")
-    }, error = function(e) {
-      export_status$export_errors[[format]] <- e$message
-      cat("Error exporting", format, "format:", e$message, "\n")
-    })
+      inform("Exported", format, "format successfully\n")
+    }
   }
   
   # Create summary report
   if (include_diagnostics) {
-    tryCatch({
-      summary_file <- create_export_summary_report(
-        results, export_path, export_status
-      )
+    summary_file <- tryCatch(
+      create_export_summary_report(results, export_path, export_status),
+      error = function(e) e
+    )
+    if (inherits(summary_file, "error")) {
+      export_status$export_errors$summary_report <- conditionMessage(summary_file)
+      warning("Could not write the export summary: ",
+              conditionMessage(summary_file), call. = FALSE)
+    } else {
       export_status$exported_files$summary_report <- summary_file
-    }, error = function(e) {
-      export_status$export_errors$summary_report <- e$message
-    })
+    }
   }
   
-  cat("Export complete. Files created:", length(export_status$exported_files), "\n")
+  inform("Export complete. Files created:", length(export_status$exported_files), "\n")
   if (length(export_status$export_errors) > 0) {
-    cat("Export errors:", length(export_status$export_errors), "\n")
+    inform("Export errors:", length(export_status$export_errors), "\n")
   }
   
   class(export_status) <- "export_status"

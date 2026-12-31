@@ -6,7 +6,7 @@
 \usage{
 export_results_for_integration(
   results,
-  export_path = "alternative_sites_results",
+  export_path,
   export_formats = c("csv", "rds"),
   include_diagnostics = TRUE
 )
@@ -14,9 +14,10 @@ export_results_for_integration(
 \arguments{
 \item{results}{selection_results or standardized_output object}
 
-\item{export_path}{Base path for exported files}
+\item{export_path}{Base path for exported files, such as
+\code{file.path(tempdir(), "sites")}. Suffixes and extensions are added to it.}
 
-\item{export_formats}{Vector of export formats: "csv", "shapefile", "rds", "json"}
+\item{export_formats}{Vector of export formats: "csv", "rds", "json"}
 
 \item{include_diagnostics}{Logical: include diagnostic files}
 }

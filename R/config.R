@@ -242,16 +242,15 @@ create_progress_tracker <- function(total_sites, enable_progress = TRUE,
     enable_progress = enable_progress,
     update_interval = update_interval,
     memory_usage = list(),
-    processing_times = numeric(0),
-    interrupted = FALSE
+    processing_times = numeric(0)
   )
   
   class(progress_tracker) <- "progress_tracker"
   
   if (enable_progress) {
-    cat("=== Progress Tracking Initialized ===\n")
-    cat("Total sites to process:", total_sites, "\n")
-    cat("Start time:", format(progress_tracker$start_time), "\n\n")
+    inform("=== Progress Tracking Initialized ===\n")
+    inform("Total sites to process:", total_sites, "\n")
+    inform("Start time:", format(progress_tracker$start_time), "\n\n")
   }
   
   progress_tracker
@@ -777,24 +776,24 @@ display_progress <- function(progress_tracker) {
                         "]")
   
   # Format output
-  cat("\r", progress_bar, 
-      sprintf(" %5.1f%% (%d/%d)", percent_complete, 
-              progress_tracker$completed_sites, progress_tracker$total_sites),
-      sprintf(" | Success: %5.1f%%", success_rate),
-      sprintf(" | Elapsed: %s", format_duration(elapsed_time)))
+  inform("\r", progress_bar, 
+         sprintf(" %5.1f%% (%d/%d)", percent_complete, 
+                 progress_tracker$completed_sites, progress_tracker$total_sites),
+         sprintf(" | Success: %5.1f%%", success_rate),
+         sprintf(" | Elapsed: %s", format_duration(elapsed_time)))
   
   if (!is.na(estimated_remaining_time)) {
-    cat(sprintf(" | ETA: %s", format_duration(estimated_remaining_time)))
+    inform(sprintf(" | ETA: %s", format_duration(estimated_remaining_time)))
   }
   
   # Add memory usage if available
   if (length(progress_tracker$memory_usage) > 0) {
-    current_memory <- tail(progress_tracker$memory_usage, 1)[[1]]
-    cat(sprintf(" | Mem: %.1f MB", current_memory))
+    current_memory <- tail(progress_tracker$memory_usage, 1)[[1]]$memory_mb
+    inform(sprintf(" | Mem: %.1f MB", current_memory))
   }
   
   if (progress_tracker$completed_sites == progress_tracker$total_sites) {
-    cat("\n=== PROCESSING COMPLETE ===\n")
+    inform("\n=== PROCESSING COMPLETE ===\n")
   }
   
   invisible(NULL)
@@ -811,75 +810,14 @@ monitor_memory_usage <- function(progress_tracker) {
     stop("progress_tracker must be a progress_tracker object")
   }
   
-  # Get current memory usage
-  tryCatch({
-    # Try to get memory usage (works on most systems)
-    if (.Platform$OS.type == "windows") {
-      # Windows memory monitoring
-      memory_info <- system(sprintf("tasklist /FI \"PID eq %s\" /FO CSV", Sys.getpid()), 
-                           intern = TRUE, ignore.stderr = TRUE)
-      if (length(memory_info) > 1) {
-        # Parse memory from tasklist output (approximate)
-        memory_mb <- 100  # Fallback value
-      } else {
-        memory_mb <- 100
-      }
-    } else {
-      # Unix-like systems
-      memory_info <- system(paste("ps -o rss= -p", Sys.getpid()), 
-                           intern = TRUE, ignore.stderr = TRUE)
-      if (length(memory_info) > 0 && !is.na(as.numeric(memory_info[1]))) {
-        memory_mb <- as.numeric(memory_info[1]) / 1024  # Convert KB to MB
-      } else {
-        memory_mb <- 100  # Fallback
-      }
-    }
-    
-    # Store memory usage with timestamp
-    progress_tracker$memory_usage[[length(progress_tracker$memory_usage) + 1]] <- 
+  memory_mb <- get_memory_usage()
+  if (!is.na(memory_mb)) {
+    progress_tracker$memory_usage[[length(progress_tracker$memory_usage) + 1]] <-
       list(time = Sys.time(), memory_mb = memory_mb)
     
     # Keep only recent memory measurements (last 100)
-    if (length(progress_tracker$memory_usage) > 100) {
-      progress_tracker$memory_usage <- tail(progress_tracker$memory_usage, 100)
-    }
-    
-  }, error = function(e) {
-    # Memory monitoring failed, continue silently
-  })
-  
-  progress_tracker
-}
-
-#' Check for user interruption
-#'
-#' @param progress_tracker Progress tracking object
-#'
-#' @return Updated progress tracking object
-#' @export
-check_user_interrupt <- function(progress_tracker) {
-  if (!inherits(progress_tracker, "progress_tracker")) {
-    stop("progress_tracker must be a progress_tracker object")
+    progress_tracker$memory_usage <- tail(progress_tracker$memory_usage, 100)
   }
-  
-  # Check for user interrupt (Ctrl+C)
-  tryCatch({
-    # This will throw an interrupt if user pressed Ctrl+C
-    if (exists(".interrupted", envir = .GlobalEnv) && 
-        get(".interrupted", envir = .GlobalEnv)) {
-      progress_tracker$interrupted <- TRUE
-      if (progress_tracker$enable_progress) {
-        cat("\n=== USER INTERRUPT DETECTED ===\n")
-        cat("Processing will stop after current batch completes.\n")
-      }
-    }
-  }, interrupt = function(i) {
-    progress_tracker$interrupted <- TRUE
-    if (progress_tracker$enable_progress) {
-      cat("\n=== USER INTERRUPT DETECTED ===\n")
-      cat("Processing stopped by user.\n")
-    }
-  })
   
   progress_tracker
 }
@@ -927,34 +865,29 @@ finalize_progress <- function(progress_tracker) {
     total_processing_time = total_time,
     avg_processing_time = avg_processing_time,
     max_memory_usage_mb = max_memory_usage,
-    interrupted = progress_tracker$interrupted,
     start_time = progress_tracker$start_time,
     end_time = end_time
   )
   
   if (progress_tracker$enable_progress) {
-    cat("\n=== PROCESSING SUMMARY ===\n")
-    cat("Total sites:", summary_stats$total_sites, "\n")
-    cat("Completed:", summary_stats$completed_sites, "\n")
-    cat("Successful:", summary_stats$successful_sites, "\n")
-    cat("Failed:", summary_stats$failed_sites, "\n")
-    cat("Success rate:", sprintf("%.1f%%", success_rate * 100), "\n")
-    cat("Total time:", format_duration(total_time), "\n")
+    inform("\n=== PROCESSING SUMMARY ===\n")
+    inform("Total sites:", summary_stats$total_sites, "\n")
+    inform("Completed:", summary_stats$completed_sites, "\n")
+    inform("Successful:", summary_stats$successful_sites, "\n")
+    inform("Failed:", summary_stats$failed_sites, "\n")
+    inform("Success rate:", sprintf("%.1f%%", success_rate * 100), "\n")
+    inform("Total time:", format_duration(total_time), "\n")
     
     if (!is.na(avg_processing_time)) {
-      cat("Avg time per site:", sprintf("%.3f seconds", avg_processing_time), "\n")
+      inform("Avg time per site:", sprintf("%.3f seconds", avg_processing_time), "\n")
     }
     
     if (!is.na(max_memory_usage)) {
-      cat("Peak memory usage:", sprintf("%.1f MB", max_memory_usage), "\n")
+      inform("Peak memory usage:", sprintf("%.1f MB", max_memory_usage), "\n")
     }
     
-    if (summary_stats$interrupted) {
-      cat("Status: INTERRUPTED BY USER\n")
-    } else {
-      cat("Status: COMPLETED\n")
-    }
-    cat("========================\n\n")
+    inform("Status: COMPLETED\n")
+    inform("========================\n\n")
   }
   
   summary_stats
@@ -980,33 +913,4 @@ format_duration <- function(seconds) {
     sprintf("%02d:%02d", minutes, secs)
   }
 }
-
-#' Enable early termination handling
-#'
-#' @return Invisible NULL
-#' @export
-enable_early_termination <- function() {
-  # Set up interrupt handler
-  assign(".interrupted", FALSE, envir = .GlobalEnv)
-  
-  # Register cleanup function
-  reg.finalizer(.GlobalEnv, function(e) {
-    if (exists(".interrupted", envir = .GlobalEnv)) {
-      rm(".interrupted", envir = .GlobalEnv)
-    }
-  }, onexit = TRUE)
-  
-  invisible(NULL)
-}
-
-#' Disable early termination handling
-#'
-#' @return Invisible NULL
-#' @export
-disable_early_termination <- function() {
-  if (exists(".interrupted", envir = .GlobalEnv)) {
-    rm(".interrupted", envir = .GlobalEnv)
-  }
-  
-  invisible(NULL)
-}
+

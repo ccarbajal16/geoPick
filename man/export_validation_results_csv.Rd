@@ -4,12 +4,15 @@
 \alias{export_validation_results_csv}
 \title{Export validation results to CSV}
 \usage{
-export_validation_results_csv(validation_results, output_dir = ".")
+export_validation_results_csv(validation_results, output_dir)
 }
 \arguments{
 \item{validation_results}{Validation results}
 
-\item{output_dir}{Directory to save CSV files}
+\item{output_dir}{Directory to save CSV files, created if needed}
+}
+\value{
+No return value, called to write the CSV files
 }
 \description{
 Export validation results to CSV

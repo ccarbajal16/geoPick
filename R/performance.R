@@ -17,16 +17,16 @@ profile_optimization_performance <- function(inaccessible_sites,
                                            buffer_distance = 250,
                                            profile_iterations = 5) {
   
-  cat("=== Performance Profiling ===\n")
-  cat("Profiling iterations:", profile_iterations, "\n")
-  cat("Test sites:", nrow(inaccessible_sites), "\n")
-  cat("Environmental layers:", terra::nlyr(raster_data), "\n\n")
+  inform("=== Performance Profiling ===\n")
+  inform("Profiling iterations:", profile_iterations, "\n")
+  inform("Test sites:", nrow(inaccessible_sites), "\n")
+  inform("Environmental layers:", terra::nlyr(raster_data), "\n\n")
   
   # Initialize profiling results
   profiling_results <- list()
   
   # Profile main optimization function
-  cat("Profiling main optimization function...\n")
+  inform("Profiling main optimization function...\n")
   main_times <- numeric(profile_iterations)
   
   for (i in seq_len(profile_iterations)) {
@@ -51,7 +51,7 @@ profile_optimization_performance <- function(inaccessible_sites,
   )
   
   # Profile individual components
-  cat("Profiling individual components...\n")
+  inform("Profiling individual components...\n")
   
   # Test single site processing
   test_site <- c(inaccessible_sites$x[1], inaccessible_sites$y[1])
@@ -75,7 +75,7 @@ profile_optimization_performance <- function(inaccessible_sites,
   profiling_results$spatial_optimization <- spatial_times
   
   # Memory usage profiling
-  cat("Profiling memory usage...\n")
+  inform("Profiling memory usage...\n")
   memory_profile <- profile_memory_usage(
     inaccessible_sites, raster_data, config, buffer_distance
   )
@@ -347,7 +347,7 @@ generate_performance_recommendations <- function(profiling_results) {
   
   # Analyze memory usage
   memory_usage <- profiling_results$memory_usage
-  if (!is.null(memory_usage) && memory_usage$peak_memory_mb > 1000) {
+  if (isTRUE(memory_usage$peak_memory_mb > 1000)) {
     recommendations$memory <- c(
       "High memory usage detected (>1GB)",
       "Process sites in smaller batches",
@@ -371,42 +371,42 @@ generate_performance_recommendations <- function(profiling_results) {
 #'
 #' @param profiling_results Profiling results
 print_profiling_summary <- function(profiling_results) {
-  cat("\n=== Performance Profiling Summary ===\n")
+  inform("\n=== Performance Profiling Summary ===\n")
   
   # Main function performance
   main_perf <- profiling_results$main_function
-  cat("Main Function Performance:\n")
-  cat("  Mean time:", round(main_perf$mean_time, 3), "seconds\n")
-  cat("  Range:", round(main_perf$min_time, 3), "-", 
-      round(main_perf$max_time, 3), "seconds\n")
+  inform("Main Function Performance:\n")
+  inform("  Mean time:", round(main_perf$mean_time, 3), "seconds\n")
+  inform("  Range:", round(main_perf$min_time, 3), "-", 
+         round(main_perf$max_time, 3), "seconds\n")
   
   # Component performance
-  cat("\nComponent Performance:\n")
+  inform("\nComponent Performance:\n")
   
   if (!is.na(profiling_results$candidate_extraction$mean_time)) {
-    cat("  Candidate extraction:", 
-        round(profiling_results$candidate_extraction$mean_time, 3), "s\n")
+    inform("  Candidate extraction:", 
+           round(profiling_results$candidate_extraction$mean_time, 3), "s\n")
   }
   
   if (!is.na(profiling_results$similarity_calculation$mean_time)) {
-    cat("  Similarity calculation:", 
-        round(profiling_results$similarity_calculation$mean_time, 3), "s\n")
+    inform("  Similarity calculation:", 
+           round(profiling_results$similarity_calculation$mean_time, 3), "s\n")
   }
   
   if (!is.na(profiling_results$spatial_optimization$mean_time)) {
-    cat("  Spatial optimization:", 
-        round(profiling_results$spatial_optimization$mean_time, 3), "s\n")
+    inform("  Spatial optimization:", 
+           round(profiling_results$spatial_optimization$mean_time, 3), "s\n")
   }
   
   # Memory usage
   memory_usage <- profiling_results$memory_usage
   if (!is.null(memory_usage)) {
-    cat("\nMemory Usage:\n")
-    cat("  Peak memory:", round(memory_usage$peak_memory_mb, 1), "MB\n")
-    cat("  Memory increase:", round(memory_usage$memory_increase_mb, 1), "MB\n")
+    inform("\nMemory Usage:\n")
+    inform("  Peak memory:", round(memory_usage$peak_memory_mb, 1), "MB\n")
+    inform("  Memory increase:", round(memory_usage$memory_increase_mb, 1), "MB\n")
   }
   
-  cat("\n")
+  inform("\n")
 }
 
 #' Implement performance optimizations for critical functions
@@ -417,7 +417,7 @@ print_profiling_summary <- function(profiling_results) {
 #' @export
 implement_performance_optimizations <- function(config = create_optimization_config()) {
   
-  cat("=== Implementing Performance Optimizations ===\n")
+  inform("=== Implementing Performance Optimizations ===\n")
   
   # Create optimized configuration
   optimized_config <- config
@@ -426,29 +426,29 @@ implement_performance_optimizations <- function(config = create_optimization_con
   if (is.null(config$problem_analysis) || 
       config$problem_analysis$problem_size == "large") {
     optimized_config$similarity$method <- "euclidean"
-    cat("Switched to euclidean distance for better performance\n")
+    inform("Switched to euclidean distance for better performance\n")
   }
   
   # Optimization 2: Reduce spatial optimization iterations for speed
   if (optimized_config$spatial$max_iterations > 500) {
     optimized_config$spatial$max_iterations <- 500
-    cat("Reduced spatial optimization iterations to 500\n")
+    inform("Reduced spatial optimization iterations to 500\n")
   }
   
   # Optimization 3: Enable parallel processing
   optimized_config$performance$parallel_processing <- TRUE
   optimized_config$performance$max_memory_gb <- 4
-  cat("Enabled parallel processing with 4GB memory limit\n")
+  inform("Enabled parallel processing with 4GB memory limit\n")
   
   # Optimization 4: Enable progress tracking
   optimized_config$performance$progress_tracking <- TRUE
-  cat("Enabled progress tracking\n")
+  inform("Enabled progress tracking\n")
   
   # Optimization 5: Implement early termination
   optimized_config$performance$early_termination <- TRUE
-  cat("Enabled early termination for optimization algorithms\n")
+  inform("Enabled early termination for optimization algorithms\n")
   
-  cat("\nPerformance optimizations implemented successfully!\n\n")
+  inform("\nPerformance optimizations implemented successfully!\n\n")
   
   optimized_config
 }
@@ -462,11 +462,11 @@ implement_performance_optimizations <- function(config = create_optimization_con
 #' @export
 optimize_memory_usage <- function(raster_data, max_memory_gb = 4) {
   
-  cat("=== Memory Usage Optimization ===\n")
+  inform("=== Memory Usage Optimization ===\n")
   
   # Calculate raster memory requirements
   raster_size_gb <- estimate_raster_memory_usage(raster_data)
-  cat("Estimated raster memory usage:", round(raster_size_gb, 2), "GB\n")
+  inform("Estimated raster memory usage:", round(raster_size_gb, 2), "GB\n")
   
   optimization_strategy <- list()
   
@@ -478,8 +478,8 @@ optimize_memory_usage <- function(raster_data, max_memory_gb = 4) {
     )
     optimization_strategy$use_temp_files <- TRUE
     
-    cat("Using streaming processing with chunk size:",
-        optimization_strategy$chunk_size, "\n")
+    inform("Using streaming processing with chunk size:",
+           optimization_strategy$chunk_size, "\n")
     
   } else if (raster_size_gb > max_memory_gb * 0.5) {
     # Medium raster - use efficient caching
@@ -487,15 +487,15 @@ optimize_memory_usage <- function(raster_data, max_memory_gb = 4) {
     optimization_strategy$cache_size <- max_memory_gb * 0.3
     optimization_strategy$use_temp_files <- FALSE
     
-    cat("Using cached processing with",
-        round(optimization_strategy$cache_size, 1), "GB cache\n")
+    inform("Using cached processing with",
+           round(optimization_strategy$cache_size, 1), "GB cache\n")
     
   } else {
     # Small raster - load entirely in memory
     optimization_strategy$method <- "in_memory"
     optimization_strategy$preload_data <- TRUE
     
-    cat("Using in-memory processing (raster fits in memory)\n")
+    inform("Using in-memory processing (raster fits in memory)\n")
   }
   
   # Additional memory optimizations
@@ -504,10 +504,10 @@ optimize_memory_usage <- function(raster_data, max_memory_gb = 4) {
     raster_size_gb, max_memory_gb
   )
   
-  cat("Garbage collection every", optimization_strategy$gc_frequency, "operations\n")
-  cat("Processing batch size:", optimization_strategy$batch_size, "sites\n")
+  inform("Garbage collection every", optimization_strategy$gc_frequency, "operations\n")
+  inform("Processing batch size:", optimization_strategy$batch_size, "sites\n")
   
-  cat("\nMemory optimization strategy configured!\n\n")
+  inform("\nMemory optimization strategy configured!\n\n")
   
   optimization_strategy
 }

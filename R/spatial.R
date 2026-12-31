@@ -1052,14 +1052,14 @@ optimize_spatial_selection_fast <- function(candidate_sites,
   if (optimization_method == "auto") {
     if (n_candidates > 1000) {
       optimization_method <- "random"
-      cat("Large candidate set detected, using random selection\n")
+      inform("Large candidate set detected, using random selection\n")
     } else if (n_candidates > 500) {
       optimization_method <- "simulated_annealing"
       max_iterations <- min(max_iterations, 200)
-      cat("Medium candidate set, using fast simulated annealing\n")
+      inform("Medium candidate set, using fast simulated annealing\n")
     } else {
       optimization_method <- "genetic"
-      cat("Small candidate set, using genetic algorithm\n")
+      inform("Small candidate set, using genetic algorithm\n")
     }
   }
   
@@ -1214,8 +1214,8 @@ sample_candidates_efficiently <- function(candidate_sites,
     return(candidate_sites)
   }
   
-  cat("Sampling", max_candidates, "from", n_candidates, "candidates using", 
-      sampling_method, "method\n")
+  inform("Sampling", max_candidates, "from", n_candidates, "candidates using", 
+         sampling_method, "method\n")
   
   if (sampling_method == "random") {
     # Simple random sampling

@@ -5,7 +5,7 @@ test_that("one raster layer produces scored replacements within the search radiu
     performance_config = list(parallel_processing = FALSE)
   )
   r <- example_raster()
-  capture.output(out <- optimize_alternative_sites(sites, r, config, 50))
+  suppressMessages(out <- optimize_alternative_sites(sites, r, config, 50))
   expect_s3_class(out, "selection_results")
   alt <- out$alternative_sites
   expect_equal(alt$original_site_id, 1:3)
@@ -16,7 +16,7 @@ test_that("one raster layer produces scored replacements within the search radiu
   expect_equal(alt$composite_score,
                0.6 * alt$similarity_score + 0.3 * alt$spatial_score + 0.1)
 
-  capture.output(check <- validate_optimization_results(
+  suppressMessages(check <- validate_optimization_results(
     out, sites, r, config, validation_level = "comprehensive"
   ))
   expect_equal(check$performance_validation$processing_time,
@@ -24,7 +24,7 @@ test_that("one raster layer produces scored replacements within the search radiu
   expect_type(check$recommendations, "character")
 
   set.seed(42)
-  capture.output(legacy <- process_inaccessible_sites_optimized(sites, r, config, 50))
+  suppressMessages(legacy <- process_inaccessible_sites_optimized(sites, r, config, 50))
   expect_equal(legacy$alternative_sites, alt)
   expect_equal(legacy$success_rate, 1)
 })
@@ -44,7 +44,7 @@ test_that("a failed site does not shift later IDs or erase a successful retry", 
       process(site_id = site_id, ...)
     }
   )
-  capture.output(out <- optimize_alternative_sites(sites, example_raster(), config, 50))
+  suppressMessages(out <- optimize_alternative_sites(sites, example_raster(), config, 50))
   expect_equal(attempts, c(2, 2))
   expect_equal(out$alternative_sites$original_site_id, 2)
   expect_equal(out$quality_metrics$success_rate, 0.5)
@@ -60,7 +60,7 @@ test_that("sites without eligible candidates are not processing errors", {
   config <- create_optimization_config(
     performance_config = list(parallel_processing = FALSE)
   )
-  capture.output(out <- optimize_alternative_sites(
+  suppressMessages(out <- optimize_alternative_sites(
     sites, example_raster(), config, 50, existing_sites = sites[2, ]
   ))
   expect_equal(nrow(out$alternative_sites), 0)
@@ -99,7 +99,7 @@ test_that("categorical raster values are sampled without interpolation", {
   cover <- terra::as.factor(example_raster() %% 2)
   names(cover) <- "cover"
   sites <- data.frame(x = 199, y = 210)
-  capture.output(out <- optimize_alternative_sites(sites, cover, buffer_distance = 50))
+  suppressMessages(out <- optimize_alternative_sites(sites, cover, buffer_distance = 50))
   expect_equal(out$diagnostics$algorithm_parameters$similarity_method, "gower")
   expect_equal(out$alternative_sites$similarity_score, 1)
   expect_equal(out$diagnostics$performance_stats$n_errors, 0)
@@ -126,7 +126,7 @@ test_that("weights change the winning site without relaxing hard constraints", {
       selection_config = list(criteria_weights = weights,
                               selection_strategy = strategy)
     )
-    capture.output(out <- optimize_alternative_sites(sites, r, config, 80, existing))
+    suppressMessages(out <- optimize_alternative_sites(sites, r, config, 80, existing))
     expect_equal(out$diagnostics$performance_stats$n_errors, 0)
     out$alternative_sites
   }

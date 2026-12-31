@@ -97,7 +97,8 @@ create_accessible_sites_data <- function() {
 #' Creates a realistic environmental dataset with spatial patterns across
 #' a 120x120 grid. Includes both continuous and categorical variables.
 #'
-#' @param seed Random seed for reproducible data generation
+#' @param seed Random seed for reproducible data generation, or `NULL` to use
+#'   the current random number state
 #' @return A list with environmental variables and coordinates
 #' @export
 #' @examples
@@ -109,7 +110,7 @@ create_accessible_sites_data <- function() {
 #' summary(env_data$temperature)
 #' table(env_data$landcover)
 create_environmental_data <- function(seed = 12345) {
-  set.seed(seed)
+  if (!is.null(seed)) set.seed(seed)
   
   # Create coordinate grid
   x_coords <- seq(0, 600, length.out = 120)
@@ -165,7 +166,8 @@ create_environmental_data <- function(seed = 12345) {
 #' Creates a simplified environmental dataset for quick testing and examples.
 #' Uses a smaller 50x50 grid with 3 variables for faster processing.
 #'
-#' @param seed Random seed for reproducible data generation
+#' @param seed Random seed for reproducible data generation, or `NULL` to use
+#'   the current random number state
 #' @return A list with simplified environmental variables and coordinates
 #' @export
 #' @examples
@@ -173,7 +175,7 @@ create_environmental_data <- function(seed = 12345) {
 #' test_env <- create_test_environmental_data(seed = 12345)
 #' str(test_env)
 create_test_environmental_data <- function(seed = 12345) {
-  set.seed(seed)
+  if (!is.null(seed)) set.seed(seed)
   
   test_coords <- expand.grid(
     x = seq(50, 550, length.out = 50),
@@ -208,20 +210,21 @@ create_test_sites_data <- function() {
 
 #' Load Example Datasets
 #'
-#' Convenience function to load all example datasets at once.
-#' This creates the datasets in the global environment.
+#' Convenience function to create all example datasets at once. After
+#' `library(geoPick)`, the same datasets are also available by name.
 #'
-#' @param env Environment to load datasets into (default: global environment)
+#' @param env Environment to load the datasets into. By default, a new
+#'   environment, so nothing in your workspace changes.
+#' @return The environment holding the datasets, invisibly
 #' @export
 #' @examples
 #' # Load all example datasets
-#' load_example_datasets()
-#' 
-#' # Check what was loaded
-#' ls(pattern = "sites|environmental|config")
-load_example_datasets <- function(env = .GlobalEnv) {
+#' datasets <- load_example_datasets()
+#' ls(datasets)
+#' head(datasets$test_sites)
+load_example_datasets <- function(env = new.env(parent = emptyenv())) {
   
-  cat("Loading example datasets...\n")
+  inform("Loading example datasets...\n")
   
   # Create and assign datasets
   assign("inaccessible_sites", create_inaccessible_sites_data(), envir = env)
@@ -239,13 +242,13 @@ load_example_datasets <- function(env = .GlobalEnv) {
   )
   assign("example_config", example_config, envir = env)
   
-  cat("Loaded datasets:\n")
-  cat("- inaccessible_sites (18 sites)\n")
-  cat("- accessible_sites (12 sites)\n") 
-  cat("- environmental_data (6 variables, 120x120 grid)\n")
-  cat("- test_sites (5 sites for quick testing)\n")
-  cat("- test_environmental_data (3 variables, 50x50 grid)\n")
-  cat("- example_config (optimization configuration)\n")
+  inform("Loaded datasets:\n")
+  inform("- inaccessible_sites (18 sites)\n")
+  inform("- accessible_sites (12 sites)\n") 
+  inform("- environmental_data (6 variables, 120x120 grid)\n")
+  inform("- test_sites (5 sites for quick testing)\n")
+  inform("- test_environmental_data (3 variables, 50x50 grid)\n")
+  inform("- example_config (optimization configuration)\n")
   
-  invisible(TRUE)
+  invisible(env)
 }
